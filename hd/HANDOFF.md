@@ -10,8 +10,8 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Thứ | Ở đâu / trạng thái |
 |---|---|
 | Bản live | **v186** (02/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v186, khớp live). Bản mới nhất là **v188, đã dựng, CHƯA ĐẨY** (`live/vuon3d.html` → `fix187.py` → `live/v187.html` → `fix188.py` → `live/v188.html`). v187 cũng chưa đẩy. Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Đẩy v187 + v188** khi anh Ares nhắn. Rồi **cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v186, khớp live). Bản mới nhất là **v189, đã dựng, CHƯA ĐẨY** (`live/vuon3d.html` → `fix187.py` → `live/v187.html` → `fix188.py` → `live/v188.html` → `fix189.py` → `live/v189.html`). v187 và v188 cũng chưa đẩy. Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **Đẩy v187 + v188 + v189** khi anh Ares nhắn. Rồi **cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v186**, bản 165). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -557,6 +557,37 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 **CHUYỆN QUAN TRỌNG HỌC ĐƯỢC LẦN NÀY — nhánh `main` giờ có người khác dùng chung.** Lúc fetch trước khi đẩy, `origin/main` đã đi trước `main` ở máy này **bảy commit** — toàn bộ là việc **Shot Lab** (`shotlab/index.html`, `supabase/functions/shotlab-count/`), không đụng `mietvuon2/`. Nếu dựng commit trên nền `main` cũ ở máy thì **xoá sạch bảy commit đó**. Từ nay khi đẩy phải lấy nền bằng `BASE=$(git rev-parse origin/main)` rồi `read-tree $BASE` + `commit-tree -p $BASE`, **không dùng `main` ở máy**.
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
+
+## v189 (03/12/2026) — phần cá trong ao đổi thành hàng thẻ
+
+**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix189.py`, v188 → v189. Anh Ares hỏi: *"Có cách nào trình bày phần cá tốt hơn viết 1 lèo ra ko"*. Em dựng thử ba cách (A hàng thẻ · B danh sách dọc · C gộp vô thẻ thả cá), hình trong `hd/duyet-luoi/`. **Anh chọn cách A.**
+
+### Vấn đề
+
+v188 đã kể đúng tên loài nhưng nhét ba chuyện khác nhau vô một câu: được cá gì, con nào chưa tới ngày, vớt thêm được gì. Phải đọc hết mới lọc ra cái mình cần.
+
+### Đã sửa
+
+| Chỗ | v188 | v189 |
+|---|---|---|
+| Trong sổ ao | một câu dài kể hết | **hàng thẻ**, mỗi loài một thẻ có hình cá |
+| Thẻ xanh | — | `3 cá rô đồng` — lớn rồi, kéo lưới là được |
+| Thẻ kem | — | `1 cá trê vàng · còn 6 giờ 43 phút` — hình cá mờ đi |
+| Câu chữ dưới nút | kể lại hết | chỉ còn `Cá đẻ thêm 2 cá rô đồng nữa.` + mấy thứ vớt kèm |
+
+**Vị trí:** hàng thẻ nằm **trên nút Kéo lưới** (bản thử để dưới; thứ tự đúng là thấy có gì rồi mới bấm).
+
+**Chữ trong thẻ đổi so với bản thử:** bản thử viết `Cá rô đồng 3`, bản thật viết `3 cá rô đồng` — đúng y nguyên câu thông báo lúc kéo lưới, để hai chỗ khớp nhau. Dài bằng nhau, vẫn hai thẻ một hàng ở 390.
+
+**Gộp thẻ không nói dối:** gộp theo loài **và** theo thời gian còn lại đã làm tròn. Hai con cùng loài mà khác giờ thì ra hai thẻ, cùng giờ thì một thẻ. Không bao giờ có chuyện một thẻ ghi giờ của con này rồi đếm luôn con kia.
+
+**Màu:** lấy nguyên từ bảng màu có sẵn — thẻ xanh dùng `#F3FBE9 / #B9DB9A / #4F7D44` (của `.slot.done`), thẻ kem dùng `#FFFBF2 / #EFE3C8 / #8A5D3B` (của `.ulk`). Không đặt màu mới. Dáng viên thuốc (`border-radius:999px`, hình 28 điểm) cũng lấy từ `.ulk`.
+
+**Code:** bỏ `aoLoi` (không ai gọi nữa), thêm `aoHang(nu)` dựng hàng thẻ, thêm khối CSS `.aof`. `aoTen` / `aoKe` / `aoDeK` của v188 giữ nguyên.
+
+**Thông báo lúc kéo lưới giữ nguyên như v188** — `toast()` chỉ nhận chữ thuần (nó gán `textContent`), không gắn hình được.
+
+**Số không đổi.** Không đụng tới `aoLuoi()`, không đổi giá, không đổi tỉ lệ cá đẻ.
 
 ## v188 (03/12/2026) — kéo lưới phải nói rõ được cá gì
 
