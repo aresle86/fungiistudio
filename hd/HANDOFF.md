@@ -10,8 +10,8 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Thứ | Ở đâu / trạng thái |
 |---|---|
 | Bản live | **v186** (02/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v186, khớp live). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Vẽ lại hình vú sữa Lò Rèn** (anh duyệt hướng rồi mới gắn — xem mục v186). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v186, khớp live). Bản mới nhất là **v187, đã dựng, CHƯA ĐẨY** (`live/vuon3d.html` → `fix187.py` → `live/v187.html`). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **Đẩy v187** khi anh Ares nhắn. Rồi **cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v186**, bản 165). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -557,6 +557,55 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 **CHUYỆN QUAN TRỌNG HỌC ĐƯỢC LẦN NÀY — nhánh `main` giờ có người khác dùng chung.** Lúc fetch trước khi đẩy, `origin/main` đã đi trước `main` ở máy này **bảy commit** — toàn bộ là việc **Shot Lab** (`shotlab/index.html`, `supabase/functions/shotlab-count/`), không đụng `mietvuon2/`. Nếu dựng commit trên nền `main` cũ ở máy thì **xoá sạch bảy commit đó**. Từ nay khi đẩy phải lấy nền bằng `BASE=$(git rev-parse origin/main)` rồi `read-tree $BASE` + `commit-tree -p $BASE`, **không dùng `main` ở máy**.
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
+
+## v187 (03/12/2026) — vẽ lại hình vú sữa Lò Rèn
+
+**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix187.py`, v186 → v187. Anh Ares chọn **phương án A**.
+
+### Vì sao phải vẽ lại
+
+Hình cũ `shot('vusualr', …)` là **cầu xanh `#79B44A` + nửa bổ ngang ruột trắng `#F6F2E6` + sao tím nhạt** — **trùng y bố cục hình Dừa** (cũng là cầu xanh nhạt + miếng cắt trắng). Dựng năm hình cạnh nhau ở đúng cỡ trong game: 62 điểm còn ráng phân biệt, **28 và 40 điểm (cỡ thiệt trong kho và trên thẻ) thì không phân biệt nổi**. Ngôi sao tím ở giữa mặt cắt thì ở cỡ nhỏ không thấy gì.
+
+### Ba vòng thử, hai lần anh Ares bác
+
+- **Vòng 1** — A (trái nguyên + lá hai mặt) và B (nửa trái, mặt cắt sao). B hỏng: góc máy làm mặt cắt nhìn nghiêng, ngôi sao mất hẳn.
+- **Vòng 2** — A thêm vành hồng, B nhìn thẳng mặt cắt với sao tím đậm. Cả hai đọc được. Anh Ares: *"cái lá trên vú sữa lò rèn nhìn ko ra và ko đính vào đâu cả"* — đúng: lá cách cuống một khoảng hở, mà lớp màu đồng lại to hơn lớp xanh nên nhìn ra một miếng vải nâu vàng.
+- **Vòng 3** — **bỏ hẳn cái lá**. Lý do không chữa mà bỏ: ở cỡ 28 điểm cái lá chỉ còn chừng 6 điểm, không hình dạng nào đọc được ở cỡ đó. A phân biệt bằng **màu**, B bằng **ngôi sao**. Anh Ares chọn **A**.
+
+### Hình mới (phương án A)
+
+Trái nguyên, không miếng cắt, không lá:
+
+```js
+add(p, fin(jit(new T.IcosahedronGeometry(.29, 2), .006)), '#C3DA92', 0, -.02, 0, null, [1, .9, 1]);   // vỏ xanh nhạt, hơi dẹt
+add(p, fin(new T.SphereGeometry(.293, 16, 8, 0, 6.283, 0, .62)), '#D98FAE', 0, -.02, 0, null, [1, .9, 1]);   // vành hồng quanh cuống
+add(p, fin(new T.CylinderGeometry(.013, .019, .105, 5)), '#7E6A3E', 0, .30, 0, [.1, 0, .14]);   // cuống nâu mảnh, hơi nghiêng
+// + 5 đài hoa hình nón '#5E8A3A' quanh gốc cuống
+```
+
+Vành hồng là thiệt với giống Lò Rèn (trái ửng hồng phía cuống), và **màu thì đọc được ở 28 điểm** — khác với hình dạng. Đo lại cả bốn cỡ: không còn đụng Dừa, Vú sữa tím, Bưởi hay Dừa sáp.
+
+Hình các vòng thử ở `hd/duyet-vusua/` (**không commit**).
+
+### Hai chuyện kiểm thêm
+
+**Trái trên cây ngoài vườn vẫn khớp.** Cây vú sữa trong vườn (`const vusua = p => …`, khối `NTF`) treo trái màu `#C6D872` / `#9ACD5A` — xanh nhạt, hợp với hình mới `#C3DA92`. Không phải sửa. Và lá trên cây đó **đã có mặt dưới vàng đồng sẵn** (`leafTwo(…, i % 3 ? '#C9A040' : '#B88A34', …)`) — tức cái nét anh muốn đã nằm trên cây thiệt, chỗ có đủ chỗ cho nó đọc ra; chỉ là hình biểu tượng 28 điểm không cõng nổi.
+
+**Chưa đụng:** màu nổi lúc hái `vusualr: '#79B44A'` vẫn là xanh cũ, không đổi (nó là màu thân trái, vẫn đúng).
+
+### Còn nợ: trái dừa không có cuống
+
+Anh Ares: *"cái cuốn dừa hiện tại còn nhỏ hơn cuốn vú sữa nữa m dò lại coi"*. Dò rồi — **còn hơn vậy: trái dừa không có cuống nào hết**. Mô hình trái dừa đúng một khối cầu bẹp:
+
+```js
+dua: g => M(sph(.095, 8, 6), '#3F7F3A', 0, 0, 0, { p: g, s: [1.25, 1, 1] })
+```
+
+So với `bi` (có `cyl(.012, .016, .05, 5)` làm cuống), vú sữa tím và bưởi đều có cuống nâu rõ. Cái nhú xanh nhỏ trên hình dừa không phải cuống. Ngoài đời buồng dừa treo trên cọng to, nên **trái sai là trái dừa chứ không phải vú sữa**. **Chưa sửa** — đụng vô hình đã duyệt từ trước, chờ anh chốt.
+
+### Cổng
+
+`node --check` sạch · `uiluat.py` → `LECH LUAT 0 {}` · uicheck `khac nhau 0 loi trang 0` ở 390×844, 360×740, 1280×800 · `tCay176.js` **ĐẠT HẾT 13/13**. Đo hình thật trong trình duyệt ở cả bốn cỡ. Thêm 15 dòng đổi. **Chưa thử iPhone thật.**
 
 ## Hai điểm kinh tế chờ anh Ares chốt (02/12/2026)
 
