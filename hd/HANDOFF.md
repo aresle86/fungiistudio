@@ -579,7 +579,9 @@ v188 đã kể đúng tên loài nhưng nhét ba chuyện khác nhau vô một c
 
 **Chữ trong thẻ đổi so với bản thử:** bản thử viết `Cá rô đồng 3`, bản thật viết `3 cá rô đồng` — đúng y nguyên câu thông báo lúc kéo lưới, để hai chỗ khớp nhau. Dài bằng nhau, vẫn hai thẻ một hàng ở 390.
 
-**Gộp thẻ không nói dối:** gộp theo loài **và** theo thời gian còn lại đã làm tròn. Hai con cùng loài mà khác giờ thì ra hai thẻ, cùng giờ thì một thẻ. Không bao giờ có chuyện một thẻ ghi giờ của con này rồi đếm luôn con kia.
+**Gộp thẻ có chặn độ dài:** mỗi loài nhiều nhất hai thẻ — một thẻ lớn rồi, một thẻ còn nuôi — nên ao lớn 15 con cũng không quá 12 thẻ. Thẻ còn nuôi ghi giờ của **con sớm nhất** trong thẻ, và nói rõ đó là `con đầu` khi thẻ có nhiều con: `2 cá trê vàng · con đầu còn 1 phút`. Thẻ còn nuôi xếp theo con sắp đủ ngày nhất trước.
+
+**Bản đầu gộp theo loài và theo giờ, đã bỏ:** đúng từng con nhưng ao lớn thả rải cả ngày thì ra tới 9 thẻ chờ, đẩy nút Kéo lưới xuống gần đáy màn.
 
 **Màu:** lấy nguyên từ bảng màu có sẵn — thẻ xanh dùng `#F3FBE9 / #B9DB9A / #4F7D44` (của `.slot.done`), thẻ kem dùng `#FFFBF2 / #EFE3C8 / #8A5D3B` (của `.ulk`). Không đặt màu mới. Dáng viên thuốc (`border-radius:999px`, hình 28 điểm) cũng lấy từ `.ulk`.
 
