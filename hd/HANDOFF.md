@@ -10,8 +10,8 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Thứ | Ở đâu / trạng thái |
 |---|---|
 | Bản live | **v186** (02/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v186, khớp live). Bản mới nhất là **v187, đã dựng, CHƯA ĐẨY** (`live/vuon3d.html` → `fix187.py` → `live/v187.html`). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Đẩy v187** khi anh Ares nhắn. Rồi **cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v186, khớp live). Bản mới nhất là **v188, đã dựng, CHƯA ĐẨY** (`live/vuon3d.html` → `fix187.py` → `live/v187.html` → `fix188.py` → `live/v188.html`). v187 cũng chưa đẩy. Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **Đẩy v187 + v188** khi anh Ares nhắn. Rồi **cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v186**, bản 165). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -557,6 +557,57 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 **CHUYỆN QUAN TRỌNG HỌC ĐƯỢC LẦN NÀY — nhánh `main` giờ có người khác dùng chung.** Lúc fetch trước khi đẩy, `origin/main` đã đi trước `main` ở máy này **bảy commit** — toàn bộ là việc **Shot Lab** (`shotlab/index.html`, `supabase/functions/shotlab-count/`), không đụng `mietvuon2/`. Nếu dựng commit trên nền `main` cũ ở máy thì **xoá sạch bảy commit đó**. Từ nay khi đẩy phải lấy nền bằng `BASE=$(git rev-parse origin/main)` rồi `read-tree $BASE` + `commit-tree -p $BASE`, **không dùng `main` ở máy**.
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
+
+## v188 (03/12/2026) — kéo lưới phải nói rõ được cá gì
+
+**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix188.py`, v187 → v188. Người chơi báo qua anh Ares: *"kéo lưới lên ko biết đc cá gì cả"*.
+
+### Lỗi thiệt, và nó rộng hơn cái người chơi thấy
+
+Ao nuôi được **sáu loài** — cá rô đồng, cá sặc rằn, cá rô phi, cá lóc, cá trê vàng, cá tra lớn — mà giá bán lệch nhau rất xa (cá sặc rằn 3 xu, cá tra lớn 125 xu). Vậy mà từ lúc thả tới lúc kéo, **không một chỗ nào trong game kể tên loài**:
+
+| Chỗ | Chữ cũ |
+|---|---|
+| Tiêu đề sổ ao | `Nuôi cá · 5/6 con` |
+| Nút | `Kéo lưới · 5 con` |
+| Lời hứa trong sổ | `kéo lưới được 7 con — 5 con nuôi với 2 con cá đẻ` |
+| Thông báo lúc kéo | `Kéo lưới được 5 con cá, cá đẻ thêm 2 con` |
+
+Cá rớt vô kho im lặng, người chơi phải tự mở kho so số mới biết mình vừa được gì. Đây **đúng kiểu lỗi quen thuộc** của game này: máy chạy đúng, chỉ là không nói ra (ao v182, cây cổ tích v183, mồi câu v186).
+
+### Sửa gì
+
+Thêm ba hàm phụ cạnh `aoLoi`:
+
+- `aoTen(k)` — tên loài viết thường (`nm135(AOF[k])` nên tiếng Anh cũng đúng).
+- `aoKe(ks)` — gộp đếm theo loài, giữ thứ tự xuất hiện: `3 cá rô đồng, 2 cá lóc`.
+- `aoDeK(ks)` — suy ra **loài** của mấy con cá đẻ. Phải khớp đúng cách `aoLuoi()` chọn: `ok[0], ok[2], ok[4]…`, không phải chọn bừa.
+
+Rồi `aoLoi` nhận **danh sách cá** thay vì nhận số đếm, và `aoHTML` giữ luôn `rdy` (con đã lớn) với `non` (con chưa lớn) thay vì chỉ giữ số đếm `rd`.
+
+Ba chỗ chữ đổi theo:
+
+1. **Sổ ao lúc cá lớn** — `Cá lớn rồi, kéo lưới được 3 cá rô đồng, 1 cá lóc, cá đẻ thêm 2 cá rô đồng.` Và nếu trong ao còn con chưa tới ngày thì nói luôn: `Trong ao còn 1 cá trê vàng, 1 cá tra lớn nuôi chưa đủ ngày.` (Trước đây mấy con đó **tàng hình** — nhánh "cá lớn rồi" nuốt mất.)
+2. **Sổ ao lúc còn nuôi** — `Nuôi đủ một ngày thì kéo lưới được 1 cá rô đồng, 2 cá sặc rằn, cá đẻ thêm 1 cá rô đồng.`
+3. **Thông báo lúc kéo** — `Kéo lưới được 3 cá rô đồng, 1 cá lóc, cá đẻ thêm 2 con, vớt 2 bó lục bình.`
+
+**Vì sao thông báo chỉ đếm cá đẻ chứ không kể tên:** kể tên cả hai lượt thì câu dài gần gấp đôi. Đo thiệt ở 390×844, ca xấu nhất (ao lớn 15 con đủ sáu loài) thông báo đã ăn **ba dòng**; kể tên thêm lượt cá đẻ nữa là bốn. Mà cá đẻ luôn cùng loài với con đã nuôi, và sổ ao ở trên đã kể tên rồi.
+
+**Một chỗ chữ phải né:** câu đầu viết `"… chưa lớn"` thì gặp loài tên là **"Cá tra lớn"**, ra `"1 cá tra lớn chưa lớn"`. Đổi thành `"nuôi chưa đủ ngày"`.
+
+### Không đụng số
+
+Không đổi một con số nào: sản lượng, tỉ lệ cá đẻ, thời gian nuôi, giá — y nguyên. Đã đo lại kho sau khi kéo để chắc: ao 15 con sáu loài → kho `caro 5, sacran 4, rophi 5, caloc 3, catre 3, tra 2` = 22 = 15 nuôi + 7 đẻ, khớp đúng chữ in ra.
+
+### Tiếng Anh
+
+`L135` nên hai thứ tiếng viết riêng. Bản Anh: `Netted 3 climbing perch, 2 snakehead, plus 2 young ones`; trong sổ `3 climbing perch, 1 snakehead — the fish also spawned 2 climbing perch`.
+
+**Thấy một lỗi tiếng Anh có sẵn, CHƯA sửa:** câu `First batch grown in 24 giờ` — `fmtT()` trả đơn vị tiếng Việt ("giờ", "phút") kể cả khi đang chạy bản Anh. Lỗi này có từ trước v188 và nằm ở nhiều chỗ khác, không phải việc của bản này.
+
+### Cổng
+
+`node --check` sạch · `LECH LUAT 0 {}` · `khac nhau 0 loi trang 0` ở 390×844, 360×740, 1280×800 · `tCay176.js` ĐẠT HẾT. Hình duyệt ở `hd/duyet-luoi/` (không commit). 15 dòng đổi so với v187.
 
 ## v187 (03/12/2026) — vẽ lại hình vú sữa Lò Rèn
 
