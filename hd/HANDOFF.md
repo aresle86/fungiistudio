@@ -10,8 +10,8 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Thứ | Ở đâu / trạng thái |
 |---|---|
 | Bản live | **v189** (04/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v189, khớp live, giống v189.html từng byte). Chưa có bản nháp nào chờ đẩy. Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v189, khớp live). Bản mới nhất là **v190, đã dựng, CHƯA ĐẨY** (`live/v189.html` → `fix190.py` → `live/v190.html`). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **Đẩy v190** khi anh Ares nhắn. Rồi **cuống trái dừa treo cây bẹo** — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v189**, bản 166, version id `1796356954-4308`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -557,6 +557,33 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 **CHUYỆN QUAN TRỌNG HỌC ĐƯỢC LẦN NÀY — nhánh `main` giờ có người khác dùng chung.** Lúc fetch trước khi đẩy, `origin/main` đã đi trước `main` ở máy này **bảy commit** — toàn bộ là việc **Shot Lab** (`shotlab/index.html`, `supabase/functions/shotlab-count/`), không đụng `mietvuon2/`. Nếu dựng commit trên nền `main` cũ ở máy thì **xoá sạch bảy commit đó**. Từ nay khi đẩy phải lấy nền bằng `BASE=$(git rev-parse origin/main)` rồi `read-tree $BASE` + `commit-tree -p $BASE`, **không dùng `main` ở máy**.
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
+
+## v190 (04/12/2026) — cuống trái dừa dày lên
+
+**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix190.py`, v189 → v190. Anh Ares: *"cuống dừa như cũ chỉ cho nó dầy lên xí là ok"*, rồi chọn mức *"dày 2"*.
+
+### Sửa lại chỗ sổ này ghi sai
+
+Mục v187 ghi **"trái dừa không có cuống nào hết"** — nói về mô hình `dua` trong bảng `ITEM` (đồ treo cây bẹo ngoài chợ nổi), đúng là trơn không cuống. Nhưng câu anh Ares nói — *"cái cuốn dừa hiện tại còn nhỏ hơn cuốn vú sữa nữa"* — là nói về **hình trong kho**, `icon('dua', …)`. Hình đó **có** cuống: một ống cong `curveTube` bán kính `.011` màu `#6E9F57`. Hai trái dừa khác nhau, lần trước gom chung làm một. **Trái trên cây bẹo vẫn chưa có cuống** — chưa hỏi, chưa làm.
+
+### Đã sửa
+
+Giữ nguyên hết hình cuống: cùng đường cong, cùng màu `#6E9F57`, cùng chỗ cắm trên đỉnh trái, cùng cái nhú với năm đài hoa quanh gốc. Chỉ đổi bề dày:
+
+| | cũ | mới |
+|---|---|---|
+| Bán kính | `.011` đều từ gốc tới ngọn | gốc `.019` thon lên ngọn `.013` |
+| Chia ống | 4 khúc · 5 cạnh | 6 khúc · 6 cạnh |
+
+Chia ống nhiều hơn vì ống dày mà ít cạnh thì nhìn ra ống vuông. So với cuống vú sữa (`.013`–`.019`) thì giờ cuống dừa dày bằng hoặc hơn — đúng ngoài đời, buồng dừa treo trên cọng to.
+
+Đã dựng thử ba mức để anh chọn (`hd/duyet-dua/cuong-dua-ba-muc-day.jpg`): `.016` · `.019` · `.022`. Anh chọn `.019`.
+
+**Điều nên biết:** dày lên thì thấy được cuống, nhưng nó vẫn **xanh cùng tông với vỏ dừa** nên đứng cạnh cuống nâu của vú sữa vẫn lặng hơn. Muốn nó rõ hơn nữa thì đòn bẩy là **màu**, không phải bề dày — anh Ares chọn giữ nguyên màu.
+
+### Cổng
+
+`node --check` sạch · `uiluat.py` → `LECH LUAT 0 {}` · uicheck `khac nhau 0 loi trang 0` ở 390×844, 360×740, 1280×800 · cây cổ tích ĐẠT. Coi mắt thường trong kho, dừa đứng cạnh vú sữa (`hd/duyet-dua/kho-v190-dua-canh-vu-sua.jpg`). Đổi đúng 2 dòng. **Chưa thử iPhone thật.**
 
 ## v189 (03/12/2026) — phần cá trong ao đổi thành hàng thẻ
 
