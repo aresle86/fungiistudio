@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-We0IHe21K+2Zx2vwIn0/yZBeOTYME7RECry2jlxEko0=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-ZBWZgna//jDE6aXuhdiWtrK1UDFzgGPIXAQon4G4SVU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4FHNkpVoDvxbF/j/v+RCfHX+nIjAsUr0CQOTZsbGXJg=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-ZBWZgna//jDE6aXuhdiWtrK1UDFzgGPIXAQon4G4SVU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -748,12 +748,24 @@ window.COPY = {
     // tags = what Fungii did on the job (Idea, Script, Direction, Art direction, Production, AI generation, Edit, Sound…)
     // featured: false keeps a film in the index only (not on the ring).
     items: [
-      { id: 'lantern', title: 'The Lantern That Carries You', short: 'Lantern', client: 'Fungii original · idea pitch', year: '2026', format: 'AI idea film · vertical · 0:56',
-        line: 'Not something you carry. Something that carries you.',
-        desc: 'A Mid-Autumn idea: the paper lanterns we carry as kids grow big enough to carry us, across the old town, through the clouds, all the way to the moon.',
+      { id: 'noa', title: 'Noa’s Merry-verse', short: 'Noa’s Merry-verse', client: 'JUNO · new product launch', year: '2026', format: 'Animation & VFX · 9:16 · 0:50', shelf: 'client',
+        line: 'A little magic, a little sparkle, and a whole universe of festive wonder.',
+        desc: 'For JUNO’s new product launch, Fungii brought Noa’s Merry-verse to life through animation and visual effects: snow globes, hot-air balloons and a carousel, a touch of imagination for the most magical season of the year.',
+        tags: ['Animation', 'VFX'],
+        youtube: 'https://youtube.com/shorts/lga3jgb_trM',
+        loop: 'media/noa-loop.mp4', poster: 'media/noa.jpg', vertical: true },
+      { id: 'lantern', title: 'The Lantern That Carries You', short: 'Lantern', client: 'Fungii original · idea film', year: '2026', format: 'AI idea film · 9:16 · 0:56',
+        line: 'Every kid wished their lantern could come alive. So we made ours one.',
+        desc: 'Growing up in Vietnam, we carried paper lanterns every Mid-Autumn night, secretly hoping they’d wake up like a pet. That tiny wish became our short film Trung Thu Rất Khả Thi. The hardest part: making each lantern creature hand off to the next without breaking the match cut.',
+        tags: ['Idea', 'Direction', 'AI generation', 'Edit'],
+        youtube: 'https://youtube.com/shorts/FKfknZgbE_I',
+        loop: 'media/lantern-loop.mp4', poster: 'media/lantern.jpg', vertical: true },
+      { id: 'fashion', title: 'Fashion ICON', short: 'Fashion ICON', client: 'Fungii original', year: '2026', format: 'AI fashion film · 9:16 · 0:18',
+        line: 'One chair, two orange clogs and a dangerous amount of unearned confidence.',
+        desc: 'A tiny fashion film: one chair, one spotlight, two orange clogs. Made with AI, directed by humans.',
         tags: ['Idea', 'Direction', 'AI generation', 'Edit'],
         youtube: 'https://youtube.com/shorts/5_uhCB8Ppok',
-        loop: 'media/lantern-loop.mp4', poster: 'media/lantern.jpg', vertical: true },
+        loop: 'media/fashion-loop.mp4', poster: 'media/fashion.jpg', vertical: true },
       { id: 'vivera', title: 'VIVERA', short: 'VIVERA', client: 'Fungii original · product concept', year: '2026', format: 'AI product film · vertical · 0:59',
         line: 'Not another world. Infinite ways to experience this one.',
         desc: 'A fictional eyewear piece containing an essence purely extracted from imagination. Life flows; imagination unfolds.',
