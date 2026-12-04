@@ -9,10 +9,10 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 | Thứ | Ở đâu / trạng thái |
 |---|---|
-| Bản live | **v186** (02/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v186, khớp live). Bản mới nhất là **v189, đã dựng, CHƯA ĐẨY** (`live/vuon3d.html` → `fix187.py` → `live/v187.html` → `fix188.py` → `live/v188.html` → `fix189.py` → `live/v189.html`). v187 và v188 cũng chưa đẩy. Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Đẩy v187 + v188 + v189** khi anh Ares nhắn. Rồi **cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
-| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v186**, bản 165). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
+| Bản live | **v189** (04/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v189, khớp live, giống v189.html từng byte). Chưa có bản nháp nào chờ đẩy. Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **Cuống trái dừa** — trái dừa là trái duy nhất trong game không có cuống, anh Ares đã chỉ ra, chờ anh chốt có thêm cuống gỗ dày không (xem mục v187). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v189**, bản 166, version id `1796356954-4308`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
 | Rà nhiệm vụ theo cấp v101: quyết định, kết quả bot (Claude Doc) | https://claude.ai/artifact/7dy5ceisV6jpudW7E4KFsm |
@@ -560,7 +560,11 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 ## v189 (03/12/2026) — phần cá trong ao đổi thành hàng thẻ
 
-**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix189.py`, v188 → v189. Anh Ares hỏi: *"Có cách nào trình bày phần cá tốt hơn viết 1 lèo ra ko"*. Em dựng thử ba cách (A hàng thẻ · B danh sách dọc · C gộp vô thẻ thả cá), hình trong `hd/duyet-luoi/`. **Anh chọn cách A.**
+**Đẩy xong (04/12), v187 + v188 + v189 đẩy chung một lần** — anh Ares nhắn "Đẩy đi". `cp live/v189.html live/vuon3d.html` → commit `b9e67bc` trên `mietvuon2-dev` → `buildsite.py` → kiểm ngược đúng công thức `head + nguồn (đổi tiêu đề) + "\n</body></html>\n"`, ra `True` → commit `main` bằng plumbing trên nền `e20d625` (**không checkout**; `read-tree` giữ nguyên bốn file nhạc chỉ có trên `main`, đã kiểm còn đủ 4) → `a87b4af` → push `mietvuon2-dev main main:mietvuon2-online`. So với bản live cũ chỉ đổi một file, 18 dòng thêm 12 dòng bớt. Bản live thật: HTTP 200, 2.524.414 byte, `BUILD = 'v189'`, có đủ vết của cả ba bản (`vusualr`, `aoKe`, `aoHang`), **giống hệt từng byte** với bản mình dựng. Shot Lab vẫn sống: `https://fungiistudio.com/shotlab/` ra HTTP 200, 204.980 byte đúng y trước khi đẩy. Artifact game **bản 166** (version id `1796356954-4308`), changelog Doc thêm ba mục v187, v188, v189 (rev 188).
+
+*Lưu ý lần này:* `git push` qua keychain báo `Invalid username or token`. Token trong `gh` vẫn tốt, nên đẩy bằng `git -c credential.helper='!gh auth git-credential' push ...` — không đổi cấu hình máy. Lần sau nếu lại báo vậy thì dùng đúng cách đó.
+
+**ĐÃ LÊN LIVE 04/12.** `fix189.py`, v188 → v189. Anh Ares hỏi: *"Có cách nào trình bày phần cá tốt hơn viết 1 lèo ra ko"*. Em dựng thử ba cách (A hàng thẻ · B danh sách dọc · C gộp vô thẻ thả cá), hình trong `hd/duyet-luoi/`. **Anh chọn cách A.**
 
 ### Vấn đề
 
@@ -593,7 +597,7 @@ v188 đã kể đúng tên loài nhưng nhét ba chuyện khác nhau vô một c
 
 ## v188 (03/12/2026) — kéo lưới phải nói rõ được cá gì
 
-**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix188.py`, v187 → v188. Người chơi báo qua anh Ares: *"kéo lưới lên ko biết đc cá gì cả"*.
+**ĐÃ LÊN LIVE 04/12** (đẩy chung với v187 và v189, xem mục v189). `fix188.py`, v187 → v188. Người chơi báo qua anh Ares: *"kéo lưới lên ko biết đc cá gì cả"*.
 
 ### Lỗi thiệt, và nó rộng hơn cái người chơi thấy
 
@@ -644,7 +648,7 @@ Không đổi một con số nào: sản lượng, tỉ lệ cá đẻ, thời g
 
 ## v187 (03/12/2026) — vẽ lại hình vú sữa Lò Rèn
 
-**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix187.py`, v186 → v187. Anh Ares chọn **phương án A**.
+**ĐÃ LÊN LIVE 04/12** (đẩy chung với v188 và v189, xem mục v189). `fix187.py`, v186 → v187. Anh Ares chọn **phương án A**.
 
 ### Vì sao phải vẽ lại
 
