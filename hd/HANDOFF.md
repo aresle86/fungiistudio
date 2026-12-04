@@ -9,10 +9,10 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 | Thứ | Ở đâu / trạng thái |
 |---|---|
-| Bản live | **v189** (04/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v189, khớp live). Bản mới nhất là **v190, đã dựng, CHƯA ĐẨY** (`live/v189.html` → `fix190.py` → `live/v190.html`). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Đẩy v190** khi anh Ares nhắn. Rồi **cuống trái dừa treo cây bẹo** — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
-| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v189**, bản 166, version id `1796356954-4308`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
+| Bản live | **v190** (04/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v190, khớp live, giống v190.html từng byte). Chưa có bản nháp nào chờ đẩy. Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **Cuống trái dừa treo cây bẹo** — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v190**, bản 167, version id `1796374997-7a0c`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
 | Rà nhiệm vụ theo cấp v101: quyết định, kết quả bot (Claude Doc) | https://claude.ai/artifact/7dy5ceisV6jpudW7E4KFsm |
@@ -560,7 +560,9 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 ## v190 (04/12/2026) — cuống trái dừa dày lên
 
-**BẢN NHÁP — đã dựng, CHƯA ĐẨY.** `fix190.py`, v189 → v190. Anh Ares: *"cuống dừa như cũ chỉ cho nó dầy lên xí là ok"*, rồi chọn mức *"dày 2"*.
+**Đẩy xong (04/12)** — anh Ares nhắn "Đẩy đi". `cp live/v190.html live/vuon3d.html` → commit `3e862b1` trên `mietvuon2-dev` → `buildsite.py` → kiểm ngược đúng công thức, ra `True` → commit `main` bằng plumbing trên nền `a87b4af` (**không checkout**; `read-tree` giữ nguyên bốn file nhạc chỉ có trên `main`, đã kiểm còn đủ 4) → `7d3cbf8` → push `mietvuon2-dev main main:mietvuon2-online` (lại phải đi đường `git -c credential.helper='!gh auth git-credential' push`, keychain vẫn hỏng). So với bản live cũ chỉ đổi một file, 2 dòng thêm 2 dòng bớt. Bản live thật: HTTP 200, 2.524.424 byte, `BUILD = 'v190'`, có vết `.019 - t * .006`, **giống hệt từng byte** với bản mình dựng. Shot Lab vẫn 200, 204.980 byte đúng y trước khi đẩy. Artifact game **bản 167** (version id `1796374997-7a0c`), changelog Doc thêm mục v190 (rev 189).
+
+**ĐÃ LÊN LIVE 04/12.** `fix190.py`, v189 → v190. Anh Ares: *"cuống dừa như cũ chỉ cho nó dầy lên xí là ok"*, rồi chọn mức *"dày 2"*.
 
 ### Sửa lại chỗ sổ này ghi sai
 
