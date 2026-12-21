@@ -18,12 +18,11 @@ window.FUNGII = /*DATA*/{
    "short": "Noa’s Merry-verse",
    "client": "JUNO · new product launch",
    "year": "2026",
-   "format": "Animation & VFX · 9:16 · 0:50",
+   "format": "AI VFX · 9:16 · 0:50",
    "shelf": "client",
    "line": "A little magic, a little sparkle, and a whole universe of festive wonder.",
-   "desc": "For JUNO’s new product launch, Fungii brought Noa’s Merry-verse to life through animation and visual effects: snow globes, hot-air balloons and a carousel, a touch of imagination for the most magical season of the year.",
+   "desc": "For JUNO’s new product launch, Fungii took the still images JUNO provided and brought Noa’s Merry-verse to life with AI VFX: snow globes, hot-air balloons and a carousel, a touch of imagination for the most magical season of the year.",
    "tags": [
-    "Animation",
     "VFX"
    ],
    "youtube": "https://youtube.com/shorts/lga3jgb_trM",
