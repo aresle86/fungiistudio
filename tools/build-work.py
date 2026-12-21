@@ -105,19 +105,24 @@ def story(id_):
 
 
 # ---------- page parts ----------
-FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen&display=swap'
+# v2 (Dec 2026): the readable site is a full site of its own, set like an editorial studio site:
+# a scroll-through "film roll" with huge type, a work feed, what we do, playground, studio, contact, a black footer.
+FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=Share+Tech+Mono&family=Shrikhand&display=swap'
+# the same mix as the 3D studio: a wide black grotesk, an italic serif, a pixel face and a mono, one letter at a time in 'Properly'
+PROP = ['si', 'px', 'gw', 'si', 'mo', 'gc', 'pxb', 'si']
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
+ORDER = ['Idea', 'Script', 'Storyboard', 'Art direction', 'Product design', 'Direction', '3D blocking', 'Shoot', 'AI generation', 'Animation', 'VFX', 'Sound']
 
 
-def head(title, desc, url, image, extra=''):
-    return f'''<!doctype html>
+def head(title, desc, url, image, extra='', cls=''):
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
-<meta name="description" content="{E(desc)}"><meta name="theme-color" content="#F5F5F3">
+<meta name="description" content="{E(desc)}"><meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="{E(url)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}"><meta property="og:image" content="{E(image)}"><meta name="twitter:card" content="summary_large_image">
@@ -127,86 +132,126 @@ def head(title, desc, url, image, extra=''):
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="work.css">{extra}
 </head>
-<body>
-'''
+<body class="{cls}">
+"""
 
 
 def topbar(on, base='index.html'):
-    links = [(base + '#work', 'Work', 'work', ''), (base + '#playground', 'Playground', 'play', ' class="opt"'),
-             (base + '#studio', 'Studio', 'studio', ''), (base + '#contact', 'Contact', 'contact', '')]
-    nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if k == on else c, l) for h, l, k, c in links)
-    return f'''<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Fungii Studio, work"><img src="logo.svg" alt="Fungii Studio" width="64" height="42"></a>
-<nav aria-label="Site">{nav}<a class="d3" href="../" title="The 3D studio, best on a laptop">3D studio ↗</a></nav></div></header>
-<div class="lite" hidden><div class="wrap">This browser could not run our 3D studio, so here is the simple version of the site: every film, the studio and how to reach us.</div></div>
-'''
+    links = [(base + '#work', 'Work', 'work'), (base + '#playground', 'Playground', 'play'), (base + '#studio', 'Studio', 'studio'), (base + '#contact', 'Contact', 'contact')]
+    nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="true"' if k == on else '', l) for h, l, k in links)
+    return f"""<a class="skip" href="#main">Skip to the work</a>
+<header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="96" height="62"></a>
+<nav class="nav" aria-label="Site">{nav}</nav>
+<div class="tr">
+<div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></header>
+<div class="mnav" id="mnav" data-tone="dark" hidden><nav aria-label="Site">{nav}</nav>
+<p class="mver"><a href="index.html" aria-current="page" data-ver="read">Read</a> <a href="../?v=3d" data-ver="3d">3D studio</a></p></div>
+<div class="lite" data-tone="dark" hidden>This browser could not run our 3D studio, so here is the readable version of the site: every film, the studio and how to reach us.</div>
+"""
 
 
 def foot(D):
     c = D['contact']
     year = datetime.date.today().year
-    return f'''<footer><div class="wrap"><span>© {year} Fungii Studio · Saigon</span><span><a href="feed.xml">New work by RSS</a> · <a href="../">The 3D studio</a> · <a href="mailto:{E(c['email'])}">{E(c['email'])}</a></span></div></footer>
+    wa = re.sub(r'\D', '', c['whatsapp'])
+    return f"""<footer class="foot" data-tone="dark">
+<div class="fgrid">
+ <p class="k">Contact us</p><p><a href="mailto:{E(c['email'])}">{E(c['email'])}</a><br><a href="https://wa.me/{wa}" target="_blank" rel="noopener">{E(c['whatsapp'])}</a></p>
+ <p class="k">Work with us</p><p>{E(c['lead'])}</p>
+ <p class="r">{E(c['place'])}</p>
+ <p class="k">Follow us</p><p><a href="https://instagram.com/{E(c['instagram'])}" target="_blank" rel="noopener">Instagram</a></p>
+ <p class="k">Pages</p><p><a href="index.html#work">Work</a><br><a href="index.html#playground">Playground</a><br><a href="index.html#studio">Studio</a><br><a href="index.html#contact">Contact</a></p>
+ <p class="r"><span class="k">Versions</span><br><a href="index.html" data-ver="read">Read</a><br><a href="../?v=3d" data-ver="3d">3D studio ↗</a></p>
+</div>
+<p class="mark" aria-hidden="true"><span>FUNGII STUDIO</span></p>
+<div class="fbot"><span>© {year} Fungii Studio</span><span class="clock" aria-label="Studio time, Saigon">Saigon</span></div>
+</footer>
 <script src="../data/site.js"></script>
 <script src="work.js"></script>
 </body>
 </html>
-'''
+"""
 
 
-def card(it):
-    tags = ' · '.join(it.get('tags', [])[:3])
-    return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card" href="{E(it["id"])}.html" data-loop="../{E(it.get("loop", ""))}">'
-            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="500"><span class="nw" hidden>New</span></span>'
-            f'<span class="tx"><span class="lab">{E(when(it))} · {SHELF[shelf(it)]}</span><h3>{E(it["title"])}</h3><p>{E(it.get("line", ""))}</p>'
-            f'<span class="cl">{E(it.get("client", ""))}{(" · " + E(tags)) if tags else ""}</span></span></a></li>')
+def flag(it):
+    return ('Client · ' + it['client'].split('·')[0].strip()) if shelf(it) == 'client' else 'Original'
+
+
+def card(it, i):
+    v = 'v' if it.get('vertical') else 'h'
+    return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card {v}" href="{E(it["id"])}.html" data-loop="../{E(it.get("loop", ""))}">'
+            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">▶ Play</span></span>'
+            f'<span class="meta"><span>{i:02d}</span><span>{E(when(it))}</span></span>'
+            f'<h3>{E(it["title"])}</h3><p>{E(it.get("line", ""))}</p></a></li>')
 
 
 def index_page(D):
     W = newest(D['work'])
     nC = sum(1 for it in W if shelf(it) == 'client')
-    r, st, c = D['reel'], D['studio'], D['contact']
-    play = ''.join(
-        f'<a class="card" href="../{E(p.get("site", ""))}"><span class="th"><img src="../{E(p.get("backdrop") or p.get("backLogo") or p.get("poster") or "")}" alt="" loading="lazy"></span>'
-        f'<span class="tx"><span class="lab">{E(" · ".join(p.get("tags", [])))}</span><h3>{E(p["name"])}</h3><p>{E(p.get("line", ""))}</p><span class="cl">{E(p.get("note", ""))}</span></span></a>'
-        for p in D['play'])
-    bio = lambda b: f'<div class="bio"><h3>{E(b["name"].title())}</h3><span class="lab">{E(b["role"])}</span><p class="q">{E(b["quote"])}</p><ul>{"".join("<li>%s</li>" % E(x) for x in b["points"])}</ul></div>'
+    st, c = D['studio'], D['contact']
+    roll = W[:5]
+    slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}" data-loop="../{E(it.get("loop", ""))}"><div class="in"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div></div>' for k, it in enumerate(roll))
+    names = ''.join(f'<li><a href="{E(it["id"])}.html" data-id="{E(it["id"])}" data-cap="{E(flag(it))} · {E(when(it))}" data-line="{E(it.get("line", ""))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
+    count = {}
+    for it in W:
+        for t in it.get('tags', []):
+            count[t] = count.get(t, 0) + 1
+    does = ''.join(f'<li>{E(t)}<sup>{count[t]}</sup></li>' for t in ORDER if t in count)
+    def pcard(p):
+        im = p.get('backdrop') or p.get('backLogo') or p.get('poster') or ''
+        logo = not p.get('backdrop') and p.get('backLogo')
+        return (f'<a class="pcard" href="../{E(p.get("site", ""))}"><span class="th{" logo" if logo else ""}"><img src="../{E(im)}" alt="" loading="lazy"></span>'
+                f'<h3>{E(p["name"].title() if p["name"].isupper() and len(p["name"]) > 6 else p["name"])}</h3><p>{E(p.get("about") or p.get("line", ""))}</p>'
+                f'<span class="tags">{"".join("<span>%s</span>" % E(t) for t in p.get("tags", []))}</span></a>')
+    play = ''.join(pcard(p) for p in D['play'])
+    bio = lambda b: (f'<article class="bio"><h3>{E(b["name"].title())}<span>{E(b["role"])}</span></h3><p class="q">{E(b["quote"])}</p>'
+                     f'<ul>{"".join("<li>%s</li>" % E(x) for x in b["points"])}</ul></article>')
     wa = re.sub(r'\D', '', c['whatsapp'])
-    desc = 'Every film by Fungii, a two-person AI film studio in Saigon, newest first: client work, originals and experiments.'
-    s = head('Work · Fungii Studio · AI film, properly directed', desc, SITE + '/work/', SITE + '/og.jpg')
-    s += topbar('work', '')
-    s += f'''<main>
-<section class="hero"><div class="wrap">
- <div><span class="lab">AI film · properly directed · Saigon</span><h1>Fungii Studio</h1>
-  <p class="lead">A two-person AI film studio. Every film we have made, newest first.</p>
-  <p class="fresh" hidden></p>
-  <a class="btn" href="#work">See the films ↓</a></div>
- <a class="reel" href="{E(r['youtube'])}" target="_blank" rel="noopener"><img src="../{E(r['poster'])}" alt="Still from the Fungii showreel" width="1280" height="720"><span class="go">▶ {E(r['title'])} · {E(r['format'].split('·')[-1].strip())}</span></a>
-</div></section>
-<section class="sec" id="work"><div class="wrap">
- <div class="bar"><h2>Work</h2><div class="chips" role="group" aria-label="Show">
-  <button type="button" data-k="all" aria-pressed="true">All <i>{len(W)}</i></button><button type="button" data-k="client" aria-pressed="false">Client work <i>{nC}</i></button><button type="button" data-k="orig" aria-pressed="false">Fungii originals <i>{len(W) - nC}</i></button></div></div>
+    desc = 'Fungii is a two-person AI film studio in Saigon. Every film we have made, newest first: client work, originals and experiments.'
+    s = head('Fungii Studio · AI film, properly directed', desc, SITE + '/work/', SITE + '/og.jpg', cls='home')
+    s += topbar('', '')
+    s += f"""<main id="main">
+<section class="roll" data-tone="dark" aria-label="Latest films">
+ <div class="stage">
+  <div class="slides" aria-hidden="true">{slides}</div>
+  <ol class="names">{names}</ol>
+  <div class="note" aria-live="polite"><p class="nn"><span class="nno">01</span> <span class="nnt">{E(roll[0].get("short") or roll[0]["title"])}</span></p><p class="nl">{E(roll[0].get("line", ""))}</p><a class="np" href="{E(roll[0]["id"])}.html" data-id="{E(roll[0]["id"])}">▶ Play the film</a></div>
+  <p class="bar" aria-hidden="true"><i></i></p>
+  <p class="rclock clock" aria-label="Studio time, Saigon">Saigon</p>
+  <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span></p>
+ </div>
+</section>
+<section class="say" aria-label="About Fungii">
+ <h1 class="sayh" data-rv="lines"><span class="w1">AI film.</span><span class="w3 prop">{''.join('<span class="%s m%d">%s</span>' % (PROP[k % 8], k % 8, E(ch)) for k, ch in enumerate('Properly'))}</span><span class="w4">directed.</span></h1>
+ <div class="sayp"><p>A two-person AI film studio in Saigon. Every film we have made, newest first.</p><a class="pill" href="#studio">Studio</a><p class="fresh" hidden></p></div>
+</section>
+<section class="feed" id="work">
+ <div class="fbar"><h2 data-rv>Work <span class="cnt">{len(W)} films</span></h2><div class="chips" role="group" aria-label="Show">
+  <button type="button" data-k="all" aria-pressed="true">All {len(W)}</button><button type="button" data-k="client" aria-pressed="false">Client {nC}</button><button type="button" data-k="orig" aria-pressed="false">Originals {len(W) - nC}</button></div></div>
  <ol class="grid">
-{chr(10).join(card(it) for it in W)}
+{chr(10).join(card(it, k + 1) for k, it in enumerate(W))}
  </ol>
-</div></section>
-<section class="sec" id="playground"><div class="wrap">
- <div class="bar"><h2>Playground</h2><span class="lab">Things we build for fun, free to use</span></div>
- <div class="play">{play}</div>
-</div></section>
-<section class="sec studio" id="studio"><div class="wrap">
- <h2>Studio</h2><p class="lead">{E(st['title'])}</p>
- <div class="bios">{bio(st['ares'])}{bio(st['nou'])}</div>
-</div></section>
-<section class="sec contact" id="contact"><div class="wrap">
- <h2>{E(' '.join(c['title']))}</h2><p class="lead">{E(c['lead'])}</p>
- <ul class="clist">
-  <li><span class="lab">Email</span><a href="mailto:{E(c['email'])}">{E(c['email'])}</a></li>
-  <li><span class="lab">Instagram</span><a href="https://instagram.com/{E(c['instagram'])}" target="_blank" rel="noopener">@{E(c['instagram'])}</a></li>
-  <li><span class="lab">WhatsApp</span><a href="https://wa.me/{wa}" target="_blank" rel="noopener">{E(c['whatsapp'])}</a></li>
+</section>
+<section class="playg" data-tone="dark" id="playground">
+ <h2 data-rv="lines"><span>Playground</span><span class="sub">Things we build for fun, free to use</span></h2>
+ <div class="prow">{play}</div>
+</section>
+<section class="studio" id="studio">
+ <div class="stl"><h2 data-rv="lines"><span>Two heads.</span> <span>One studio.</span></h2><p>{E(st['title'])}</p></div>
+ <div class="str">{bio(st['ares'])}{bio(st['nou'])}</div>
+</section>
+<section class="brief" id="contact">
+ <h2 class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="px2">{E(c['title'][2])}</span></h2>
+ <p class="lead">{E(c['lead'])}</p>
+ <ul class="stack">
+  <li><a href="mailto:{E(c['email'])}"><span class="day"><b>Mail</b>@</span><span class="tx"><b>{E(c['email'])}</b><i>{E(c['lead'])}</i></span><span class="now2">now</span></a></li>
+  <li><a href="https://instagram.com/{E(c['instagram'])}" target="_blank" rel="noopener"><span class="ico">IG</span><span class="tx"><b>@{E(c['instagram'])}</b><i>Instagram</i></span></a></li>
+  <li><a href="https://wa.me/{wa}" target="_blank" rel="noopener"><span class="ico">WA</span><span class="tx"><b>{E(c['whatsapp'])}</b><i>WhatsApp</i></span></a></li>
  </ul>
- <p class="place">{E(c['place'])}</p>
-</div></section>
+</section>
 </main>
-'''
+"""
     return s + foot(D)
 
 
@@ -214,39 +259,44 @@ def job_page(D, it, prev, nxt):
     v = bool(it.get('vertical'))
     body, draft = story(it['id'])
     url = SITE + '/work/' + it['id'] + '.html'
-    s = head(f'{it["title"]} · Fungii Studio', it.get('line') or it.get('desc', ''), url, SITE + '/' + it['poster'])
-    s += topbar('')
+    s = head(f'{it["title"]} · Fungii Studio', it.get('line') or it.get('desc', ''), url, SITE + '/' + it['poster'], cls='film')
+    s += topbar('work')
     yid = yt_id(it.get('youtube'))
     dur = (it.get('format') or '').split('·')[-1].strip()
-    watch = (f'<a class="btn pink" href="{E(it["youtube"])}" target="_blank" rel="noopener" data-yt="{E(yid)}" data-title="{E(it["title"])}">▶ Watch the film{(" · " + E(dur)) if dur else ""}</a>' if it.get('youtube') else '')
+    watch = (f'<a class="watch" href="{E(it["youtube"])}" target="_blank" rel="noopener" data-yt="{E(yid)}" data-title="{E(it["title"])}">▶ Watch on YouTube{(" · " + E(dur)) if dur else ""}</a>' if it.get('youtube') else '')
     tags = ''.join('<span>%s</span>' % E(t) for t in it.get('tags', []))
-    s += f'''<main class="wrap"><article data-id="{E(it['id'])}">
-<p class="crumb"><a href="index.html#work">Work</a> / {SHELF[shelf(it)]}</p>
-<div class="job-head{' v' if v else ''}">
- <div class="media"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video>{watch}</div>
- <div class="info">
-  <span class="lab">{E(when(it))} · {SHELF[shelf(it)]} <span class="nw" hidden>New</span></span>
-  <h1>{E(it['title'])}</h1>
-  <p class="line">{E(it.get('line', ''))}</p>
-  <dl class="facts"><dt>Client</dt><dd>{E(it.get('client', ''))}</dd><dt>Format</dt><dd>{E(it.get('format', ''))}</dd>{('<dt>Fungii did</dt><dd class="tags">' + tags + '</dd>') if tags else ''}</dl>
-  <p class="desc">{E(it.get('desc', ''))}</p>
-  {('<a class="btn plain" href="' + E(it['youtube']) + '" target="_blank" rel="noopener">Watch on YouTube ↗</a>') if it.get('youtube') else ''}
- </div>
-</div>
-'''
+    story_html = ''
     if body and (not draft or PREVIEW):
         note = '<div class="draft"><b>Draft · not on the live site</b>This write-up is a placeholder. It goes live once the draft line is removed from its file.</div>' if draft else ''
-        s += f'<section class="story" aria-label="The story">{note}{body}</section>\n'
+        story_html = f'<div class="story">{note}{body}</div>'
     pn = ''
-    if prev:
-        pn += f'<a class="pv" href="{E(prev["id"])}.html"><span class="lab">← Newer</span><b>{E(prev["title"])}</b></a>'
-    if nxt:
-        pn += f'<a class="nx" href="{E(nxt["id"])}.html"><span class="lab">Older →</span><b>{E(nxt["title"])}</b></a>'
+    for cls_, lab, x in (('pv', '← Newer', prev), ('nx', 'Older →', nxt)):
+        if x:
+            pn += (f'<a class="{cls_}" href="{E(x["id"])}.html"><span class="pth{" v" if x.get("vertical") else ""}"><img src="../{E(x["poster"])}" alt="" loading="lazy"></span>'
+                   f'<span class="k">{lab}</span><b>{E(x["title"])}</b></a>')
     c = D['contact']
-    s += f'''<nav class="pn" aria-label="More films">{pn}</nav>
-<aside class="brief"><p>Got a brief?</p><a class="btn" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
+    s += f"""<main id="main"><article data-id="{E(it['id'])}">
+<div class="fmedia{' v' if v else ''}"><div class="media" data-tone="dark">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame" data-yt="{E(yid)}" data-title="{E(it['title'])}"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
+<header class="fhead">
+ <p class="pills"><span>{E(flag(it))}</span><span>{E(when(it))}</span><span class="nw" hidden>New</span></p>
+ <h1 data-rv>{E(it['title'])}</h1>
+ <div class="fsub"><p class="fline">{E(it.get('line', ''))}</p>
+  <p class="fcred">Client: {E(it.get('client', ''))}<br>Format: {E(it.get('format', ''))}</p></div>
+</header>
+<section class="fbody">
+ <p class="k side">{SHELF[shelf(it)]}</p>
+ <div class="fr">
+  <p class="k">Background</p>
+  <p class="big">{E(it.get('desc', ''))}</p>
+  {story_html}
+  {('<p class="k">Fungii did</p><p class="chipsx">' + tags + '</p>') if tags else ''}
+  {('<p class="k">Watch</p><p><a class="ext" href="' + E(it['youtube']) + '" target="_blank" rel="noopener">↳ YouTube</a></p>') if it.get('youtube') else ''}
+ </div>
+</section>
+<nav class="pn" aria-label="More films">{pn}</nav>
+<aside class="fbrief"><p class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="px2">{E(c['title'][2])}</span></p><a class="pill" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
 </article></main>
-'''
+"""
     return s + foot(D)
 
 
