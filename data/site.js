@@ -314,7 +314,7 @@ window.FUNGII = /*DATA*/{
  ],
  "roll": [
   "saree",
-  "noa",
+  "xmasgift",
   "extreme",
   "fashion",
   "mientay"
