@@ -10,10 +10,10 @@
   var isNew=function(id){var it=byId[id];return !!(it&&F.isNew&&F.isNew(it));};
   var store=function(k,v){try{localStorage.setItem(k,v);}catch(e){}};
   // the full films are on YouTube; its player only plays inside our own site, elsewhere we show the silent clip
-  var OWN=/(^|\.)fungiistudio\.com$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var OWN=true;  // the full film always plays from YouTube in place
   var ytId=function(u){var m=/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(u||'');return m?m[1]:'';};
   var ytSrc=function(id,mute){return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1&modestbranding=1'+(mute?'&mute=1':'');};
-  var COLORS=['#FF55BB','#F2FFA0'];  // Fungii pink and Fungii lime, as on the 3D site
+  var COLORS=['#FF55BB','#F2FFA0','#6EE8FF','#2BD1B0','#FFB8B0','#FF4F33','#0096E8'];  // the Fungii palette: pink, lime, cyan, teal, salmon, red, blue
 
   // which version this visitor picked with the switch: the home page opens that one next time
   $$('[data-ver]').forEach(function(a){a.addEventListener('click',function(){store('fg-ver',a.getAttribute('data-ver'));});});
@@ -27,6 +27,11 @@
       if(clock)clock.textContent=parts.weekday+' '+parts.day+' '+parts.month+', Saigon, '+parts.hour+':'+parts.minute;
       if(day)day.innerHTML='<b>'+parts.weekday+'</b>'+parts.day;}catch(e){}};
   tick();setInterval(tick,20000);
+
+  // the name in the footer runs exactly edge to edge
+  var mark=document.querySelector('.mark');
+  var fit=function(){if(!mark)return;mark.style.fontSize='';var sp=mark.firstElementChild,w=sp?sp.getBoundingClientRect().width:0,W=mark.clientWidth;if(w&&W){var fs=parseFloat(getComputedStyle(mark).fontSize);mark.style.fontSize=(fs*W/w*.995)+'px';}};
+  if(mark){fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}
 
   // NEW marks: anything added since this visitor's last visit (first visit: the last three weeks)
   $$('[data-id]').forEach(function(el){$$('.nw',el).forEach(function(n){n.hidden=!isNew(el.getAttribute('data-id'));});});
@@ -126,7 +131,7 @@
   // a film's page: the film itself starts at once (muted, as browsers ask); YouTube's own button turns the sound on
   $$('.media video').forEach(function(v){if(REDUCE){v.removeAttribute('autoplay');v.pause();}});
   $$('.media .frame[data-yt]').forEach(function(fr){var id=fr.getAttribute('data-yt');if(!OWN||!id)return;
-    var f=document.createElement('iframe');f.src=ytSrc(id,true);f.title=fr.getAttribute('data-title')||'Film';
+    var f=document.createElement('iframe');f.src=ytSrc(id,true);f.referrerPolicy='strict-origin-when-cross-origin';f.title=fr.getAttribute('data-title')||'Film';
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;fr.innerHTML='';fr.appendChild(f);fr.closest('.media').classList.add('live');});
 
   // the player: pick a film anywhere on the home page and it plays right there, with sound; arrow keys for the next one
@@ -134,12 +139,16 @@
   if(document.body.classList.contains('home')&&films.length){
     var pl=null,at=0,back=null;
     var build=function(){pl=document.createElement('div');pl.className='pl';pl.hidden=true;pl.setAttribute('role','dialog');pl.setAttribute('aria-modal','true');pl.setAttribute('aria-label','Film player');
-      pl.innerHTML='<button class="x" type="button">Close ✕</button><div class="scr"><div class="box"></div></div><div class="inf"><p class="pno"></p><h2></h2><p class="pli"></p><p class="tip" hidden></p><p class="row"><button type="button" class="pv">← Prev</button><button type="button" class="nx">Next →</button><a class="ab">About the film</a><a class="yt" target="_blank" rel="noopener">YouTube ↗</a></p></div>';
+      pl.innerHTML='<button class="x" type="button">Close ✕</button><div class="scr"><span class="side l" aria-hidden="true">←</span><div class="box"></div><span class="side r" aria-hidden="true">→</span></div><span class="cur" hidden></span><div class="inf"><p class="pno"></p><h2></h2><p class="pli"></p><p class="tip" hidden></p><p class="row"><button type="button" class="pv">← Prev</button><button type="button" class="nx">Next →</button><a class="ab">About the film</a><a class="yt" target="_blank" rel="noopener">YouTube ↗</a></p></div>';
       document.body.appendChild(pl);if(!REDUCE)$$('.row a,.row button,.x',pl).forEach(rollText);
       pl.querySelector('.x').addEventListener('click',close);
       pl.querySelector('.pv').addEventListener('click',function(){show(at-1);});
       pl.querySelector('.nx').addEventListener('click',function(){show(at+1);});
-      pl.addEventListener('click',function(e){if(e.target===pl||e.target.classList.contains('scr'))close();});};
+      // click anywhere around the film: the left half goes back, the right half goes on, round and round
+      var cur=pl.querySelector('.cur'),free=function(t){return !(t.closest('.box,a,button,.inf'));};
+      pl.addEventListener('mousemove',function(e){if(!free(e.target)){cur.hidden=true;return;}cur.hidden=false;cur.textContent=e.clientX<innerWidth/2?'← Prev':'Next →';cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+      pl.addEventListener('mouseleave',function(){cur.hidden=true;});
+      pl.addEventListener('click',function(e){if(!free(e.target))return;show(e.clientX<innerWidth/2?at-1:at+1);if(!cur.hidden)cur.textContent=e.clientX<innerWidth/2?'← Prev':'Next →';});};
     var show=function(i){at=(i+films.length)%films.length;var it=films[at],id=ytId(it.youtube),box=pl.querySelector('.box'),tip=pl.querySelector('.tip');
       pl.style.setProperty('--hl',COLORS[at%COLORS.length]);pl.classList.toggle('v',!!it.vertical);
       pl.querySelector('.pno').textContent=pad(at+1)+' / '+pad(films.length)+' · '+(it.client||'');
@@ -147,7 +156,7 @@
       pl.querySelector('.ab').href=encodeURIComponent(it.id)+'.html';
       var yt=pl.querySelector('.yt');yt.hidden=!it.youtube;if(it.youtube)yt.href=it.youtube;
       box.innerHTML='';
-      if(OWN&&id){var f=document.createElement('iframe');f.src=ytSrc(id,false);f.title=it.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;box.appendChild(f);tip.hidden=true;}
+      if(OWN&&id){var f=document.createElement('iframe');f.src=ytSrc(id,false);f.title=it.title;f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;box.appendChild(f);tip.hidden=true;}
       else{var v=document.createElement('video');v.src='../'+it.loop;v.poster='../'+it.poster;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.controls=true;box.appendChild(v);
         var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});tip.hidden=false;tip.textContent='A silent clip here. The full film plays in this spot on fungiistudio.com, or on YouTube.';}};
     var open=function(id){if(!pl)build();var i=0;films.forEach(function(it,k){if(it.id===id)i=k;});back=document.activeElement;
