@@ -98,27 +98,6 @@ window.FUNGII = /*DATA*/{
    "vertical": true
   },
   {
-   "id": "lantern",
-   "date": "2026-10-23",
-   "added": "2026-10-23",
-   "title": "The Lantern That Carries You",
-   "short": "Lantern",
-   "client": "Fungii original · idea film",
-   "year": "2026",
-   "format": "AI idea film · 9:16 · 0:56",
-   "line": "Every kid wished their lantern could come alive. So we made ours one.",
-   "desc": "Growing up in Vietnam, we carried paper lanterns every Mid-Autumn night, secretly hoping they’d wake up like a pet. That tiny wish became our short film Trung Thu Rất Khả Thi. The hardest part: making each lantern creature hand off to the next without breaking the match cut.",
-   "tags": [
-    "Idea",
-    "Direction",
-    "AI generation"
-   ],
-   "youtube": "https://youtube.com/shorts/FKfknZgbE_I",
-   "loop": "media/lantern-loop.mp4",
-   "poster": "media/lantern.jpg",
-   "vertical": true
-  },
-  {
    "id": "vivera",
    "date": "2026-10-20",
    "added": "2026-10-20",
@@ -319,6 +298,9 @@ window.FUNGII = /*DATA*/{
   "fashion",
   "mientay"
  ],
+ "moved": {
+  "lantern": "trungthu"
+ },
  "play": [
   {
    "id": "vivera",

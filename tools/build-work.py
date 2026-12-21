@@ -71,6 +71,13 @@ def markdown(src):
         m = re.match(r'(#{2,3})\s+(.*)', line)
         if m:
             flush(); out.append('<h%d>%s</h%d>' % (len(m[1]), inline(m[2]), len(m[1]))); continue
+        # a YouTube film inside a write-up: ::youtube <link> <poster> [v] ["caption"]; it plays in place when pressed
+        m = re.match(r'::youtube\s+(\S+)\s+(\S+)(\s+v)?(?:\s+"([^"]*)")?\s*$', line)
+        if m:
+            flush(); cap = m[4] or ''
+            out.append('<figure class="ytf%s"><button type="button" class="ytb" data-yt="%s" aria-label="%s"><img src="%s" alt="" loading="lazy"><span class="pb">&#9654; Play</span></button>%s</figure>'
+                       % (' v' if m[3] else '', E(yt_id(m[1])), E('Play: ' + (cap or 'film')), E(m[2]), '<figcaption>%s</figcaption>' % inline(cap) if cap else ''))
+            continue
         m = re.match(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$', line)
         if m:
             flush(); out.append('<figure><img src="%s" alt="%s" loading="lazy">%s</figure>' % (E(m[2]), E(m[1]), '<figcaption>%s</figcaption>' % inline(m[3]) if m[3] else '')); continue
@@ -333,6 +340,10 @@ def main():
     write('index.html', index_page(D))
     for i, it in enumerate(W):
         write(it['id'] + '.html', job_page(D, it, W[i - 1] if i else None, W[i + 1] if i + 1 < len(W) else None))
+    for old_id, new_id in D.get('moved', {}).items():  # a film that left the list: its old address opens where it went
+        write(old_id + '.html', '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Fungii Studio</title>'
+              f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}/work/{new_id}.html">'
+              f'<meta http-equiv="refresh" content="0; url={new_id}.html"></head><body><p><a href="{new_id}.html">This film now lives here.</a></p></body></html>\n')
     write('feed.xml', feed(D))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap(D))
     print('built work/index.html and %d film pages%s' % (len(W), ' (preview: drafts shown)' if PREVIEW else ''))

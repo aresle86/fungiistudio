@@ -234,6 +234,11 @@
     var f=document.createElement('iframe');f.src=ytSrc(id,true);f.referrerPolicy='strict-origin-when-cross-origin';f.title=fr.getAttribute('data-title')||'Film';
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;fr.innerHTML='';fr.appendChild(f);fr.closest('.media').classList.add('live');});
 
+  // a film inside a write-up plays in place when pressed, with sound
+  $$('.ytf .ytb').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-yt');if(!id||b.querySelector('iframe'))return;
+    var f=document.createElement('iframe');f.src=ytSrc(id,false);f.title=b.getAttribute('aria-label')||'Film';f.referrerPolicy='strict-origin-when-cross-origin';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.innerHTML='';b.appendChild(f);b.style.cursor='auto';});});
+
   // the player: pick a film anywhere on the home page and it plays right there, with sound; arrow keys for the next one
   var films=(F.byNewest?F.byNewest(F.work||[]):(F.work||[])).filter(function(it){return it.youtube||it.loop;});
   if(document.body.classList.contains('home')&&films.length){
