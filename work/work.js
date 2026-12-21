@@ -119,7 +119,8 @@
       items.forEach(function(li,k){li.classList.toggle('hl',k===i);if(k===i)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current');});
       document.body.style.setProperty('--hl',COLORS[i%COLORS.length]);
       if(note){var fill=function(){note.querySelector('.nno').textContent=pad(i+1);note.querySelector('.nnt').textContent=a.textContent;
-          note.querySelector('.nl').textContent=a.getAttribute('data-line')||'';var np=note.querySelector('.np');np.href=a.getAttribute('href');np.setAttribute('data-id',a.getAttribute('data-id'));note.classList.remove('swap');};
+          note.querySelector('.nl').textContent=a.getAttribute('data-line')||'';var np=note.querySelector('.np');np.href=a.getAttribute('href');np.setAttribute('data-id',a.getAttribute('data-id'));
+          if(a.hasAttribute('data-story'))np.setAttribute('data-story','1');else np.removeAttribute('data-story');note.classList.remove('swap');};
         if(REDUCE||was<0)fill();else{note.classList.add('swap');clearTimeout(note._t);note._t=setTimeout(fill,180);}}};
     var draw=function(p){
       slides.forEach(function(s,k){var inn=INN[k];
@@ -270,6 +271,7 @@
     document.addEventListener('keydown',function(e){if(!pl||pl.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);});
     document.addEventListener('click',function(e){if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       var a=e.target.closest&&e.target.closest('.grid .card,.names a,.np');if(!a)return;
+      if(a.hasAttribute('data-story'))return;  // a film with a write-up: go to its page, the film plays on top and the write-up follows
       var host=a.closest('[data-id]'),id=a.getAttribute('data-id')||(host&&host.getAttribute('data-id'));if(!id||!byId[id])return;
       e.preventDefault();e.stopPropagation();open(id);},true);
   }

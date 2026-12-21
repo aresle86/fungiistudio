@@ -181,14 +181,20 @@ def foot(D):
 """
 
 
+def has_story(it):
+    # a film with a write-up opens its own page (film on top, write-up under it) rather than the in-page player
+    body, draft = story(it['id'])
+    return bool(body) and (not draft or PREVIEW)
+
+
 def flag(it):
     return ('Client · ' + it['client'].split('·')[0].strip()) if shelf(it) == 'client' else 'Original'
 
 
 def card(it, i):
     v = 'v' if it.get('vertical') else 'h'
-    return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card {v}{' gr' if it.get('grain') else ''}" href="{E(it["id"])}.html" data-loop="../{E(it.get("loop", ""))}">'
-            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">▶ Play</span></span>'
+    return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card {v}{' gr' if it.get('grain') else ''}" href="{E(it["id"])}.html"{' data-story="1"' if has_story(it) else ''} data-loop="../{E(it.get("loop", ""))}">'
+            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">{'▶ Watch &amp; read' if has_story(it) else '▶ Play'}</span></span>'
             f'<span class="meta"><span>{i:02d}</span><span>{E(when(it))}</span></span>'
             f'<h3>{E(it["title"])}</h3><p>{E(it.get("line", ""))}</p></a></li>')
 
@@ -201,7 +207,7 @@ def index_page(D):
     ids = {x['id']: x for x in W}
     roll = [ids[i] for i in D.get('roll', []) if i in ids] or W[:5]
     slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}{" gr" if it.get("grain") else ""}" data-loop="../{E(it.get("loop", ""))}"><div class="in"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div></div>' for k, it in enumerate(roll))
-    names = ''.join(f'<li><a href="{E(it["id"])}.html" data-id="{E(it["id"])}" data-cap="{E(flag(it))} · {E(when(it))}" data-line="{E(it.get("line", ""))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
+    names = ''.join(f'<li><a href="{E(it["id"])}.html" data-id="{E(it["id"])}"{' data-story="1"' if has_story(it) else ''} data-cap="{E(flag(it))} · {E(when(it))}" data-line="{E(it.get("line", ""))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
     count = {}
     for it in W:
         for t in it.get('tags', []):
