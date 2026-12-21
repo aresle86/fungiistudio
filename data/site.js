@@ -11,6 +11,29 @@
 window.FUNGII = /*DATA*/{
  "work": [
   {
+   "id": "saree",
+   "date": "2026-12-21",
+   "added": "2026-12-21",
+   "title": "World Saree Day Anthem",
+   "short": "World Saree Day",
+   "client": "Laxmipati · with DO · World Saree Day",
+   "year": "2026",
+   "format": "AI film · 16:9 · 1:35",
+   "shelf": "client",
+   "line": "Five thousand years of the saree, worn by the women moving India forward.",
+   "desc": "For Laxmipati’s World Saree Day, with the agency DO, Fungii turned DO’s anthem script into an AI film about the saree’s 5,000-year story: a mother’s postcard to her daughter opens onto farmland, a classroom, an army line, ISRO mission control, a news studio and the Red Fort, where women in saree raise the flag together. Fungii built the treatment and visual script, twelve environments and twenty-eight shots, then cut and graded the film.",
+   "tags": [
+    "Storyboard",
+    "Art direction",
+    "Direction",
+    "AI generation"
+   ],
+   "youtube": "",
+   "loop": "media/saree-loop.mp4",
+   "poster": "media/saree.jpg",
+   "vertical": false
+  },
+  {
    "id": "noa",
    "date": "2026-12-04",
    "added": "2026-12-04",
