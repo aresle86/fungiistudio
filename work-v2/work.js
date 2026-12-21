@@ -22,11 +22,32 @@
   try{var why=sessionStorage.getItem('fg-lite');var lb=document.querySelector('.lite');if(why&&lb){lb.hidden=false;sessionStorage.removeItem('fg-lite');}}catch(e){}
 
   // studio time, Saigon (the bar) and today's date on the mail note
-  var clock=document.querySelector('.clock'),day=document.querySelector('.day');
+  var clocks=$$('.clock'),day=document.querySelector('.day');
   var tick=function(){try{var parts={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){parts[p.type]=p.value;});
-      if(clock)clock.textContent=parts.weekday+' '+parts.day+' '+parts.month+', Saigon, '+parts.hour+':'+parts.minute;
+      clocks.forEach(function(c){c.textContent=parts.weekday+' '+parts.day+' '+parts.month+' · Saigon · '+parts.hour+':'+parts.minute;});
       if(day)day.innerHTML='<b>'+parts.weekday+'</b>'+parts.day;}catch(e){}};
   tick();setInterval(tick,20000);
+
+  // the top bar stays as it is and only turns white where it would be hard to read: over the films, the black bands,
+  // or a film still whose top is dark; over a pale still it stays black
+  var bar0=document.querySelector('.top');
+  var toneAt=function(){if(!bar0)return;var y=Math.max(8,Math.round(bar0.offsetHeight/2)),dark=false,els=document.elementsFromPoint?document.elementsFromPoint(innerWidth/2,y):[];
+    for(var i=0;i<els.length;i++){var el=els[i];if(bar0.contains(el))continue;var t=el.closest('[data-tone]');dark=!!t&&t.getAttribute('data-tone')==='dark';break;}
+    bar0.classList.toggle('dark',dark);};
+  var toneQ=false;var toneSoon=function(){if(toneQ)return;toneQ=true;requestAnimationFrame(function(){toneQ=false;toneAt();});};
+  addEventListener('scroll',toneSoon,{passive:true});addEventListener('resize',toneSoon);toneSoon();
+  // how light the top of a still is (0 to 255), read once from the picture itself
+  var lightTop=function(img,cb){var go=function(){try{var c=document.createElement('canvas');c.width=24;c.height=6;var x=c.getContext('2d');
+      x.drawImage(img,0,0,img.naturalWidth,img.naturalHeight*.16,0,0,24,6);var d=x.getImageData(0,0,24,6).data,sum=0;
+      for(var i=0;i<d.length;i+=4)sum+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];cb(sum/(d.length/4));}catch(e){}};
+    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});};
+
+  // the phone menu
+  var mbtn=document.querySelector('.mbtn'),mnav=document.getElementById('mnav');
+  if(mbtn&&mnav){var setM=function(open){mnav.hidden=!open;document.body.classList.toggle('mopen',open);mbtn.setAttribute('aria-expanded',String(open));mbtn.textContent=open?'Close':'Menu';};
+    mbtn.addEventListener('click',function(){setM(mnav.hidden);});
+    $$('a',mnav).forEach(function(a){a.addEventListener('click',function(){setM(false);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mnav.hidden)setM(false);});}
 
   // the name in the footer runs exactly edge to edge
   var mark=document.querySelector('.mark');
@@ -50,7 +71,11 @@
     var clamp=function(x,a,b){return x<a?a:x>b?b:x;},ease=function(t){return t*t*(3-2*t);};
     var vid=function(i){var s=slides[i];if(!s||REDUCE||!s.getAttribute('data-loop'))return null;var v=s.querySelector('video');
       if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=s.getAttribute('data-loop');s.querySelector('.in').appendChild(v);}return v;};
-    var measure=function(){var li=items[0];if(!li)return;var t=li.style.transform,w=li.style.fontStretch;li.style.transform='none';li.style.fontStretch='';H=li.offsetHeight;li.style.transform=t;li.style.fontStretch=w;};
+    slides.forEach(function(sl,k){var im=sl.querySelector('img');if(!im)return;if(k>0&&im.loading==='lazy')im.loading='eager';
+      lightTop(im,function(l){sl.setAttribute('data-tone',l>170?'light':'dark');if(k===on){roll.setAttribute('data-tone',sl.getAttribute('data-tone'));toneSoon();}});});
+    var fitK=[];
+    var measure=function(){var W=list.clientWidth||innerWidth;items.forEach(function(li,k){var t=li.style.transform,w=li.style.fontStretch;li.style.transform='none';li.style.fontStretch='';
+        if(k===0)H=li.offsetHeight;fitK[k]=Math.min(1,W/Math.max(1,li.scrollWidth));li.style.transform=t;li.style.fontStretch=w;});};
     // a name is full size below the middle line; crossing it, it shrinks to a small label and narrows (Archivo's width axis)
     var size=function(d){return d>=0?1:d>-1?1+.78*d:.22;};
     var now=function(i){if(i===on)return;var was=on;on=i;
@@ -60,6 +85,7 @@
       var a=items[i].querySelector('a');ci.textContent=pad(i+1)+' / '+pad(N);ct.textContent=a.getAttribute('data-cap')||'';
       items.forEach(function(li,k){li.classList.toggle('hl',k===i);if(k===i)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current');});
       document.body.style.setProperty('--hl',COLORS[i%COLORS.length]);
+      roll.setAttribute('data-tone',slides[i].getAttribute('data-tone')||'dark');toneSoon();
       if(note){var fill=function(){note.querySelector('.nno').textContent=pad(i+1);note.querySelector('.nnt').textContent=a.textContent;
           note.querySelector('.nl').textContent=a.getAttribute('data-line')||'';var np=note.querySelector('.np');np.href=a.getAttribute('href');np.setAttribute('data-id',a.getAttribute('data-id'));note.classList.remove('swap');};
         if(REDUCE||was<0)fill();else{note.classList.add('swap');clearTimeout(note._t);note._t=setTimeout(fill,180);}}};
@@ -71,9 +97,10 @@
         else if(k===0)inn.style.transform='none';});
       if(!H)measure();
       var b=Math.floor(p),Y=[],S=[];for(var k=0;k<N;k++)S[k]=size(k-p);
-      if(b<N){Y[b]=-(p-b)*S[b]*H;for(k=b+1;k<N;k++)Y[k]=Y[k-1]+S[k-1]*H;for(k=b-1;k>=0;k--)Y[k]=Y[k+1]-S[k]*H;}
+      var F2=function(k){return S[k]*(fitK[k]||1)*H;};
+      if(b<N){Y[b]=-(p-b)*F2(b);for(k=b+1;k<N;k++)Y[k]=Y[k-1]+F2(k-1);for(k=b-1;k>=0;k--)Y[k]=Y[k+1]-F2(k);}
       items.forEach(function(li,k){var sc=S[k],t=(sc-.22)/.78;li.style.top='0';
-        li.style.transform='translate3d(0,'+Y[k].toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+        li.style.transform='translate3d(0,'+Y[k].toFixed(1)+'px,0) scale('+(sc*(fitK[k]||1)).toFixed(4)+')';
         li.style.fontStretch=(70+42*t).toFixed(1)+'%';});
       if(bar)bar.style.width=(N>1?p/(N-1)*100:100).toFixed(2)+'%';
       now(clamp(Math.round(p),0,N-1));};
@@ -93,8 +120,6 @@
       scrollTo({top:y,behavior:REDUCE?'auto':'smooth'});});
     roll.style.cursor='pointer';
   }
-
-  // the name in the footer runs exactly edge to edge
 
   // 3 · shelf filter on the work feed
   var chips=$$('.chips button'),cards=$$('.grid > li');
@@ -119,14 +144,18 @@
   // big type rises out of its own line as it comes into view
   var rv=$$('[data-rv]');
   rv.forEach(function(el){var n=0,wrap=function(node){var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);m.appendChild(i);node.parentNode.insertBefore(m,node);i.appendChild(node);};
-    if(el.getAttribute('data-rv')==='lines'){$$(':scope > *',el).forEach(function(c){var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);while(c.firstChild)i.appendChild(c.firstChild);m.appendChild(i);c.appendChild(m);});return;}
+    if(el.getAttribute('data-rv')==='lines'){$$(':scope > *',el).forEach(function(c){var m=document.createElement('span');m.className='mk ln';var i=document.createElement('i');i.style.setProperty('--i',n++);while(c.firstChild)i.appendChild(c.firstChild);m.appendChild(i);c.appendChild(m);});return;}
     Array.prototype.slice.call(el.childNodes).forEach(function(node){
       if(node.nodeType===3){var parts=node.nodeValue.split(/(\s+)/);var frag=document.createDocumentFragment();
         parts.forEach(function(t){if(!t)return;if(/^\s+$/.test(t))frag.appendChild(document.createTextNode(t));else{var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);i.textContent=t;m.appendChild(i);frag.appendChild(m);}});
         el.replaceChild(frag,node);}
       else if(node.nodeType===1)wrap(node);});});
-  if(REDUCE||!('IntersectionObserver' in window))rv.forEach(function(el){el.classList.add('in');});
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});rv.forEach(function(el){io.observe(el);});}
+  // a heading set with display:contents has no box of its own, so it is measured by its first line
+  var pending=rv.slice();
+  var reveal=function(){pending=pending.filter(function(el){var box=getComputedStyle(el).display==='contents'?el.firstElementChild:el;
+      var r=box?box.getBoundingClientRect():{top:0};if(r.top<innerHeight*.9){el.classList.add('in');return false;}return true;});
+    if(!pending.length)removeEventListener('scroll',reveal);};
+  if(REDUCE)rv.forEach(function(el){el.classList.add('in');});else{addEventListener('scroll',reveal,{passive:true});addEventListener('resize',reveal);reveal();setTimeout(reveal,400);}
 
   // a film's page: the film itself starts at once (muted, as browsers ask); YouTube's own button turns the sound on
   $$('.media video').forEach(function(v){if(REDUCE){v.removeAttribute('autoplay');v.pause();}});
