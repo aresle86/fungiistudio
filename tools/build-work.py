@@ -107,7 +107,9 @@ def story(id_):
 # ---------- page parts ----------
 # v2 (Dec 2026): the readable site is a full site of its own, set like an editorial studio site:
 # a scroll-through "film roll" with huge type, a work feed, what we do, playground, studio, contact, a black footer.
-FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=Share+Tech+Mono&family=Shrikhand&display=swap'
+# the same mix as the 3D studio: a wide black grotesk, an italic serif, a pixel face and a mono, one letter at a time in 'Properly'
+PROP = ['si', 'px', 'gw', 'si', 'mo', 'gc', 'pxb', 'si']
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
 ORDER = ['Idea', 'Script', 'Storyboard', 'Art direction', 'Product design', 'Direction', '3D blocking', 'Shoot', 'AI generation', 'Animation', 'VFX', 'Sound']
@@ -186,7 +188,7 @@ def index_page(D):
     nC = sum(1 for it in W if shelf(it) == 'client')
     st, c = D['studio'], D['contact']
     roll = W[:6]
-    slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}" data-loop="../{E(it.get("loop", ""))}"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div>' for k, it in enumerate(roll))
+    slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}" data-loop="../{E(it.get("loop", ""))}"><div class="in"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div></div>' for k, it in enumerate(roll))
     names = ''.join(f'<li><a href="{E(it["id"])}.html" data-cap="{E(flag(it))} · {E(when(it))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
     count = {}
     for it in W:
@@ -210,14 +212,13 @@ def index_page(D):
 <section class="roll" aria-label="Latest films">
  <div class="stage">
   <div class="slides" aria-hidden="true">{slides}</div>
-  <a class="now" href="{E(roll[0]['id'])}.html">{E(roll[0].get('short') or roll[0]['title'])}</a>
-  <p class="word" aria-hidden="true"><span>Fungii</span><span>·</span><span>Studio</span></p>
   <ol class="names">{names}</ol>
+  <p class="bar" aria-hidden="true"><i></i></p>
   <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span></p>
  </div>
 </section>
 <section class="say" aria-label="About Fungii">
- <h1 class="sayh"><span class="w1">AI</span><span class="w2">film,</span><span class="w3">properly</span><span class="w4">directed.</span></h1>
+ <h1 class="sayh"><span class="w1">AI film.</span><span class="w3 prop">{''.join('<span class="%s m%d">%s</span>' % (PROP[k % 8], k % 8, E(ch)) for k, ch in enumerate('Properly'))}</span><span class="w4">directed.</span></h1>
  <div class="sayp"><p>A two-person AI film studio in Saigon. Every film we have made, newest first.</p><a class="pill" href="#studio">Studio</a><p class="fresh" hidden></p></div>
 </section>
 <section class="feed" id="work">
@@ -241,7 +242,8 @@ def index_page(D):
  <div class="str">{bio(st['ares'])}{bio(st['nou'])}</div>
 </section>
 <section class="brief" id="contact">
- <h2 class="k">{E(' '.join(c['title']))} <b>{E(c['lead'].split('.')[0])}.</b></h2>
+ <h2 class="gab"><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></h2>
+ <p class="lead">{E(c['lead'])}</p>
  <ul class="stack">
   <li><a href="mailto:{E(c['email'])}"><span class="day"><b>Mail</b>@</span><span class="tx"><b>{E(c['email'])}</b><i>{E(c['lead'])}</i></span><span class="now2">now</span></a></li>
   <li><a href="https://instagram.com/{E(c['instagram'])}" target="_blank" rel="noopener"><span class="ico">IG</span><span class="tx"><b>@{E(c['instagram'])}</b><i>Instagram</i></span></a></li>
@@ -292,7 +294,7 @@ def job_page(D, it, prev, nxt):
  </div>
 </section>
 <nav class="pn" aria-label="More films">{pn}</nav>
-<aside class="fbrief"><p>{E(' '.join(c['title']))}</p><a class="pill" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
+<aside class="fbrief"><p class="gab"><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></p><a class="pill" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
 </article></main>
 """
     return s + foot(D)
