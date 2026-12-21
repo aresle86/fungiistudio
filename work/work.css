@@ -68,7 +68,7 @@ a:hover>.rl>span,button:hover>.rl>span,a:focus-visible>.rl>span,button:focus-vis
 .mnav{position:fixed;inset:0;z-index:39;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:calc(var(--top) + 32px) var(--pad) calc(32px + env(safe-area-inset-bottom,0px))}
 .mnav[hidden]{display:none}
 .mnav nav{display:flex;flex-direction:column}
-.mnav nav a{font:900 15vw/.92 var(--grot);font-stretch:112%;letter-spacing:-.04em;text-transform:uppercase}
+.mnav nav a{font:900 12.4vw/.92 var(--grot);font-stretch:112%;letter-spacing:-.04em;text-transform:uppercase}
 .mnav nav a[aria-current],.mnav nav a:active{color:var(--lime)}
 .mver{display:flex;gap:10px}
 .mver a{font:900 13px/1 var(--grot);font-stretch:118%;text-transform:uppercase;border:2px solid #fff;border-radius:999px;padding:10px 14px}
