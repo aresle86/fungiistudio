@@ -13,6 +13,30 @@
   var OWN=true;  // the full film always plays from YouTube in place
   var ytId=function(u){var m=/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(u||'');return m?m[1]:'';};
   var ytSrc=function(id,mute){return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1&modestbranding=1'+(mute?'&mute=1':'');};
+  // 0 · momentum, as on Bennett & Clive (the way Lenis does it): on a desktop the wheel moves a target and the
+  // page glides after it; phones keep their own native momentum. The motion further down reads the glide's speed.
+  var cl=function(x,a,b){return x<a?a:x>b?b:x;};
+  var SMOOTH=!REDUCE&&FINE,GL={y:0,t:0,id:0,on:false};
+  var maxY=function(){return Math.max(0,document.documentElement.scrollHeight-innerHeight);};
+  var glide=function(id){if(id!==GL.id)return;var d=GL.t-GL.y;
+    if(Math.abs(d)<.4){GL.y=GL.t;scrollTo(0,GL.y);GL.on=false;return;}
+    GL.y+=d*.085;scrollTo(0,GL.y);requestAnimationFrame(function(){glide(id);});};
+  var glideTo=function(y){if(!SMOOTH){scrollTo({top:y,behavior:REDUCE?'auto':'smooth'});return;}
+    if(!GL.on)GL.y=scrollY;GL.t=cl(y,0,maxY());if(!GL.on){GL.on=true;var id=++GL.id;requestAnimationFrame(function(){glide(id);});}};
+  var glideStop=function(){GL.id++;GL.on=false;GL.y=GL.t=scrollY;};
+  if(SMOOTH){
+    addEventListener('wheel',function(e){if(e.ctrlKey||e.defaultPrevented)return;
+      var t=e.target;if(t&&t.closest&&t.closest('.pl,.mnav,textarea,select'))return;
+      if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+      e.preventDefault();var dy=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1);
+      if(!GL.on)GL.t=scrollY;glideTo(GL.t+dy);},{passive:false});
+    addEventListener('keydown',function(e){if(/^(Arrow|Page|Home|End)/.test(e.key)||e.key===' ')glideStop();});
+    addEventListener('pointerdown',function(e){if(e.clientX>=document.documentElement.clientWidth)glideStop();});  // the scrollbar
+    addEventListener('resize',function(){if(GL.on)GL.t=cl(GL.t,0,maxY());});
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;
+      var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;
+      e.preventDefault();glideTo(el.getBoundingClientRect().top+scrollY);if(history.replaceState)history.replaceState(null,'','#'+id);});
+  }
   var COLORS=['#FF55BB','#F2FFA0','#6EE8FF','#2BD1B0','#FFB8B0','#FF4F33','#0096E8'];  // the Fungii palette: pink, lime, cyan, teal, salmon, red, blue
 
   // which version this visitor picked with the switch: the home page opens that one next time
@@ -103,7 +127,7 @@
       now(clamp(Math.round(p),0,N-1));};
     var target=function(){var r=roll.getBoundingClientRect();document.body.classList.toggle('onroll',r.bottom>60);
       return clamp(-r.top/(innerHeight*STEP),0,N-1);};
-    var frame=function(){var d=want-shown;shown=REDUCE||Math.abs(d)<.0015?want:shown+d*.16;draw(shown);
+    var frame=function(){var d=want-shown;shown=REDUCE||Math.abs(d)<.0015?want:shown+d*(SMOOTH?.42:.16);draw(shown);
       if(shown!==want)requestAnimationFrame(frame);else ticking=false;};
     var onScroll=function(){want=target();if(!ticking){ticking=true;requestAnimationFrame(frame);}};
     addEventListener('scroll',onScroll,{passive:true});
@@ -114,7 +138,7 @@
     roll.addEventListener('pointerdown',function(e){pd={x:e.clientX,y:e.clientY,t:Date.now()};});
     roll.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(pd&&(Math.abs(e.clientX-pd.x)>8||Math.abs(e.clientY-pd.y)>8||Date.now()-pd.t>600))return;
       var nx=Math.floor(want+.02)+1,y=nx<N?top0()+nx*innerHeight*STEP+2:top0()+roll.offsetHeight-innerHeight*.15;
-      scrollTo({top:y,behavior:REDUCE?'auto':'smooth'});});
+      glideTo(y);});
     roll.style.cursor='pointer';
   }
 
@@ -123,6 +147,40 @@
   var setShelf=function(k){chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-k')===k));});
     cards.forEach(function(li){var s=li.getAttribute('data-shelf');li.hidden=!(k==='all'||s===k);});};
   chips.forEach(function(c){c.addEventListener('click',function(){setShelf(c.getAttribute('data-k'));});});
+
+  // 3b · the type and the pictures move with that momentum: lines of the big headings drift sideways as they pass
+  // and spread apart while the page is moving, the pictures sit a little deeper than their frames (parallax), and
+  // the columns of the film grid trail one another, so the page settles like something with weight
+  if(!REDUCE){
+    var MO={last:scrollY,v:0,run:false},drift=[],cells=[],ths=[];
+    var collect=function(){drift=[];
+      $$('[data-rv="lines"]').forEach(function(h){var k=0;$$(':scope > span',h).forEach(function(c){if(c.classList.contains('sub'))return;
+        if(getComputedStyle(c).display==='inline')c.style.display='block';drift.push({el:c,dir:k%2?1:-1,k:k++});});});
+      $$('h2[data-rv]:not([data-rv="lines"])').forEach(function(h){drift.push({el:h,dir:-1,k:0});});
+      // each line may only drift into the room it has, so nothing is ever cut at the edge of the page
+      var cap=innerWidth*.06;drift.forEach(function(d){d.el.style.transform='';var sec=d.el.closest('section')||document.body,sr=sec.getBoundingClientRect(),
+        rg=document.createRange();rg.selectNodeContents(d.el);var tr=rg.getBoundingClientRect?rg.getBoundingClientRect():d.el.getBoundingClientRect();
+        d.L=cl(tr.left-sr.left-6,0,cap);d.R=cl(sr.right-tr.right-6,0,cap);});
+      var cs=$$('.grid > li').filter(function(li){return !li.hidden;}),xs=[];
+      cs.forEach(function(li){var x=li.offsetLeft;if(xs.indexOf(x)<0)xs.push(x);});xs.sort(function(a,b){return a-b;});
+      cells=cs.map(function(li){return {el:li,k:xs.indexOf(li.offsetLeft)};});
+      ths=$$('.th').map(function(t){return {el:t,m:t.querySelector('img,video')?t:null};});};
+    var mot=function(){var y=scrollY,dv=y-MO.last;MO.last=y;MO.v+=(cl(dv,-80,80)-MO.v)*.18;var v=MO.v,vh=innerHeight;
+      var dr=drift.map(function(d){return d.el.getBoundingClientRect();}),tr=ths.map(function(t){return t.el.getBoundingClientRect();});
+      drift.forEach(function(d,i){var r=dr[i];if(r.bottom<-80||r.top>vh+80)return;var p=cl((r.top+r.height/2-vh/2)/vh,-1,1);
+        var q=d.dir*p,x=q>0?q*d.R:q*d.L;
+        d.el.style.transform='translate3d('+x.toFixed(1)+'px,'+cl(v*d.k*.7,-36,36).toFixed(1)+'px,0)';});
+      cells.forEach(function(c){c.el.style.transform=c.k?'translate3d(0,'+cl(v*c.k*.9,-60,60).toFixed(1)+'px,0)':'';});
+      ths.forEach(function(t,i){var r=tr[i];if(r.bottom<0||r.top>vh)return;var p=cl((r.top+r.height/2-vh/2)/vh,-1.2,1.2);
+        $$('img,video',t.el).forEach(function(m){m.style.translate='0 '+(p*-5).toFixed(2)+'%';});});
+      if(Math.abs(MO.v)>.04||dv!==0)requestAnimationFrame(mot);else{MO.run=false;MO.v=0;}};
+    var kick=function(){if(!MO.run){MO.run=true;requestAnimationFrame(mot);}};
+    collect();kick();
+    addEventListener('scroll',kick,{passive:true});
+    addEventListener('resize',function(){collect();kick();});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){collect();kick();});
+    chips.forEach(function(c){c.addEventListener('click',function(){collect();kick();});});
+  }
   if(location.hash==='#client'||location.hash==='#originals')setShelf(location.hash==='#client'?'client':'orig');
 
   // hover a card to play its silent loop (mouse only, and not for people who asked for less motion)
