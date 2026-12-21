@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F9mQa0kqxyOOASo0LaSwKVAQpUeVfFMAFEjzU8o5TVE=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-BBA/7BvzQH90PVOiduihZaxZFWSVhyH/7z39gEgWhtE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iW5NYZhdedbMxDke0GIs7jbp+5v7pmiQ6G5OfQJIZ7k=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-cWK3tGgqhlaUDdNKK0wFJtVUT/ncIuFrfmxWfHw+2WQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -112,7 +112,7 @@ body.cf-drag,body.cf-drag *{cursor:grabbing!important;user-select:none}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(8px);opacity:0}100%{opacity:0}}
 #scrollHint .tx{display:flex;flex-direction:column;gap:2px}#scrollHint b{font:12px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;font-weight:400}#scrollHint small{font:10px/1 var(--mono);color:var(--ink2)}
 #pips button{width:18px;height:10px;border:1.5px solid currentColor;background:transparent;padding:0;cursor:pointer;color:inherit}
-#pips button.on{background:currentColor}
+#pips button.on{background:currentColor}#pips button[hidden]{display:none}
 #tools{justify-self:end;display:flex;gap:8px}
 #tools button{font:11px/1 var(--pix);letter-spacing:.06em;background:transparent;border:1.5px solid currentColor;padding:7px 10px;cursor:pointer;color:inherit;display:flex;gap:8px;align-items:center;text-transform:uppercase}
 #snd i{display:flex;gap:2px;align-items:flex-end;height:10px}#snd i s{display:block;width:2px;background:currentColor;height:3px}
@@ -761,13 +761,14 @@ window.COPY = {
     video: 'media/showreel-loop.mp4',   // 30 s silent loop that plays in the scene
     full: 'media/showreel.mp4',         // full reel with sound (1080p) for "Play with sound"
     youtube: 'https://www.youtube.com/watch?v=CMhOCwsxznA',                      // paste the reel's YouTube link here to play it from YouTube instead
-    poster: 'media/showreel.jpg'
+    poster: 'media/showreel.jpg',
+    off: true                           // true: the 3D studio skips the showreel stop (Ares, Dec 2026)
   },
 
   taste: { all: 'All', done: 'DONE', with: 'with', taste: 'Taste.', hint: 'Grab the shaker · sprinkle anywhere', clear: 'Clear salt' },
 
   thinking: {
-    title: 'Everything starts with thinking.',
+    title: 'Every film starts as a scribble on paper.',
     kicker: 'TWO HEADS · ONE STUDIO',
     // the two bios live in data/site.js (shared with the work pages)
     ares: FG.studio.ares, nu: FG.studio.nou
@@ -1098,6 +1099,10 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STATIONS=COPY.stations.map((n,i)=>['S'+i,n]);
 const NST=STATIONS.length, ST={door:0,film:1,reel:2,craft:3,taste:4,studio:5,work:6,play:7,contact:8};
+// the showreel stop can be left out (COPY.reel.off): one scroll step then flies from the AI film straight to the craft corner.
+// s2t turns a scroll position (in steps) into a station position, t2s the other way round
+const REEL_OFF=!!(COPY.reel&&COPY.reel.off),NSC=REEL_OFF?NST-1:NST;
+const s2t=s=>!REEL_OFF||s<=1?s:s<=2?1+2*(s-1):s+1, t2s=t=>!REEL_OFF||t<=1?t:t<=3?1+(t-1)/2:t-1;
 const vhProbe=document.createElement('div');vhProbe.setAttribute('aria-hidden','true');vhProbe.style.cssText='position:absolute;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.appendChild(vhProbe);
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let _vw=0,_vh=0;const _measure=()=>{_vw=document.documentElement.clientWidth||innerWidth;_vh=vhProbe.offsetHeight||document.documentElement.clientHeight||innerHeight;};_measure();
@@ -1139,7 +1144,7 @@ async function svgTex(svg,px,now){px=px||1024;if(MOBILE)px=Math.round(px*.75);co
 async function drainLazy(){if(lazyOn)return;lazyOn=true;
   const pick=()=>{let bi=0;const cur=isFinite(Ts)?Ts:0;let bc=1e9;LAZY.forEach((q,k)=>{const c=Math.abs(q.st-cur)-(q.st>=cur?.3:0)+k*1e-4;if(c<bc){bc=c;bi=k;}});return LAZY.splice(bi,1)[0];};
   // perf: rasterising + uploading a sticker costs 30-60ms; never do it mid-flight (that is what made the moves stutter)
-  const moving=()=>!!tween||Math.abs(scrollY/STEP-Ts)>.003||performance.now()/1000-lastUserScroll<.35||(CF&&Math.abs(CF.target-CF.pos)>.01);
+  const moving=()=>!!tween||Math.abs(s2t(scrollY/STEP)-Ts)>.003||performance.now()/1000-lastUserScroll<.35||(CF&&Math.abs(CF.target-CF.pos)>.01);
   const calm=()=>new Promise(res=>{const go=()=>{if(document.hidden||moving()){setTimeout(go,140);return;}if(window.requestIdleCallback)requestIdleCallback(()=>moving()?setTimeout(go,140):res(),{timeout:400});else setTimeout(res,30);};go();});
   while(LAZY.length){await calm();const j=pick();let c=null;try{c=await rasterSticker(j.svg,j.px);}catch(e){}const t=j.t;if(c){t.image=c;t.needsUpdate=true;}t.userData.pending=false;j.res(t);
     await new Promise(r=>requestAnimationFrame(()=>r()));freeTex();}
@@ -1876,7 +1881,7 @@ function onLand(h){const t=performance.now()/1000;h.bulbT=t;if(t<h.until-.2)retu
 let STEP=Math.max(200,VH())*1.7;
 function layout(){W=VW();H=VH();if(typeof tasteEl!=='undefined')tasteEl._w=0;R.setSize(W,H,false);R.domElement.style.height=H+'px';CSSR.setSize(W,H);{const gs=$('#grain svg'),gr=gs&&gs.querySelector('rect'),gw=Math.ceil(W/2),gh=Math.ceil(H/2);if(gs){gs.setAttribute('viewBox','0 0 '+gw+' '+gh);gr.setAttribute('width',gw);gr.setAttribute('height',gh);}}cam.aspect=W/H;cam.updateProjectionMatrix();const port=cam.aspect<.9,short=!port&&H<520;
   const wasPort=WIN&&WIN.SW<1000,oldCols=WIN&&WIN.cols;buildPath();if(!panes.length||wasPort!==port||WIN.cols!==oldCols)buildWindow();
-  {const old=STEP;STEP=Math.max(200,H)*1.7;$('#scroller').style.height=((NST-1)*STEP+H)+'px';if(Math.abs(old-STEP)>1&&isFinite(Ts)&&Ts>0){tween=null;scrollTo(0,Math.round(Math.round(Ts)*STEP));}}
+  {const old=STEP;STEP=Math.max(200,H)*1.7;$('#scroller').style.height=((NSC-1)*STEP+H)+'px';if(Math.abs(old-STEP)>1&&isFinite(Ts)&&Ts>0){tween=null;scrollTo(0,Math.round(t2s(Math.round(Ts))*STEP));}}
   PORT_PROPS.forEach(m=>{const base=m.userData.d3?D3.x:D1.x;m.position.x=base+m.userData.bx*(port?(m.userData.d3?.62:.55):1);});
   beam.position.set(D1.x+(port?.55:1)*(480-66)-290,FLOOR+460,D1.z-40);
   place(screen,STOP[2],0,port?.02:short?.04:-.04,1900,port?.92:short?.5:.62,1640);C2.copy(screen.position);
@@ -1922,10 +1927,10 @@ function layout(){W=VW();H=VH();if(typeof tasteEl!=='undefined')tasteEl._w=0;R.s
     '<li><span class="k">WHATSAPP</span><span class="v">'+esc(C.whatsapp)+'</span><a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">Chat ↗</a></li>';
   {const WL=C.wall;if(WL){document.body.insertAdjacentHTML('beforeend','<button type="button" id="wallOpen" class="sr" tabindex="-1" aria-hidden="true">'+esc(WL.rowText)+'</button>');}}
   $('#copyMail').addEventListener('click',()=>{const b=$('#copyMail');try{navigator.clipboard.writeText(C.email).then(()=>{b.textContent='Copied';},()=>{b.textContent='Select ↑';});}catch(e){b.textContent='Select ↑';}});
-  const N=COPY.nav;$('#nav').innerHTML=[[N.reel,2,'#FF55BB'],[N.work,6,'#F2FFA0'],[N.play,7,'#6EE8FF'],[N.studio,5,'#2BD1B0'],[N.contact,8,'#FFB8B0']].map(([l,i,c])=>'<button type="button" data-go="'+i+'" style="--c:'+c+'">'+esc(l)+'</button>').join('');
+  const N=COPY.nav;$('#nav').innerHTML=[...(REEL_OFF?[]:[[N.reel,2,'#FF55BB']]),[N.work,6,'#F2FFA0'],[N.play,7,'#6EE8FF'],[N.studio,5,'#2BD1B0'],[N.contact,8,'#FFB8B0']].map(([l,i,c])=>'<button type="button" data-go="'+i+'" style="--c:'+c+'">'+esc(l)+'</button>').join('');
   document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.go)));
   $('#logoBtn').addEventListener('click',()=>jump(0));
-  $('#pips').innerHTML=STATIONS.map((s,i)=>'<button type="button" aria-label="'+esc(s[0]+' '+s[1])+'" data-i="'+i+'"></button>').join('');
+  $('#pips').innerHTML=STATIONS.map((s,i)=>'<button type="button" aria-label="'+esc(s[0]+' '+s[1])+'" data-i="'+i+'"'+(REEL_OFF&&i===2?' hidden':'')+'></button>').join('');
 })();
 const pips=[...document.querySelectorAll('#pips button')];pips.forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.i)));
 const navBtns=[...document.querySelectorAll('#nav button')];
@@ -1953,7 +1958,7 @@ const H0=()=>H;
 const near=(k,w)=>()=>Math.abs(Ts-k)<(w||.3)&&!dlgOpen();
 const openReel=()=>openOv([{title:COPY.reel.title||'Showreel',client:'Fungii studio',year:'2026',format:COPY.reel.format||'Reel',role:'Ares & Nou',desc:COPY.reel.sub,src:COPY.reel.full||COPY.reel.video,youtube:COPY.reel.youtube||'',poster:COPY.reel.poster}],0,COPY.reel.label);
 reelWrap.querySelector('.rw-play').addEventListener('click',openReel);reelVid.addEventListener('click',openReel);reelWrap.querySelector('.rw-more').addEventListener('click',()=>jump(6));
-if(IOS){hit('Watch the showreel with sound',screenMesh,openReel,near(2));hit(COPY.reel.more||'More work',moreStk,()=>jump(6),near(2));}
+if(IOS&&!REEL_OFF){hit('Watch the showreel with sound',screenMesh,openReel,near(2));hit(COPY.reel.more||'More work',moreStk,()=>jump(6),near(2));}
 {const sH=hit('Write now',bag.userData.stk,()=>{const b=document.getElementById('wallOpen');if(b)b.click();},near(8,.35));sH.b.addEventListener('pointerenter',()=>{bag.userData.hovS=1;});sH.b.addEventListener('pointerleave',()=>{bag.userData.hovS=0;});}
 var playHitH;PSLOTS.forEach(S=>{const gH=hit(S.it.name+': turn the object',S.hitM,()=>{if(S.k!==PLI){PF.target=S.k;Snd.tick();return;}if(GLS.moved>6)return;if(S.M)S.M.shake();Snd.tick&&Snd.tick();},()=>near(7,.35)()&&S.g.visible&&Math.abs(S.k-PF.pos)<1.6);S.H=gH;const b=gH.b;b.classList.add('grab','turn');let lx=0,ly=0;
   b.addEventListener('pointerdown',e=>{if(S.k!==PLI)return;GLS.drag=true;GLS.moved=0;lx=e.clientX;ly=e.clientY;GLS.vx=GLS.vy=0;try{b.setPointerCapture(e.pointerId);}catch(_){}});
@@ -2114,14 +2119,14 @@ $('#ovClose').dataset.close='1';
    SCROLL — slow free scroll, then a long glide to the nearest station; menu jumps warp
    ========================================================= */
 let tween=null,snapT=0,lastY=scrollY,dir=1,Ts=0,warpAt=0;
-function goTo(i){i=clamp(i,0,NST-1);const to=i*STEP,from=scrollY;{const d0=Math.abs(to-from)/STEP;if(d0>.5){Snd.swoosh();Snd.arrive(i,REDUCE?.1:.55);}}if(REDUCE){scrollTo(0,to);return;}const dist=Math.abs(to-from)/STEP;if(dist<.001)return;tween={from,to,t0:performance.now(),d:Math.min(2600,750+400*dist)};}
+function goTo(i){i=clamp(i,0,NST-1);const to=t2s(i)*STEP,from=scrollY;{const d0=Math.abs(to-from)/STEP;if(d0>.5){Snd.swoosh();Snd.arrive(i,REDUCE?.1:.55);}}if(REDUCE){scrollTo(0,to);return;}const dist=Math.abs(to-from)/STEP;if(dist<.001)return;tween={from,to,t0:performance.now(),d:Math.min(2600,750+400*dist)};}
 function jump(i){if(!ov.hidden)closeOv();if(Math.abs(i-Ts)<=1.2){goTo(i);return;}Snd.swoosh(.24);Snd.arrive(i,.4);tween=null;const w=$('#warp');w.classList.add('on');
-  setTimeout(()=>{scrollTo(0,i*STEP);Ts=i;warpAt=performance.now();setTimeout(()=>w.classList.remove('on'),160);},300);}
+  setTimeout(()=>{scrollTo(0,t2s(i)*STEP);Ts=i;warpAt=performance.now();setTimeout(()=>w.classList.remove('on'),160);},300);}
 let touching=false;addEventListener('touchstart',()=>{touching=true;},{passive:true,capture:true});['touchend','touchcancel'].forEach(ev=>addEventListener(ev,()=>{touching=false;},{passive:true,capture:true}));
 ['wheel','touchstart','touchmove','keydown','mousedown'].forEach(ev=>addEventListener(ev,e=>{if(e.target&&e.target.closest&&e.target.closest('#hits,#nav,#tools,#pips,#ov'))return;tween=null;},{passive:true}));
 let lastUserScroll=-99;const TOUCH=matchMedia('(pointer:coarse)').matches;
-addEventListener('scroll',()=>{lastUserScroll=performance.now()/1000;const y=scrollY;if(y!==lastY)dir=Math.sign(y-lastY);lastY=y;if(tween||!ov.hidden)return;clearTimeout(snapT);if(location.hash==='#nosnap')return;snapT=setTimeout(()=>{if(tween||touching||dlgOpen())return;const T=scrollY/STEP,i=Math.floor(T),f=T-i;if(f<.002||f>.998)return;goTo(dir>0?(f>.1?i+1:i):(f<.9?i:i+1));},180);},{passive:true});
-addEventListener('keydown',e=>{if(e.defaultPrevented||dlgOpen()||e.altKey||e.ctrlKey||e.metaKey)return;const tg=e.target&&e.target.closest?e.target:null;if(tg&&tg.closest('input,textarea,select,video,[contenteditable]'))return;if(e.key===' '&&tg&&tg.closest('button,a,summary,[role=button]'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();goTo(Math.round(scrollY/STEP)+1);}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();goTo(Math.round(scrollY/STEP)-1);}});
+addEventListener('scroll',()=>{lastUserScroll=performance.now()/1000;const y=scrollY;if(y!==lastY)dir=Math.sign(y-lastY);lastY=y;if(tween||!ov.hidden)return;clearTimeout(snapT);if(location.hash==='#nosnap')return;snapT=setTimeout(()=>{if(tween||touching||dlgOpen())return;const T=scrollY/STEP,i=Math.floor(T),f=T-i;if(f<.002||f>.998)return;goTo(s2t(dir>0?(f>.1?i+1:i):(f<.9?i:i+1)));},180);},{passive:true});
+addEventListener('keydown',e=>{if(e.defaultPrevented||dlgOpen()||e.altKey||e.ctrlKey||e.metaKey)return;const tg=e.target&&e.target.closest?e.target:null;if(tg&&tg.closest('input,textarea,select,video,[contenteditable]'))return;if(e.key===' '&&tg&&tg.closest('button,a,summary,[role=button]'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();goTo(s2t(Math.round(scrollY/STEP)+1));}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();goTo(s2t(Math.round(scrollY/STEP)-1));}});
 const sndBtn=$('#snd');
 function setSound(on,chime){Snd.init();Snd.on=!!on;if(Snd.ctx&&Snd.ctx.state==='suspended')Snd.ctx.resume();sndBtn.classList.toggle('on',Snd.on);sndBtn.setAttribute('aria-pressed',Snd.on);sndBtn.querySelector('span').textContent=Snd.on?'Sound on':'Sound off';if(Snd.on&&chime)Snd.jingle();}
 sndBtn.addEventListener('click',()=>{setSound(!Snd.on,true);try{localStorage.setItem('fg-snd',Snd.on?'on':'off');}catch(e){}});
@@ -2144,7 +2149,7 @@ layout();addEventListener('resize',()=>{if(VW()!==W||VH()!==H)layout();});
 // deep links (Instagram → straight to a station): fungiistudio.com/#play, #work, #contact…
 const HASH_ST={'#reel':2,'#work':6,'#client':6,'#originals':6,'#play':7,'#playground':7,'#studio':5,'#contact':8};
 const HASH_TAB={'#work':'all','#client':'client','#originals':'orig'};
-{const i=HASH_ST[location.hash];if(i!==undefined){scrollTo(0,i*STEP);Ts=i;lastY=scrollY;}if(HASH_TAB[location.hash])setWorkTab(HASH_TAB[location.hash]);}
+{const i=HASH_ST[location.hash]===2&&REEL_OFF?1:HASH_ST[location.hash];if(i!==undefined){scrollTo(0,t2s(i)*STEP);Ts=i;lastY=scrollY;}if(HASH_TAB[location.hash])setWorkTab(HASH_TAB[location.hash]);}
 addEventListener('hashchange',()=>{const i=HASH_ST[location.hash];if(i!==undefined)jump(i);if(HASH_TAB[location.hash])setWorkTab(HASH_TAB[location.hash]);});
 {const a2c=()=>scene.traverse(o=>{const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];for(const m of ms)if(m.alphaTest>0&&!m.alphaToCoverage){m.alphaToCoverage=true;m.needsUpdate=true;}});a2c();setTimeout(a2c,4000);}
 performance.mark('fg:built');const warm=warmGPU();$('#loading').hidden=true;performance.mark('fg:shown');warm.then(()=>{performance.mark('fg:warm');setTimeout(drainLazy,60);});
@@ -2175,7 +2180,7 @@ async function warmGPU(){
   await Promise.race([Promise.all(jobs).catch(()=>null),new Promise(r=>setTimeout(r,6000))]);if(rt)rt.dispose();
   performance.mark('fg:compiled');
   // last pass: one tiny off-screen draw of everything (catches clipped / per-draw variants and uploads every texture), done while resting
-  await new Promise(res=>{const go=()=>{if(document.hidden||tween||Math.abs(scrollY/STEP-Ts)>.003||performance.now()/1000-lastUserScroll<.4){setTimeout(go,200);return;}if(window.requestIdleCallback)requestIdleCallback(res,{timeout:600});else setTimeout(res,30);};setTimeout(go,300);});
+  await new Promise(res=>{const go=()=>{if(document.hidden||tween||Math.abs(s2t(scrollY/STEP)-Ts)>.003||performance.now()/1000-lastUserScroll<.4){setTimeout(go,200);return;}if(window.requestIdleCallback)requestIdleCallback(res,{timeout:600});else setTimeout(res,30);};setTimeout(go,300);});
   // only the Playground + bag need it (clipped lens liquid, glass); drawing the whole world here would stall
   await new Promise(r=>{warmDraw=r;});
 }
@@ -2195,7 +2200,7 @@ function frameBody(now){
   if(tween){const k=clamp((now-tween.t0)/tween.d,0,1);scrollTo(0,tween.from+(tween.to-tween.from)*ease(k));if(k>=1)tween=null;}
   if(innerHeight<2||innerWidth<2)return; // Chrome can start the frame at 0×0 — wait for real size
   if(W!==VW()||H!==VH())layout();
-  const T=clamp(scrollY/STEP,0,NST-1)||0;if(!isFinite(Ts))Ts=T;Ts=clamp(Ts,0,NST-1);Ts+=(T-Ts)*(REDUCE?1:1-Math.exp(-rdt*4.5));if(Math.abs(T-Ts)<.0004)Ts=T;
+  const T=s2t(clamp(scrollY/STEP,0,NSC-1))||0;if(!isFinite(Ts))Ts=T;Ts=clamp(Ts,0,NST-1);Ts+=(T-Ts)*(REDUCE?1:1-Math.exp(-rdt*4.5));if(Math.abs(T-Ts)<.0004)Ts=T;
   fogU.uTime.value=t;
   const [cp,ct]=camAt(Ts);cam.position.copy(cp);const tiltAmt=(Ts<.5?.35:1)*(REDUCE?0:1);ct.x+=mxN*120*tiltAmt;ct.y-=myN*80*tiltAmt;cam.position.x+=mxN*40*tiltAmt;cam.position.y-=myN*24*tiltAmt;cam.lookAt(ct);
   // paper → dark around Taste → paper
@@ -2207,7 +2212,7 @@ function frameBody(now){
   document.getElementById('stage').classList.toggle('dark',dk>.5);floorM.color.setScalar(1-dk*.8);floorM.visible=Ts<5.35;scene.environmentIntensity=1-dk*.62;
   // visibility by zone (keeps the transmission pass cheap)
   G0.visible=Ts<1.3;G1.visible=Ts<2.5;
-  const sf=sstep(1.1,1.5,Ts)*(1-sstep(3,3.4,Ts));screen.visible=sf>.01;screenFade.forEach(m=>m.opacity=sf);reelWrap.style.opacity=sf.toFixed(3);{const on=Math.abs(Ts-2)<.3&&!dlgOpen();if(reelWrap._on!==on){reelWrap._on=on;reelWrap.style.pointerEvents=on?'auto':'none';reelWrap.inert=!on;}}
+  const sf=REEL_OFF?0:sstep(1.1,1.5,Ts)*(1-sstep(3,3.4,Ts));screen.visible=sf>.01;screenFade.forEach(m=>m.opacity=sf);reelWrap.style.opacity=sf.toFixed(3);{const on=Math.abs(Ts-2)<.3&&!dlgOpen();if(reelWrap._on!==on){reelWrap._on=on;reelWrap.style.pointerEvents=on?'auto':'none';reelWrap.inert=!on;}}
   G3.visible=Ts>1.8&&Ts<4.3;craft.forEach(m=>m.visible=Ts>2&&Ts<4.9);
   const s4on=Ts>3&&Ts<5;shaker.spin.visible=s4on;shaker.fall.visible=s4on;allDone.visible=withTaste.visible=Ts>3.3&&Ts<4.9;
   headA.g.visible=headN.g.visible=Ts>4.2&&Ts<6.4;polas.forEach(P=>P.g.visible=P.on&&Ts>5.1&&Ts<6.95);bag.visible=Ts>7.3;playG.visible=Ts>6.3&&Ts<7.75;
@@ -2231,7 +2236,7 @@ function frameBody(now){
   bubA.m.position.set(aresCard.position.x+(port0()?46+bubA.W/2:290-bubA.W/2),aresCard.position.y+ARES_H*(port0()?.3:.4)-bubA.Hh/2,aresCard.position.z+8);bubA.update(dt);keepIn(bubA.m);
   robotCard.rotation.z=Math.sin(t*3.1)*.05*(REDUCE?0:1);robotCard.position.y=FLOOR+75+Math.abs(Math.sin(t*3.1))*6*(REDUCE?0:1);
   // reel video + polaroid loops only play when near
-  const reelOn=Ts>1.35&&Ts<2.7&&ov.hidden;if(!reelVid.muted)reelVid.muted=true;wantPlay(reelVid,reelOn);if(IOS){const m=(reelVid.ready&&!reelVid.paused&&reelVid.readyState>=2)?reelVT:reelPoster;if(screenM.map!==m){screenM.map=m;screenM.needsUpdate=true;}}
+  const reelOn=!REEL_OFF&&Ts>1.35&&Ts<2.7&&ov.hidden;if(!reelVid.muted)reelVid.muted=true;wantPlay(reelVid,reelOn);if(IOS){const m=(reelVid.ready&&!reelVid.paused&&reelVid.readyState>=2)?reelVT:reelPoster;if(screenM.map!==m){screenM.map=m;screenM.needsUpdate=true;}}
   const workOn=Ts>5.3&&Ts<6.8&&ov.hidden;
   // cover flow: the centre film is big and playing; neighbours fold back like pages
   {const prevI=Math.round(CF.pos);CF.pos+=(CF.target-CF.pos)*Math.min(1,dt*6);const ci=Math.round(CF.pos);if(ci!==prevI){CF.burst=t;}
@@ -2282,7 +2287,7 @@ function frameBody(now){
    const show=ov.hidden&&idx.hidden&&!tween&&atSt&&Math.round(Ts)<NST-1&&(Ts<.02?true:idle>3.5);sh.classList.toggle('on',show);sh.classList.toggle('s0',Ts<.02);
    if(show&&!matches820()){let bt=58;for(const q of Math.round(Ts)===6?['#workCtl']:[]){const e=$(q);if(e&&e.offsetParent){const r=e.getBoundingClientRect();const hr=sh.getBoundingClientRect(),hw=Math.max(hr.width,300);if(r.bottom>VH()-140&&r.top<VH()&&r.left<VW()/2+hw/2+12&&r.right>VW()/2-hw/2-12)bt=Math.max(bt,VH()-r.top+14);}}sh.style.bottom=bt+'px';}
    const txt=Ts<.02?(TOUCH?N.hintStartTouch||N.hintStart:N.hintStart):(TOUCH?N.hintTouch:N.hint);if(sh.dataset.t!==txt){sh.dataset.t=txt;sh.querySelector('b').textContent=txt;sh.querySelector('small').textContent=TOUCH?'':N.hintKeys;}}
-  const rs=Math.round(Ts);if(rs!==shownSt){shownSt=rs;$('#stLabel').innerHTML='<b>'+STATIONS[rs][0]+'</b>'+esc(STATIONS[rs][1]);pips.forEach((b,i)=>b.classList.toggle('on',i===rs));navBtns.forEach(b=>b.classList.toggle('on',+b.dataset.go===rs));}
+  const rs=Math.round(Ts);if(rs!==shownSt&&!(REEL_OFF&&rs===2)){shownSt=rs;$('#stLabel').innerHTML='<b>'+STATIONS[rs][0]+'</b>'+esc(STATIONS[rs][1]);pips.forEach((b,i)=>b.classList.toggle('on',i===rs));navBtns.forEach(b=>b.classList.toggle('on',+b.dataset.go===rs));}
   const st=Math.abs(Ts-rs)<.03?rs:-1;
   if(st!==-1&&st!==prevSt){prevSt=st;if(st>0)Snd.arp(st%2===1);if(st===5)Snd.pop();}
   if(st===-1&&Math.abs(Ts-rs)>.2)prevSt=-1;

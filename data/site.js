@@ -365,7 +365,7 @@ window.FUNGII = /*DATA*/{
   "full": "media/showreel.mp4"
  },
  "studio": {
-  "title": "Everything starts with thinking.",
+  "title": "Every film starts as a scribble on paper.",
   "kicker": "TWO HEADS · ONE STUDIO",
   "ares": {
    "name": "ARES",
