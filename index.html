@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sKNrWSR3lAvZ3Jx4cuN+mBz67DhAKc3Mx9EAOhJynvs=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-1MacYCGhvTD7b6pgDflOQGLhZVmhQ5as11QehamkV/Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-euczXCSA2dJKlFnYWKhegz98ZIrDh2hBfDonqUqiWLc=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-WZcazlJfzhwIxm7U7kPHjf2vC+tMdmJdsuXoC01phC0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -707,7 +707,8 @@ window.COPY = {
   noteEdgeFade: true,
   noteCount: 2/3,        // share of flying notes kept (1 = all 540 on a computer, 240 on a phone)
   noteBorder: false,     // the black outline around each flying note
-  noteSpacing: true,     // flying notes keep apart so they never pass through each other    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
+  noteHitFlash: true,    // when two flying notes cut through each other they flash white and fade, like a digital glitch
+  bag3d: true,           // Got a brief: the pad, notes and pencil are built as lit 3D objects (false: the flat drawings)    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
   // backend for the note wall (public values only: the project URL and the publishable key)
   backend: { url: 'https://zgfanxtjdvioxpgpbcke.supabase.co', key: 'sb_publishable_C9yQE4moNWh6YPf6Oofdjg_hHrutuok' },
@@ -1642,13 +1643,15 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     if(BG.sub){fit(BG.sub,'italic 400 #px "Instrument Serif"',64,740);x.fillText(BG.sub,284,246);}
     x.setLineDash([10,8]);x.beginPath();x.moveTo(40,292);x.lineTo(w-40,292);x.stroke();x.setLineDash([]);
     const line=(BG.contents||'AI FILM - PROPERLY DIRECTED - SAIGON - 2026')+(BG.foot?'   '+BG.foot:'');fit(line,'400 #px "Share Tech Mono"',38,w-120);x.fillText(line,60,360);});
-  const sideM=new THREE.MeshBasicMaterial({color:'#B7CCC6',toneMapped:false}),hm=new THREE.MeshBasicMaterial({map:hdr,toneMapped:false});
+  const B3=COPY.bag3d!==false,lit=o=>B3?new THREE.MeshStandardMaterial(Object.assign({roughness:.82,metalness:0,toneMapped:false,envMapIntensity:1.7},o)):new THREE.MeshBasicMaterial(Object.assign({toneMapped:false},o));
+  const sideM=lit({color:'#B7CCC6'}),hm=lit({map:hdr});
   const card2=new THREE.Mesh(new THREE.BoxGeometry(BW+20,210,6),[sideM,sideM,sideM,sideM,hm,hm]);card2.position.y=BH/2+80;bag.add(card2);
   // little notes other visitors left, peeking out behind the pad
   const scrib=(g,x0,y0,wd,rows)=>{g.strokeStyle='#111';g.lineWidth=5;g.lineCap='round';for(let r=0;r<rows;r++){g.beginPath();let px=x0,py=y0+r*34;g.moveTo(px,py);const n=4+((r*3)%3);for(let k=0;k<n;k++){g.quadraticCurveTo(px+wd/n/2,py-10+(k%2)*20,px+wd/n,py);px+=wd/n;}g.stroke();}};
   [['#FFB8B0',-165,150,.32],['#BFEFF7',170,165,-.28],['#BFE9E0',-175,-175,-.2],['#FBFBF8',175,-150,.24]].forEach(([c,x,y,r],k)=>{
     const t=canvasTex(256,256,(g,w,h)=>{g.fillStyle=c;g.fillRect(14,14,228,228);g.strokeStyle='#111';g.lineWidth=6;g.strokeRect(14,14,228,228);g.fillStyle='rgba(245,245,243,.8)';g.fillRect(88,4,80,26);scrib(g,40,86,176,3+(k%2));});
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(190,190),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));m.position.set(x,y,-3);m.rotation.set(r*.08,r*.1,r);bag.add(m);});
+    const ng=new THREE.PlaneGeometry(190,190,10,2);if(B3){const q=ng.attributes.position;for(let i=0;i<q.count;i++){const u=q.getX(i)/190+.5;q.setZ(i,10*u*u*(k%2?1:-1)+4*Math.sin(u*3.1));}ng.computeVertexNormals();}
+    const m=new THREE.Mesh(ng,lit({map:t,side:THREE.DoubleSide}));m.position.set(x,y,-3);m.rotation.set(r*.08,r*.1,r);bag.add(m);});
   // the pad: "leave us a note", the thing you touch
   const padT=canvasTex(720,800,(g,w,h)=>{
     [['#FBFBF8',34,50],['#BFEFF7',22,34],['#FFB8B0',10,18]].forEach(([c,ox,oy])=>{g.fillStyle=c;g.fillRect(40+ox,56+oy,600,680);g.strokeStyle='#111';g.lineWidth=5;g.strokeRect(40+ox,56+oy,600,680);});
@@ -1658,7 +1661,11 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     g.strokeStyle='rgba(255,85,187,.55)';g.beginPath();g.moveTo(118,56);g.lineTo(118,736);g.stroke();
     g.fillStyle='#111';g.font='italic 400 88px "Instrument Serif"';g.fillText((COPY.contact.bag&&COPY.contact.bag.pad)||'Dear Fungii,',140,226);
     g.fillRect(140,262,4,48);});
-  const pad=new THREE.Mesh(new THREE.PlaneGeometry(360,400),new THREE.MeshBasicMaterial({map:padT,toneMapped:false,alphaTest:.5 /* opaque: seen through the film's transmission pass */}));pad.position.set(-10,-10,3);pad.userData.z0=pad.position.z;pad.rotation.z=-.05;bag.add(pad);bag.userData.pad=pad;
+  // a real block of paper: printed top sheet, striped edges of the sheets underneath (opaque, so it shows through the film's transmission pass)
+  const edgeT=canvasTex(16,64,(g,w,h)=>{['#F2FFA0','#FBFBF8','#BFEFF7','#FBFBF8','#FFB8B0','#FBFBF8','#F2FFA0','#FBFBF8'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*8,w,8);g.fillStyle='rgba(17,17,17,.35)';g.fillRect(0,i*8+7,w,1);});});
+  const padE=lit({map:edgeT}),padBk=lit({color:'#E9E4D8'});
+  const padG=new THREE.BoxGeometry(340,385,18);{const uv=padG.attributes.uv;for(let i=16;i<20;i++)uv.setXY(i,40/720+uv.getX(i)*600/720,64/800+uv.getY(i)*680/800);} // front face shows only the top sheet of the drawing
+  const pad=B3?new THREE.Mesh(padG,[padE,padE,padE,padE,lit({map:padT,roughness:.9}),padBk]):new THREE.Mesh(new THREE.PlaneGeometry(360,400),new THREE.MeshBasicMaterial({map:padT,toneMapped:false,alphaTest:.5 /* opaque: seen through the film's transmission pass */}));pad.position.set(-10,-10,B3?14:3);pad.userData.z0=pad.position.z;pad.rotation.z=-.05;bag.add(pad);bag.userData.pad=pad;
   const penT=canvasTex(640,90,(g,w,h)=>{g.lineWidth=5;g.strokeStyle='#111';g.lineJoin='round';
     g.fillStyle='#FFB8B0';g.beginPath();g.roundRect(8,20,70,50,[18,0,0,18]);g.fill();g.stroke();g.fillStyle='#B5B0AA';g.fillRect(78,18,40,54);g.strokeRect(78,18,40,54);
     g.fillStyle='#2BD1B0';g.fillRect(118,20,400,50);g.strokeRect(118,20,400,50);g.beginPath();g.moveTo(118,45);g.lineTo(518,45);g.stroke();
@@ -1674,7 +1681,15 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(c-90,c-120,70,26,-.6,0,7);g.fill();});
   const stk=new THREE.Mesh(new THREE.PlaneGeometry(210,210),new THREE.MeshBasicMaterial({map:stT,toneMapped:false,transparent:true}));
   stk.position.set(BW/2-70,BH/2-30,Math.max(pz(BW/2-70,BH/2-30),6)+14);stk.rotation.z=.16;stk.userData.z0=stk.position.z;bag.add(stk);bag.userData.stk=stk;
-  const pen=new THREE.Mesh(new THREE.PlaneGeometry(320,45),new THREE.MeshBasicMaterial({map:penT,toneMapped:false,alphaTest:.5 /* opaque: seen through the film's transmission pass */}));pen.position.set(40,-200,7);pen.rotation.z=.42;bag.add(pen);
+  if(B3){// a real pencil: eraser, metal band, hexagonal body, wooden cone, graphite tip
+    const pen=new THREE.Group(),seg=(geo,o,x)=>{const m=new THREE.Mesh(geo,lit(o));m.rotation.z=-Math.PI/2;m.position.x=x;pen.add(m);return m;};
+    seg(new THREE.CylinderGeometry(13,13,40,24),{color:'#FFB8B0',roughness:.7},-150);
+    seg(new THREE.CylinderGeometry(14,14,26,24),{color:'#C9CBCC',roughness:.28,metalness:.85,envMapIntensity:1.2},-117);
+    seg(new THREE.CylinderGeometry(15,15,220,6),{color:'#2BD1B0',roughness:.55},6);
+    seg(new THREE.CylinderGeometry(4,15,50,24),{color:'#F3CDB0',roughness:.9},141);
+    seg(new THREE.ConeGeometry(4,12,16),{color:'#2A2A2C',roughness:.4},172);
+    pen.position.set(40,-200,30);pen.rotation.set(0,.12,.42);bag.add(pen);
+  }else{const pen=new THREE.Mesh(new THREE.PlaneGeometry(320,45),new THREE.MeshBasicMaterial({map:penT,toneMapped:false,alphaTest:.5 /* opaque: seen through the film's transmission pass */}));pen.position.set(40,-200,7);pen.rotation.z=.42;bag.add(pen);}
 }
 
 /* =========================================================
@@ -1700,13 +1715,13 @@ const cellA=new Float32Array(NN*2),seedA=new Float32Array(NN);
 for(let i=0;i<NN;i++){const c=(i*7)%16;cellA[i*2]=c%4;cellA[i*2+1]=3-Math.floor(c/4);seedA[i]=Math.random();}
 noteGeo.setAttribute('aCell',new THREE.InstancedBufferAttribute(cellA,2));noteGeo.setAttribute('aSeed',new THREE.InstancedBufferAttribute(seedA,1));
 const noteMat=new THREE.ShaderMaterial({uniforms:fogU,side:THREE.DoubleSide,
-  vertexShader:`attribute vec2 aCell;attribute float aSeed;uniform float uTime;varying vec2 vUv;varying float vD;varying float vS;varying float vF;
+  vertexShader:`attribute vec2 aCell;attribute float aSeed;attribute float aHit;uniform float uTime;varying vec2 vUv;varying vec2 vL;varying float vD;varying float vS;varying float vF;varying float vH;
   void main(){vec3 p=position;float k=uv.x;float w=uTime*1.7+aSeed*6.2831+uv.y*1.3;p.z+=sin(w)*10.*k*k+5.*k;
-   vUv=(uv*.84+.08+aCell)*.25;mat4 mm=modelViewMatrix*instanceMatrix;vec3 n=normalize(vec3(-cos(w)*.16*k-.08,0.,1.));vec3 vn=normalize(mat3(mm)*n);
+   vL=uv*.84+.08;vH=aHit;vUv=(vL+aCell)*.25;mat4 mm=modelViewMatrix*instanceMatrix;vec3 n=normalize(vec3(-cos(w)*.16*k-.08,0.,1.));vec3 vn=normalize(mat3(mm)*n);
    vS=.8+.2*abs(dot(vn,normalize(vec3(-.5,.7,.6))));vec4 mv=mm*vec4(p,1.);vD=-mv.z;vF=abs(dot(vn,normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`uniform sampler2D map;uniform vec3 fogColor;uniform float fogNear,fogFar,uFocus,uRange;varying vec2 vUv;varying float vD;varying float vS;varying float vF;
-  void main(){vec4 c=texture2D(map,vUv);float a=smoothstep(.3,.7,c.a);${COPY.noteEdgeFade===false?'':'a*=smoothstep(.14,.4,vF);'}if(a<.01)discard;float bl=clamp(abs(vD-uFocus)/uRange,0.,1.);bl=bl*bl*(3.-2.*bl);
-   vec3 col=c.rgb*vS;col=mix(col,max(col,vec3(.66)),bl*.75);col=mix(col,fogColor,bl*.32);float f=smoothstep(fogNear,fogFar,vD);gl_FragColor=vec4(mix(col,fogColor,f),a);}`});
+  fragmentShader:`uniform sampler2D map;uniform vec3 fogColor;uniform float fogNear,fogFar,uFocus,uRange,uTime;varying vec2 vUv;varying vec2 vL;varying float vD;varying float vS;varying float vF;varying float vH;
+  void main(){vec4 c=texture2D(map,vUv);float e=min(min(vL.x-.0859,.9141-vL.x),min(vL.y-.0859,.9141-vL.y));float a=clamp(.5+e/max(fwidth(e),1e-5),0.,1.);${COPY.noteEdgeFade===false?'':'a*=smoothstep(.14,.4,vF);'}if(a<.01)discard;float bl=clamp(abs(vD-uFocus)/uRange,0.,1.);bl=bl*bl*(3.-2.*bl);
+   vec3 col=c.rgb*vS;col=mix(col,max(col,vec3(.66)),bl*.75);col=mix(col,fogColor,bl*.32);float f=smoothstep(fogNear,fogFar,vD);if(vH>.01){float sl=.72+.28*step(.5,fract(gl_FragCoord.y*.17+uTime*24.));col=mix(col,vec3(1.),vH*.9);a*=1.-vH*.55*sl;}gl_FragColor=vec4(mix(col,fogColor,f),a);}`});
 noteMat.alphaToCoverage=true;
 const flock=new THREE.InstancedMesh(noteGeo,noteMat,NN);flock.frustumCulled=false;scene.add(flock);
 const NS=[];for(let i=0;i<NN;i++)NS.push({r:[Math.random(),Math.random(),Math.random(),Math.random(),Math.random(),Math.random(),Math.random()],d:Math.random(),near:i<40?i%NST:-1,stream:i>=40&&i%3===1,lead:Math.random()<.6});
@@ -1739,15 +1754,16 @@ function leadPos(i0,i,t,out){const r=NS[i].r,a0=SIDX[i0]/(RAW.length-1),a1=SIDX[
   const rad=320+Math.pow(r[2],1.2)*1000,a=r[3]*6.2832+t*(.15+r[4]*.2);return out.copy(L[0]).addScaledVector(L[1],Math.cos(a)*rad).addScaledVector(L[2],Math.sin(a)*rad*.8);}
 const FA=V(),FB=V(),FL=V(),Q=new THREE.Quaternion(),EU=new THREE.Euler(),M4=new THREE.Matrix4(),SC=V();
 let burstDone=false;
-// keep notes apart: two notes whose centres are further than the sum of their half-diagonals can never cut through each other
-const FP=new Float32Array(NN*3),FQ=new Float32Array(NN*4),FS=new Float32Array(NN),NOTE_R=66*.7071*1.05,SP_CELL=NOTE_R*2*1.45,SP_GRID=new Map();
-function spaceNotes(){for(let it=0;it<2;it++){SP_GRID.clear();
-  for(let i=0;i<NN;i++){if(FS[i]<.05)continue;const k=Math.floor(FP[i*3]/SP_CELL)+','+Math.floor(FP[i*3+1]/SP_CELL)+','+Math.floor(FP[i*3+2]/SP_CELL);let b=SP_GRID.get(k);if(!b)SP_GRID.set(k,b=[]);b.push(i);}
-  for(let i=0;i<NN;i++){if(FS[i]<.05)continue;const cx=Math.floor(FP[i*3]/SP_CELL),cy=Math.floor(FP[i*3+1]/SP_CELL),cz=Math.floor(FP[i*3+2]/SP_CELL),ri=NOTE_R*FS[i];
-    for(let a=-1;a<=1;a++)for(let b2=-1;b2<=1;b2++)for(let c=-1;c<=1;c++){const B=SP_GRID.get((cx+a)+','+(cy+b2)+','+(cz+c));if(!B)continue;
-      for(const j of B){if(j<=i)continue;const dx=FP[j*3]-FP[i*3],dy=FP[j*3+1]-FP[i*3+1],dz=FP[j*3+2]-FP[i*3+2],d2=dx*dx+dy*dy+dz*dz,m=ri+NOTE_R*FS[j];
-        if(d2>=m*m)continue;const d=Math.sqrt(d2)||.01,push=(m-d)*.5/d,ux=d2?dx:.01,uy=d2?dy:0,uz=d2?dz:0;
-        FP[i*3]-=ux*push;FP[i*3+1]-=uy*push;FP[i*3+2]-=uz*push;FP[j*3]+=ux*push;FP[j*3+1]+=uy*push;FP[j*3+2]+=uz*push;}}}}}
+// notes that cut through each other light up white and fade (sweep along x: no allocations per frame)
+const FP=new Float32Array(NN*3),FQ=new Float32Array(NN*4),FS=new Float32Array(NN),NOTE_R=66*.7071*.8,HIT_T=new Uint8Array(NN),HIT_I=new Uint16Array(NN).map((_,i)=>i);
+const HIT=new THREE.InstancedBufferAttribute(new Float32Array(NN),1);HIT.setUsage(THREE.DynamicDrawUsage);noteGeo.setAttribute('aHit',HIT);
+function noteHits(dt){const A=HIT.array;if(COPY.noteHitFlash===false){if(A[0]!==0||A.some(v=>v)){A.fill(0);HIT.needsUpdate=true;}return;}
+  HIT_T.fill(0);HIT_I.sort((p,q)=>FP[p*3]-FP[q*3]);
+  for(let a=0;a<NN;a++){const i=HIT_I[a];if(FS[i]<.05)continue;const ri=NOTE_R*FS[i],xi=FP[i*3];
+    for(let b=a+1;b<NN;b++){const j=HIT_I[b],m=ri+NOTE_R*1.45;if(FP[j*3]-xi>m)break;if(FS[j]<.05)continue;const mm=ri+NOTE_R*FS[j],dx=FP[j*3]-xi,dy=FP[j*3+1]-FP[i*3+1],dz=FP[j*3+2]-FP[i*3+2];
+      if(dx*dx+dy*dy+dz*dz<mm*mm){HIT_T[i]=HIT_T[j]=1;}}}
+  const k=Math.exp(-dt*3.2);for(let i=0;i<NN;i++)A[i]=HIT_T[i]?Math.min(1,A[i]+dt*12):A[i]*k;HIT.needsUpdate=true;}
+
 const TD=V(),CR=V(),CU=V();
 function updateFlock(Ts,t,dt){CR.setFromMatrixColumn(cam.matrixWorld,0);CU.setFromMatrixColumn(cam.matrixWorld,1);const i0=Math.min(Math.floor(Ts),NST-2),f=Ts-i0,lwBase=Math.pow(Math.sin(Math.PI*f),1.1),rm=REDUCE?0:1;
   const near5=Math.abs(Ts-5)<.5;if(near5&&!burstDone){burstDone=true;NS.forEach(n=>{if(n.stream){n.ph=n.r[0]*.4;n.fast=1;}});}
@@ -1767,7 +1783,7 @@ function updateFlock(Ts,t,dt){CR.setFromMatrixColumn(cam.matrixWorld,0);CU.setFr
     if(n.stream){const w5=clamp(1-Math.abs(Ts-5)*1.5,0,1);if(w5>0)s*=1-w5*(1-(n.ph<0?0:clamp((1-n.ph)*4,0,1)));}
     const rs=(r[5]-.5)*.9*rm,sp=n.sp||0;n.spa=(n.spa||0)+sp*dt*8;EU.set(r[2]*6.28+t*rs*.6+n.spa,r[3]*6.28+t*rs+n.spa*.6,r[4]*6.28+t*rs*.3);Q.setFromEuler(EU);
     FP[i*3]=FA.x;FP[i*3+1]=FA.y;FP[i*3+2]=FA.z;FQ[i*4]=Q.x;FQ[i*4+1]=Q.y;FQ[i*4+2]=Q.z;FQ[i*4+3]=Q.w;FS[i]=s;}
-  if(COPY.noteSpacing!==false)spaceNotes();
+  noteHits(dt);
   for(let i=0;i<NN;i++){FA.set(FP[i*3],Math.max(FLOOR+62,FP[i*3+1]),FP[i*3+2]);Q.set(FQ[i*4],FQ[i*4+1],FQ[i*4+2],FQ[i*4+3]);const s=FS[i];M4.compose(FA,Q,SC.set(s,s,s));flock.setMatrixAt(i,M4);}
   flock.instanceMatrix.needsUpdate=true;
   const fa=FOC[i0],fb=FOC[i0+1],e=f*f*(3-2*f);let fc=fa[0]+(fb[0]-fa[0])*e,fr=fa[1]+(fb[1]-fa[1])*e;fc+=(FOC_T[0]-fc)*lwBase;fr+=(FOC_T[1]-fr)*lwBase;fogU.uFocus.value=fc;fogU.uRange.value=fr;}
