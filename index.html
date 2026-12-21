@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7pVCX3faENO7XOQD+z5a3YyaKZf6V+JQf6YJampOO+A=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-A2Ba507F4geiVWoENCua7sTltWacg9Fu0ta0hUTBODg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7pVCX3faENO7XOQD+z5a3YyaKZf6V+JQf6YJampOO+A=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-AMvcgxB6NTApXkMFYxqUwcChjOmWVib/kGzumQEBjRE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -1646,6 +1646,7 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     :new THREE.MeshPhysicalMaterial({color:'#ffffff',transparent:true,depthWrite:false,toneMapped:false,roughness:.18,metalness:0,clearcoat:.35,clearcoatRoughness:.2,specularIntensity:.3,side:THREE.DoubleSide,
       // the plastic is drawn as light on clear: glossy streaks, crinkle creases and brighter edges, almost nothing in between
       map:canvasTex(512,512,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.04)';g.fillRect(0,0,w,h);
+        g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=16;g.strokeRect(8,8,w-16,h-16);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2.5;g.strokeRect(22,22,w-44,h-44);g.strokeStyle='rgba(17,17,17,.18)';g.lineWidth=1.5;g.strokeRect(1.5,1.5,w-3,h-3);
         [[.2,.1,.2],[.44,.06,.14],[.72,.12,.11]].forEach(([x,wd,a])=>{g.save();g.translate(x*w,0);g.rotate(-.42);const s=g.createLinearGradient(-wd*w,0,wd*w,0);s.addColorStop(0,'rgba(255,255,255,0)');s.addColorStop(.5,'rgba(255,255,255,'+a+')');s.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=s;g.fillRect(-wd*w,-h*.2,wd*w*2,h*1.6);g.restore();});
         g.lineCap='round';for(let i=0;i<14;i++){const x0=Math.random()*w,y0=Math.random()*h,a=Math.random()*Math.PI,l=40+Math.random()*120;g.strokeStyle='rgba(255,255,255,'+(.12+Math.random()*.14)+')';g.lineWidth=1+Math.random()*1.6;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x0+Math.cos(a)*l*.5+8,y0+Math.sin(a)*l*.5-6,x0+Math.cos(a)*l,y0+Math.sin(a)*l);g.stroke();}})});
   const pz=(x,y)=>{const u=x/BW+.5,v=y/BH+.5;return 46*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v*1.15))+6*Math.sin(x*.05+y*.03)*Math.sin(y*.07)+4*Math.sin(x*.11-y*.05);};
@@ -1720,8 +1721,8 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
         x.fillStyle='#F2FFA0';x.fillRect(sx+12,sy+12,sw-24,sh-24);drawLogo(x,sx+sw/2,sy+44,sw-44,'#111');x.fillStyle='#111';x.font='14px Silkscreen';x.textAlign='center';x.fillText('FUNGII',sx+sw/2,sy+sh-22);x.textAlign='left';
         x.strokeStyle='rgba(17,17,17,.55)';x.lineWidth=3;x.beginPath();x.arc(sx-20,sy+sh*.55,46,0,7);x.stroke();for(let k=0;k<4;k++){x.beginPath();x.moveTo(sx-150,sy+sh*.35+k*14);x.quadraticCurveTo(sx-110,sy+sh*.35+k*14-8,sx-70,sy+sh*.35+k*14);x.stroke();}});
      const kraft=lit({color:'#D9C397',roughness:.9}),env=new THREE.Mesh(new THREE.BoxGeometry(330,220,5),[kraft,kraft,kraft,kraft,lit({map:envT,roughness:.88}),kraft]);
-     env.position.set(-60,238,-2);env.rotation.set(.04,.06,-.1);vB.add(env);}
-    {const p2=pencil();p2.position.set(60,-230,30);p2.rotation.set(0,-.1,.18);vB.add(p2);}
+     env.position.set(-60,212,-2);env.rotation.set(.04,.06,-.1+5*Math.PI/180);vB.add(env);}
+    {const p2=pencil();p2.position.set(60,-195,30);p2.rotation.set(0,-.1,.18+20*Math.PI/180);vB.add(p2);}
     // set C: two cards fanned under the pad, a black fountain pen with gold trim, a red wax seal
     [['#FFB8B0',-.14,-26],['#BFEFF7',.11,22]].forEach(([c,r,dx])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(330,380,6),lit({color:c,roughness:.85}));m.position.set(-10+dx,-14,2);m.rotation.z=r;vC.add(m);});
     {const g=new THREE.Group(),gold={color:'#D8B25A',roughness:.3,metalness:.95,envMapIntensity:.85};
