@@ -313,6 +313,7 @@ window.FUNGII = /*DATA*/{
    "vertical": true
   }
  ],
+ "services": ["AI Production", "Advertising", "Treatment", "Concept", "Scriptwriting", "Storyboard", "Art Direction", "Key Visual", "Animation", "AI VFX"],
  "roll": [
   "saree",
   "xmasgift",
