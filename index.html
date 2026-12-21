@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9ig4nX0sAxPHsIK2j72MPqK/rQbqnbz3mpslKNI5U0M=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-tDCEA3e//m5SdHhCPK/SrosLsyFeSSCwacIVJW1ss60='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ChuNdVAnLC8p7ZbNq96U6Lt/jF/ajFU2l41hnxvoRS8=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-H+ZW4ejUaqwyrMpZwXn+wC7RZejnRSrE+4XO957Vqb0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -713,7 +713,8 @@ window.COPY = {
   noteHitFlash: true,    // when two flying notes cut through each other they flash white and fade, like a digital glitch
   bag3d: true,           // Got a brief: the pad, notes and pencil are built as lit 3D objects (false: the flat drawings)
   bagStyle: 'a',         // which Got a brief set: 'a' pad + notes + pencil · 'b' spiral pad + envelope + clip · 'c' fanned cards + fountain pen + wax seal
-  bagPicker: false,      // shows Set A · B · C buttons at Contact so the sets can be compared (for reviews only)
+  bagPicker: false,
+  bagFilmSoft: true,     // the clear bag reflects less glare so the set inside stays readable (false: the old high-gloss film)      // shows Set A · B · C buttons at Contact so the sets can be compared (for reviews only)
   logoInk: .17,          // how dark the Fungii logo painted on the door glass is (each of 16 brush passes; was .11)    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
   // backend for the note wall (public values only: the project URL and the publishable key)
@@ -1636,7 +1637,7 @@ performance.mark('fg:S8');/* ===================================================
    ========================================================= */
 const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
 { const BW=620,BH=720;
-  const film=new THREE.MeshPhysicalMaterial({toneMapped:false,color:'#ffffff',transmission:1,roughness:.05,thickness:1.2,ior:1.35,metalness:0,iridescence:.55,iridescenceIOR:1.3,iridescenceThicknessRange:[200,600],clearcoat:1,clearcoatRoughness:.08,specularIntensity:1,envMapIntensity:1.4,side:THREE.DoubleSide});
+  const SOFT=COPY.bagFilmSoft!==false,film=new THREE.MeshPhysicalMaterial({toneMapped:!SOFT?false:true,color:'#ffffff',transmission:1,roughness:SOFT?.1:.05,thickness:1.2,ior:1.35,metalness:0,iridescence:SOFT?.35:.55,iridescenceIOR:1.3,iridescenceThicknessRange:[200,600],clearcoat:SOFT?.45:1,clearcoatRoughness:SOFT?.18:.08,specularIntensity:SOFT?.45:1,envMapIntensity:1.4,side:THREE.DoubleSide});
   const pz=(x,y)=>{const u=x/BW+.5,v=y/BH+.5;return 46*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v*1.15))+6*Math.sin(x*.05+y*.03)*Math.sin(y*.07)+4*Math.sin(x*.11-y*.05);};
   const pillow=(sgn)=>{const g=new THREE.PlaneGeometry(BW,BH,48,56),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,sgn*pz(p.getX(i),p.getY(i)));g.computeVertexNormals();return new THREE.Mesh(g,film);};
   const onBag=(m,x,y,rz)=>{m.position.set(x,y,pz(x,y)+5);m.rotation.z=rz;bag.add(m);};
@@ -1649,7 +1650,7 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     if(BG.sub){fit(BG.sub,'italic 400 #px "Instrument Serif"',64,740);x.fillText(BG.sub,284,246);}
     x.setLineDash([10,8]);x.beginPath();x.moveTo(40,292);x.lineTo(w-40,292);x.stroke();x.setLineDash([]);
     const line=(BG.contents||'AI FILM - PROPERLY DIRECTED - SAIGON - 2026')+(BG.foot?'   '+BG.foot:'');fit(line,'400 #px "Share Tech Mono"',38,w-120);x.fillText(line,60,360);});
-  const B3=COPY.bag3d!==false,lit=o=>B3?new THREE.MeshStandardMaterial(Object.assign({roughness:.82,metalness:0,toneMapped:false,envMap:scene.environment,envMapIntensity:1.6},o)):new THREE.MeshBasicMaterial(Object.assign({toneMapped:false},o));
+  const B3=COPY.bag3d!==false,lit=o=>B3?new THREE.MeshStandardMaterial(Object.assign({roughness:.82,metalness:0,envMap:scene.environment,envMapIntensity:.95},o)):new THREE.MeshBasicMaterial(Object.assign({toneMapped:false},o));
   const sideM=lit({color:'#B7CCC6'}),hm=lit({map:hdr}),vA=new THREE.Group();bag.add(vA);
   const card2=new THREE.Mesh(new THREE.BoxGeometry(BW+20,210,6),[sideM,sideM,sideM,sideM,hm,hm]);card2.position.y=BH/2+80;bag.add(card2);
   // little notes other visitors left, peeking out behind the pad
@@ -1692,14 +1693,14 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     // a real pencil: eraser, metal band, hexagonal body, wooden cone, graphite tip
     const pencil=()=>{const g=new THREE.Group();
       rod(g,new THREE.CylinderGeometry(13,13,40,24),{color:'#FFB8B0',roughness:.7},-150);
-      rod(g,new THREE.CylinderGeometry(14,14,26,24),{color:'#C9CBCC',roughness:.28,metalness:.85,envMapIntensity:1.2},-117);
+      rod(g,new THREE.CylinderGeometry(14,14,26,24),{color:'#C9CBCC',roughness:.3,metalness:.85,envMapIntensity:.8},-117);
       rod(g,new THREE.CylinderGeometry(15,15,220,6),{color:'#2BD1B0',roughness:.55},6);
       rod(g,new THREE.CylinderGeometry(4,15,50,24),{color:'#F3CDB0',roughness:.9},141);
       rod(g,new THREE.ConeGeometry(4,12,16),{color:'#2A2A2C',roughness:.4},172);return g;};
     {const p1=pencil();p1.position.set(40,-200,30);p1.rotation.set(0,.12,.42);vA.add(p1);}
     // set B: spiral-bound pad, a kraft envelope behind it, a paper clip on the top sheet, the pencil lying lower
     const vB=new THREE.Group(),vC=new THREE.Group();bag.add(vB,vC);
-    const metal={color:'#C9CBCC',roughness:.25,metalness:.9,envMapIntensity:1.3};
+    const metal={color:'#C9CBCC',roughness:.3,metalness:.9,envMapIntensity:.8};
     const rings=new THREE.Group();{const rg=new THREE.TorusGeometry(15,3.2,10,28);for(let i=0;i<11;i++){const r=new THREE.Mesh(rg,lit(metal));r.rotation.y=Math.PI/2;r.position.set(-150+i*30,192,0);rings.add(r);}}pad.add(rings);
     {const env=new THREE.Group();env.add(new THREE.Mesh(new THREE.BoxGeometry(270,180,5),lit({color:'#EAD9B8',roughness:.9})));
      const fs=new THREE.Shape();fs.moveTo(-135,90);fs.lineTo(135,90);fs.lineTo(0,-10);fs.closePath();const fl=new THREE.Mesh(new THREE.ShapeGeometry(fs),lit({color:'#DDC9A2',roughness:.9,side:THREE.DoubleSide}));fl.position.z=2.8;env.add(fl);
@@ -1710,7 +1711,7 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     {const p2=pencil();p2.position.set(60,-230,30);p2.rotation.set(0,-.1,.18);vB.add(p2);}
     // set C: two cards fanned under the pad, a black fountain pen with gold trim, a red wax seal
     [['#FFB8B0',-.14,-26],['#BFEFF7',.11,22]].forEach(([c,r,dx])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(330,380,6),lit({color:c,roughness:.85}));m.position.set(-10+dx,-14,2);m.rotation.z=r;vC.add(m);});
-    {const g=new THREE.Group(),gold={color:'#D8B25A',roughness:.22,metalness:.95,envMapIntensity:1.4};
+    {const g=new THREE.Group(),gold={color:'#D8B25A',roughness:.3,metalness:.95,envMapIntensity:.85};
      rod(g,new THREE.CylinderGeometry(14,12,150,32),{color:'#1D1D1F',roughness:.18,metalness:.25},-60);
      rod(g,new THREE.CylinderGeometry(14.5,14.5,10,32),gold,18);
      rod(g,new THREE.CylinderGeometry(12,9,70,32),{color:'#1D1D1F',roughness:.18,metalness:.25},58);
