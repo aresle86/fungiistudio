@@ -46,8 +46,7 @@ window.FUNGII = /*DATA*/{
     "Idea",
     "Direction",
     "3D blocking",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtu.be/RqJg4zJuhac",
    "loop": "media/extreme-loop.mp4",
@@ -68,8 +67,7 @@ window.FUNGII = /*DATA*/{
    "tags": [
     "Idea",
     "Direction",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtube.com/shorts/5_uhCB8Ppok",
    "loop": "media/fashion-loop.mp4",
@@ -90,8 +88,7 @@ window.FUNGII = /*DATA*/{
    "tags": [
     "Idea",
     "Direction",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtube.com/shorts/FKfknZgbE_I",
    "loop": "media/lantern-loop.mp4",
@@ -112,8 +109,7 @@ window.FUNGII = /*DATA*/{
    "tags": [
     "Idea",
     "Product design",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtube.com/shorts/bsBTVXQ70Qk",
    "loop": "media/vivera-loop.mp4",
@@ -134,8 +130,7 @@ window.FUNGII = /*DATA*/{
    "tags": [
     "Idea",
     "Direction",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtu.be/gCXsMaFxA1Q",
    "loop": "media/mientay-loop.mp4",
@@ -155,8 +150,7 @@ window.FUNGII = /*DATA*/{
    "desc": "An AI VFX short: a giant clog arrives over the city, crashes, drops and releases, all in one compact sequence.",
    "tags": [
     "Idea",
-    "AI VFX",
-    "Edit"
+    "VFX"
    ],
    "youtube": "https://youtube.com/shorts/l8XKYtHaxtA",
    "loop": "media/clog-loop.mp4",
@@ -177,8 +171,7 @@ window.FUNGII = /*DATA*/{
    "tags": [
     "Direction",
     "Shoot",
-    "AI VFX",
-    "Edit"
+    "VFX"
    ],
    "youtube": "https://youtube.com/shorts/5SJ2yWSOei8",
    "loop": "media/testrun-loop.mp4",
@@ -200,8 +193,7 @@ window.FUNGII = /*DATA*/{
     "Idea",
     "Script",
     "Direction",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtu.be/aA589JAMHjY",
    "loop": "media/thefly-loop.mp4",
@@ -221,10 +213,9 @@ window.FUNGII = /*DATA*/{
    "desc": "FantasyBall transforms a sports setting into a playful fantasy world through AI filmmaking.",
    "tags": [
     "Idea",
-    "Direction",
     "Art direction",
-    "AI generation",
-    "Edit"
+    "Direction",
+    "AI generation"
    ],
    "youtube": "https://youtu.be/lPwJLjQ7Ogo",
    "loop": "media/fantasyball-loop.mp4",
@@ -246,8 +237,7 @@ window.FUNGII = /*DATA*/{
     "Idea",
     "Storyboard",
     "Direction",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtu.be/qZ1rU-GTnlE",
    "loop": "media/minice-loop.mp4",
@@ -268,8 +258,7 @@ window.FUNGII = /*DATA*/{
    "tags": [
     "Idea",
     "Art direction",
-    "AI generation",
-    "Edit"
+    "AI generation"
    ],
    "youtube": "https://youtube.com/shorts/0aAXEBq8u8I",
    "loop": "media/lemonup-loop.mp4",
@@ -292,7 +281,6 @@ window.FUNGII = /*DATA*/{
     "Script",
     "Direction",
     "AI generation",
-    "Edit",
     "Sound"
    ],
    "youtube": "https://youtu.be/NmTx9bEm7Vs",
