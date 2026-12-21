@@ -24,7 +24,7 @@
   // studio time, Saigon (the bar) and today's date on the mail note
   var clock=document.querySelector('.clock'),day=document.querySelector('.day');
   var tick=function(){try{var parts={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){parts[p.type]=p.value;});
-      if(clock)clock.textContent=parts.weekday+' '+parts.day+' '+parts.month+', Saigon, '+parts.hour+':'+parts.minute;
+      if(clock)clock.textContent='Saigon '+parts.hour+':'+parts.minute;
       if(day)day.innerHTML='<b>'+parts.weekday+'</b>'+parts.day;}catch(e){}};
   tick();setInterval(tick,20000);
 
