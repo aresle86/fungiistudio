@@ -19,7 +19,10 @@
 <header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="96" height="62"></a>
 <nav class="nav" aria-label="Site"><a href="#work">Work</a><a href="#playground">Playground</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
 <div class="tr"><span class="clock" aria-label="Studio time, Saigon">Saigon</span>
-<div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div></div></header>
+<div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></header>
+<div class="mnav" id="mnav" data-tone="dark" hidden><nav aria-label="Site"><a href="#work">Work</a><a href="#playground">Playground</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+<p class="mver"><a href="index.html" aria-current="page" data-ver="read">Read</a> <a href="../?v=3d" data-ver="3d">3D studio</a></p></div>
 <div class="lite" data-tone="dark" hidden>This browser could not run our 3D studio, so here is the readable version of the site: every film, the studio and how to reach us.</div>
 <main id="main">
 <section class="roll" data-tone="dark" aria-label="Latest films">
@@ -36,7 +39,7 @@
  <div class="sayp"><p>A two-person AI film studio in Saigon. Every film we have made, newest first.</p><a class="pill" href="#studio">Studio</a><p class="fresh" hidden></p></div>
 </section>
 <section class="feed" id="work">
- <div class="fbar"><h2 data-rv>Work <span>13 films</span></h2><div class="chips" role="group" aria-label="Show">
+ <div class="fbar"><h2 data-rv>Work <span class="cnt">13 films</span></h2><div class="chips" role="group" aria-label="Show">
   <button type="button" data-k="all" aria-pressed="true">All 13</button><button type="button" data-k="client" aria-pressed="false">Client 1</button><button type="button" data-k="orig" aria-pressed="false">Originals 12</button></div></div>
  <ol class="grid">
 <li data-id="noa" data-shelf="client"><a class="card v" href="noa.html" data-loop="../media/noa-loop.mp4"><span class="th"><img src="../media/noa.jpg" alt="" loading="lazy" width="400" height="500"><span class="flag">Client · JUNO</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">▶ Play</span></span><span class="meta"><span>01</span><span>Dec 2026</span></span><h3>Noa’s Merry-verse</h3><p>A little magic, a little sparkle, and a whole universe of festive wonder.</p></a></li>
@@ -55,7 +58,7 @@
  </ol>
 </section>
 <section class="playg" data-tone="dark" id="playground">
- <h2 data-rv>Playground<span>Things we build for fun, free to use</span></h2>
+ <h2 data-rv="lines"><span>Playground</span><span class="sub">Things we build for fun, free to use</span></h2>
  <div class="prow"><a class="pcard" href="../vivera/"><span class="th"><img src="../vivera/media/lily.jpg" alt="" loading="lazy"></span><h3>VIVERA</h3><p>A fictional eyewear piece containing an essence purely extracted from imagination.</p><span class="tags"><span>Product concept</span><span>AI film</span><span>Website</span></span></a><a class="pcard" href="../shotlab/"><span class="th logo"><img src="../shotlab/logo.png" alt="" loading="lazy"></span><h3>Shot Lab</h3><p>A free, hands-on lesson in camera language for AI video. Pick the moment, the shot size, the lens and one of 27 camera moves, watch vinyl toys act it out in a tiny film plaza, then copy a camera block ready for Seedance.</p><span class="tags"><span>Learning tool</span><span>Web app</span><span>Free</span></span></a><a class="pcard" href="../mietvuon2/"><span class="th"><img src="../media/mietvuon-card.jpg" alt="" loading="lazy"></span><h3>Miệt Vườn 2.0</h3><p>A cosy browser game set in a Mekong Delta garden. Plant, compost, pickle, and trade with the neighbours and the boats that drift by, to a đàn tranh soundtrack. Plays on phone and desktop.</p><span class="tags"><span>Game</span><span>Web</span><span>Free</span></span></a></div>
 </section>
 <section class="studio" id="studio">
