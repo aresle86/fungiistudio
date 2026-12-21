@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jN9SnXdavVYAl3h0dlGLdQi5wiVtOHQqgUerD4813mY=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-caa5v9Oh3u544Ef/3n/SzyRghil+alfuCrKDXOEArho='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nbLLjmMdPAG2JgEZS54lKNHcrPCT1DahEnzrZxeMVN8=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-FXXLAcMMgv2qRfTboBwaqApPyR8h+SabwpLDV1n53Ac='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -714,7 +714,7 @@ window.COPY = {
   bag3d: true,           // Got a brief: the pad, notes and pencil are built as lit 3D objects (false: the flat drawings)
   bagStyle: 'a',         // which Got a brief set: 'a' pad + notes + pencil · 'b' spiral pad + envelope + clip · 'c' fanned cards + fountain pen + wax seal
   bagPicker: false,
-  bagFilmSoft: true,     // the clear bag reflects less glare so the set inside stays readable (false: the old high-gloss film)      // shows Set A · B · C buttons at Contact so the sets can be compared (for reviews only)
+  bagFilm: 'clear',      // the bag around Got a brief: 'clear' a plain see-through sleeve · 'glass' the old refracting rainbow film      // shows Set A · B · C buttons at Contact so the sets can be compared (for reviews only)
   logoInk: .17,
   glassGloss: true,      // the logo and stickers on the door glass catch a soft glossy reflection (false: flat print)          // how dark the Fungii logo painted on the door glass is (each of 16 brush passes; was .11)    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
@@ -1640,7 +1640,10 @@ performance.mark('fg:S8');/* ===================================================
    ========================================================= */
 const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
 { const BW=620,BH=720;
-  const SOFT=COPY.bagFilmSoft!==false,film=new THREE.MeshPhysicalMaterial({toneMapped:!SOFT?false:true,color:'#ffffff',transmission:1,roughness:SOFT?.1:.05,thickness:1.2,ior:1.35,metalness:0,iridescence:SOFT?.35:.55,iridescenceIOR:1.3,iridescenceThicknessRange:[200,600],clearcoat:SOFT?.45:1,clearcoatRoughness:SOFT?.18:.08,specularIntensity:SOFT?.45:1,envMapIntensity:1.4,side:THREE.DoubleSide});
+  // the clear bag: a thin see-through sleeve with a soft sheen. No refraction pass and no rainbow, so the set inside reads clearly.
+  // bagFilm 'glass' brings back the old refracting, iridescent film.
+  const film=COPY.bagFilm==='glass'?new THREE.MeshPhysicalMaterial({toneMapped:false,color:'#ffffff',transmission:1,roughness:.05,thickness:1.2,ior:1.35,metalness:0,iridescence:.55,iridescenceIOR:1.3,iridescenceThicknessRange:[200,600],clearcoat:1,clearcoatRoughness:.08,specularIntensity:1,envMapIntensity:1.4,side:THREE.DoubleSide})
+    :new THREE.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.12,depthWrite:false,roughness:.15,metalness:0,clearcoat:.3,clearcoatRoughness:.2,specularIntensity:.3,side:THREE.DoubleSide});
   const pz=(x,y)=>{const u=x/BW+.5,v=y/BH+.5;return 46*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,v*1.15))+6*Math.sin(x*.05+y*.03)*Math.sin(y*.07)+4*Math.sin(x*.11-y*.05);};
   const pillow=(sgn)=>{const g=new THREE.PlaneGeometry(BW,BH,48,56),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,sgn*pz(p.getX(i),p.getY(i)));g.computeVertexNormals();return new THREE.Mesh(g,film);};
   const onBag=(m,x,y,rz)=>{m.position.set(x,y,pz(x,y)+5);m.rotation.z=rz;bag.add(m);};
