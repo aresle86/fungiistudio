@@ -180,7 +180,7 @@ def flag(it):
 
 def card(it, i):
     v = 'v' if it.get('vertical') else 'h'
-    return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card {v}" href="{E(it["id"])}.html" data-loop="../{E(it.get("loop", ""))}">'
+    return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card {v}{' gr' if it.get('grain') else ''}" href="{E(it["id"])}.html" data-loop="../{E(it.get("loop", ""))}">'
             f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">▶ Play</span></span>'
             f'<span class="meta"><span>{i:02d}</span><span>{E(when(it))}</span></span>'
             f'<h3>{E(it["title"])}</h3><p>{E(it.get("line", ""))}</p></a></li>')
@@ -191,7 +191,7 @@ def index_page(D):
     nC = sum(1 for it in W if shelf(it) == 'client')
     st, c = D['studio'], D['contact']
     roll = W[:5]
-    slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}" data-loop="../{E(it.get("loop", ""))}"><div class="in"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div></div>' for k, it in enumerate(roll))
+    slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}{" gr" if it.get("grain") else ""}" data-loop="../{E(it.get("loop", ""))}"><div class="in"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div></div>' for k, it in enumerate(roll))
     names = ''.join(f'<li><a href="{E(it["id"])}.html" data-id="{E(it["id"])}" data-cap="{E(flag(it))} · {E(when(it))}" data-line="{E(it.get("line", ""))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
     count = {}
     for it in W:
@@ -276,7 +276,7 @@ def job_page(D, it, prev, nxt):
                    f'<span class="k">{lab}</span><b>{E(x["title"])}</b></a>')
     c = D['contact']
     s += f"""<main id="main"><article data-id="{E(it['id'])}">
-<div class="fmedia{' v' if v else ''}"><div class="media" data-tone="dark">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame" data-yt="{E(yid)}" data-title="{E(it['title'])}"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
+<div class="fmedia{' v' if v else ''}"><div class="media" data-tone="dark">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame{' gr' if it.get('grain') else ''}" data-yt="{E(yid)}" data-title="{E(it['title'])}"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
 <header class="fhead">
  <p class="pills"><span>{E(flag(it))}</span><span>{E(when(it))}</span><span class="nw" hidden>New</span></p>
  <h1 data-rv>{E(it['title'])}</h1>

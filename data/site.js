@@ -31,6 +31,7 @@ window.FUNGII = /*DATA*/{
    "youtube": "",
    "loop": "media/saree-loop.mp4",
    "poster": "media/saree.jpg",
+  "grain": true,
    "vertical": false
   },
   {
