@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p/plYzAWsTXlFhgzT99UZbpcogXTXlKky3RBnDdUOts=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-1N0M8P8y+dvEmzifZKWjk48bXGr6m9jkidPDTv5gP9U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sKNrWSR3lAvZ3Jx4cuN+mBz67DhAKc3Mx9EAOhJynvs=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-1MacYCGhvTD7b6pgDflOQGLhZVmhQ5as11QehamkV/Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -704,7 +704,10 @@ window.COPY = {
   // Selected work: one soft halo of colour far behind the films gives the room depth (workGlow; null removes it).
   // workTint would also tint the whole background; null keeps the paper as it is.
   workTint: null, workGlow: '#5FCF85', workGlowStrength: .5,
-  noteEdgeFade: true,    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
+  noteEdgeFade: true,
+  noteCount: 2/3,        // share of flying notes kept (1 = all 540 on a computer, 240 on a phone)
+  noteBorder: false,     // the black outline around each flying note
+  noteSpacing: true,     // flying notes keep apart so they never pass through each other    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
   // backend for the note wall (public values only: the project URL and the publishable key)
   backend: { url: 'https://zgfanxtjdvioxpgpbcke.supabase.co', key: 'sb_publishable_C9yQE4moNWh6YPf6Oofdjg_hHrutuok' },
@@ -1679,14 +1682,14 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
    rest: far from the lens (defocused) + 5 notes fluttering close · lead: a rushing tunnel along the route
    S1 is the exception: a vortex of hundreds of notes around the CD
    ========================================================= */
-const NN=MOBILE?240:540;
+const NN=Math.round((MOBILE?240:540)*Math.min(1,Math.max(.1,+COPY.noteCount||1)));
 const atlas=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');
   const cells=[['#F2FFA0','CHARACTER'],['#FF55BB','LOCATION'],['grid',''],['#F2FFA0','CAMERA'],['#FFB8B0','STYLING'],['#2BD1B0','EDIT'],['lined',''],['#F2FFA0','MOVEMENT'],['#FF55BB','TREATMENT'],['grid',''],['#F2FFA0','RHYTHM'],['#FFB8B0','TONE'],['#2BD1B0','CAST'],['lined',''],['#FF55BB','SHOT 04'],['#F2FFA0','IDEA']];
   cells.forEach(([col,lab],i)=>{const ox=(i%4)*256,oy=Math.floor(i/4)*256;x.save();x.translate(ox,oy);
     x.fillStyle=col==='grid'||col==='lined'?'#FBFBF8':col;x.fillRect(22,22,212,212);
     if(col==='grid'){x.strokeStyle='#A9CBEF';x.lineWidth=2;for(let k=22;k<=234;k+=24){x.beginPath();x.moveTo(k,22);x.lineTo(k,234);x.moveTo(22,k);x.lineTo(234,k);x.stroke();}x.strokeStyle='#FF55BB';x.lineWidth=4;x.beginPath();x.moveTo(200,22);x.lineTo(200,234);x.stroke();}
     if(col==='lined'){x.strokeStyle='#C9C6C0';x.lineWidth=2;for(let k=52;k<234;k+=30){x.beginPath();x.moveTo(22,k);x.lineTo(234,k);x.stroke();}}
-    x.strokeStyle='#111';x.lineWidth=7;x.strokeRect(22,22,212,212);
+    if(COPY.noteBorder!==false){x.strokeStyle='#111';x.lineWidth=7;x.strokeRect(22,22,212,212);}
     if(lab){x.fillStyle='#111';x.font='22px Silkscreen';x.fillText(lab,38,62);}
     x.strokeStyle='#111';x.lineWidth=5;x.beginPath();let px=38,py=150+(i%3)*14;x.moveTo(px,py);for(let k=0;k<6;k++){x.quadraticCurveTo(px+14,py-26+(k%2)*52,px+28,py);px+=28;}x.stroke();x.beginPath();x.moveTo(38,208);x.lineTo(90+(i*23)%120,208);x.stroke();
     x.restore();});
@@ -1736,6 +1739,15 @@ function leadPos(i0,i,t,out){const r=NS[i].r,a0=SIDX[i0]/(RAW.length-1),a1=SIDX[
   const rad=320+Math.pow(r[2],1.2)*1000,a=r[3]*6.2832+t*(.15+r[4]*.2);return out.copy(L[0]).addScaledVector(L[1],Math.cos(a)*rad).addScaledVector(L[2],Math.sin(a)*rad*.8);}
 const FA=V(),FB=V(),FL=V(),Q=new THREE.Quaternion(),EU=new THREE.Euler(),M4=new THREE.Matrix4(),SC=V();
 let burstDone=false;
+// keep notes apart: two notes whose centres are further than the sum of their half-diagonals can never cut through each other
+const FP=new Float32Array(NN*3),FQ=new Float32Array(NN*4),FS=new Float32Array(NN),NOTE_R=66*.7071*1.05,SP_CELL=NOTE_R*2*1.45,SP_GRID=new Map();
+function spaceNotes(){for(let it=0;it<2;it++){SP_GRID.clear();
+  for(let i=0;i<NN;i++){if(FS[i]<.05)continue;const k=Math.floor(FP[i*3]/SP_CELL)+','+Math.floor(FP[i*3+1]/SP_CELL)+','+Math.floor(FP[i*3+2]/SP_CELL);let b=SP_GRID.get(k);if(!b)SP_GRID.set(k,b=[]);b.push(i);}
+  for(let i=0;i<NN;i++){if(FS[i]<.05)continue;const cx=Math.floor(FP[i*3]/SP_CELL),cy=Math.floor(FP[i*3+1]/SP_CELL),cz=Math.floor(FP[i*3+2]/SP_CELL),ri=NOTE_R*FS[i];
+    for(let a=-1;a<=1;a++)for(let b2=-1;b2<=1;b2++)for(let c=-1;c<=1;c++){const B=SP_GRID.get((cx+a)+','+(cy+b2)+','+(cz+c));if(!B)continue;
+      for(const j of B){if(j<=i)continue;const dx=FP[j*3]-FP[i*3],dy=FP[j*3+1]-FP[i*3+1],dz=FP[j*3+2]-FP[i*3+2],d2=dx*dx+dy*dy+dz*dz,m=ri+NOTE_R*FS[j];
+        if(d2>=m*m)continue;const d=Math.sqrt(d2)||.01,push=(m-d)*.5/d,ux=d2?dx:.01,uy=d2?dy:0,uz=d2?dz:0;
+        FP[i*3]-=ux*push;FP[i*3+1]-=uy*push;FP[i*3+2]-=uz*push;FP[j*3]+=ux*push;FP[j*3+1]+=uy*push;FP[j*3+2]+=uz*push;}}}}}
 const TD=V(),CR=V(),CU=V();
 function updateFlock(Ts,t,dt){CR.setFromMatrixColumn(cam.matrixWorld,0);CU.setFromMatrixColumn(cam.matrixWorld,1);const i0=Math.min(Math.floor(Ts),NST-2),f=Ts-i0,lwBase=Math.pow(Math.sin(Math.PI*f),1.1),rm=REDUCE?0:1;
   const near5=Math.abs(Ts-5)<.5;if(near5&&!burstDone){burstDone=true;NS.forEach(n=>{if(n.stream){n.ph=n.r[0]*.4;n.fast=1;}});}
@@ -1754,7 +1766,9 @@ function updateFlock(Ts,t,dt){CR.setFromMatrixColumn(cam.matrixWorld,0);CU.setFr
     let s=.75+r[1]*.7;
     if(n.stream){const w5=clamp(1-Math.abs(Ts-5)*1.5,0,1);if(w5>0)s*=1-w5*(1-(n.ph<0?0:clamp((1-n.ph)*4,0,1)));}
     const rs=(r[5]-.5)*.9*rm,sp=n.sp||0;n.spa=(n.spa||0)+sp*dt*8;EU.set(r[2]*6.28+t*rs*.6+n.spa,r[3]*6.28+t*rs+n.spa*.6,r[4]*6.28+t*rs*.3);Q.setFromEuler(EU);
-    M4.compose(FA,Q,SC.set(s,s,s));flock.setMatrixAt(i,M4);}
+    FP[i*3]=FA.x;FP[i*3+1]=FA.y;FP[i*3+2]=FA.z;FQ[i*4]=Q.x;FQ[i*4+1]=Q.y;FQ[i*4+2]=Q.z;FQ[i*4+3]=Q.w;FS[i]=s;}
+  if(COPY.noteSpacing!==false)spaceNotes();
+  for(let i=0;i<NN;i++){FA.set(FP[i*3],Math.max(FLOOR+62,FP[i*3+1]),FP[i*3+2]);Q.set(FQ[i*4],FQ[i*4+1],FQ[i*4+2],FQ[i*4+3]);const s=FS[i];M4.compose(FA,Q,SC.set(s,s,s));flock.setMatrixAt(i,M4);}
   flock.instanceMatrix.needsUpdate=true;
   const fa=FOC[i0],fb=FOC[i0+1],e=f*f*(3-2*f);let fc=fa[0]+(fb[0]-fa[0])*e,fr=fa[1]+(fb[1]-fa[1])*e;fc+=(FOC_T[0]-fc)*lwBase;fr+=(FOC_T[1]-fr)*lwBase;fogU.uFocus.value=fc;fogU.uRange.value=fr;}
 function onLand(h){const t=performance.now()/1000;h.bulbT=t;if(t<h.until-.2)return;h.setExpr('o',.35,t);h.pending='smile';Snd.blip(Math.floor(Math.random()*9));}
