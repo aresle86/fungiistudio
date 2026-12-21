@@ -75,7 +75,7 @@ def markdown(src):
         m = re.match(r'::youtube\s+(\S+)\s+(\S+)(\s+v)?(?:\s+"([^"]*)")?\s*$', line)
         if m:
             flush(); cap = m[4] or ''
-            out.append('<figure class="ytf%s"><button type="button" class="ytb" data-yt="%s" aria-label="%s"><img src="%s" alt="" loading="lazy"><span class="pb">&#9654; Play</span></button>%s</figure>'
+            out.append('<figure class="ytf%s"><button type="button" class="ytb" data-yt="%s" aria-label="%s"><img src="%s" alt="" loading="lazy"><span class="pb">&#9654;&#xFE0E; Play</span></button>%s</figure>'
                        % (' v' if m[3] else '', E(yt_id(m[1])), E('Play: ' + (cap or 'film')), E(m[2]), '<figcaption>%s</figcaption>' % inline(cap) if cap else ''))
             continue
         m = re.match(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$', line)
@@ -151,7 +151,7 @@ def topbar(on, base='index.html'):
 <nav class="nav" aria-label="Site">{nav}</nav>
 <div class="tr">
 <div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">2D</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div>
-<button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></header>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span class="bg" aria-hidden="true"><i></i><i></i></span></button></div></header>
 <div class="mnav" id="mnav" data-tone="dark" hidden><nav aria-label="Site">{nav}</nav>
 <p class="mver"><a href="index.html" aria-current="page" data-ver="read">2D</a> <a href="../?v=3d" data-ver="3d">3D</a></p></div>
 <div class="lite" data-tone="dark" hidden>This browser could not run our 3D studio, so here is the readable version of the site: every film, the studio and how to reach us.</div>
@@ -194,7 +194,7 @@ def flag(it):
 def card(it, i):
     v = 'v' if it.get('vertical') else 'h'
     return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card {v}{' gr' if it.get('grain') else ''}" href="{E(it["id"])}.html"{' data-story="1"' if has_story(it) else ''} data-loop="../{E(it.get("loop", ""))}">'
-            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">{'▶ Watch &amp; read' if has_story(it) else '▶ Play'}</span></span>'
+            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">{'▶︎ Watch &amp; read' if has_story(it) else '▶︎ Play'}</span></span>'
             f'<span class="meta"><span>{i:02d}</span><span>{E(when(it))}</span></span>'
             f'<h3>{E(it["title"])}</h3><p>{E(it.get("line", ""))}</p></a></li>')
 
@@ -243,10 +243,10 @@ def index_page(D):
  <div class="stage">
   <div class="slides" aria-hidden="true">{slides}</div>
   <ol class="names">{names}</ol>
-  <div class="note" aria-live="polite"><p class="nn"><span class="nno">01</span> <span class="nnt">{E(roll[0].get("short") or roll[0]["title"])}</span></p><p class="nl">{E(roll[0].get("line", ""))}</p><a class="np" href="{E(roll[0]["id"])}.html" data-id="{E(roll[0]["id"])}">▶ Play the film</a></div>
+  <div class="note" aria-live="polite"><p class="nn"><span class="nno">01</span> <span class="nnt">{E(roll[0].get("short") or roll[0]["title"])}</span></p><p class="nl">{E(roll[0].get("line", ""))}</p><a class="np" href="{E(roll[0]["id"])}.html" data-id="{E(roll[0]["id"])}">▶︎ Play the film</a></div>
   <p class="bar" aria-hidden="true"><i></i></p>
   <p class="rclock clock" aria-label="Studio time, Saigon">Saigon</p>
-  <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span></p>
+  <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span><span class="clock cl2" aria-hidden="true"></span></p>
  </div>
 </section>
 <section class="say" aria-label="About Fungii">
@@ -291,7 +291,7 @@ def job_page(D, it, prev, nxt):
     s += topbar('work')
     yid = yt_id(it.get('youtube'))
     dur = (it.get('format') or '').split('·')[-1].strip()
-    watch = (f'<a class="watch" href="{E(it["youtube"])}" target="_blank" rel="noopener" data-yt="{E(yid)}" data-title="{E(it["title"])}">▶ Watch on YouTube{(" · " + E(dur)) if dur else ""}</a>' if it.get('youtube') else '')
+    watch = (f'<a class="watch" href="{E(it["youtube"])}" target="_blank" rel="noopener" data-yt="{E(yid)}" data-title="{E(it["title"])}">▶︎ Watch on YouTube{(" · " + E(dur)) if dur else ""}</a>' if it.get('youtube') else '')
     tags = ''.join('<span>%s</span>' % E(t) for t in it.get('tags', []))
     story_html = ''
     if body and (not draft or PREVIEW):

@@ -76,7 +76,7 @@
 
   // the phone menu
   var mbtn=document.querySelector('.mbtn'),mnav=document.getElementById('mnav');
-  if(mbtn&&mnav){var setM=function(open){mnav.hidden=!open;document.body.classList.toggle('mopen',open);mbtn.setAttribute('aria-expanded',String(open));mbtn.textContent=open?'Close':'Menu';};
+  if(mbtn&&mnav){var setM=function(open){mnav.hidden=!open;document.body.classList.toggle('mopen',open);mbtn.setAttribute('aria-expanded',String(open));mbtn.setAttribute('aria-label',open?'Close menu':'Menu');};
     mbtn.addEventListener('click',function(){setM(mnav.hidden);});
     $$('a',mnav).forEach(function(a){a.addEventListener('click',function(){setM(false);});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mnav.hidden)setM(false);});}
