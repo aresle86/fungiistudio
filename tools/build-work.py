@@ -142,7 +142,7 @@ def topbar(on, base='index.html'):
     return f"""<a class="skip" href="#main">Skip to the work</a>
 <header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="96" height="62"></a>
 <nav class="nav" aria-label="Site">{nav}</nav>
-<div class="tr"><span class="clock" aria-label="Studio time, Saigon">Saigon</span>
+<div class="tr">
 <div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div>
 <button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></header>
 <div class="mnav" id="mnav" data-tone="dark" hidden><nav aria-label="Site">{nav}</nav>
@@ -165,7 +165,7 @@ def foot(D):
  <p class="r"><span class="k">Versions</span><br><a href="index.html" data-ver="read">Read</a><br><a href="../?v=3d" data-ver="3d">3D studio ↗</a></p>
 </div>
 <p class="mark" aria-hidden="true"><span>FUNGII STUDIO</span></p>
-<div class="fbot"><span>© {year} Fungii Studio</span><span>Saigon</span></div>
+<div class="fbot"><span>© {year} Fungii Studio</span><span class="clock" aria-label="Studio time, Saigon">Saigon</span></div>
 </footer>
 <script src="../data/site.js"></script>
 <script src="work.js"></script>
@@ -218,6 +218,7 @@ def index_page(D):
   <ol class="names">{names}</ol>
   <div class="note" aria-live="polite"><p class="nn"><span class="nno">01</span> <span class="nnt">{E(roll[0].get("short") or roll[0]["title"])}</span></p><p class="nl">{E(roll[0].get("line", ""))}</p><a class="np" href="{E(roll[0]["id"])}.html" data-id="{E(roll[0]["id"])}">▶ Play the film</a></div>
   <p class="bar" aria-hidden="true"><i></i></p>
+  <p class="rclock clock" aria-label="Studio time, Saigon">Saigon</p>
   <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span></p>
  </div>
 </section>
@@ -241,7 +242,7 @@ def index_page(D):
  <div class="str">{bio(st['ares'])}{bio(st['nou'])}</div>
 </section>
 <section class="brief" id="contact">
- <h2 class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></h2>
+ <h2 class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="px2">{E(c['title'][2])}</span></h2>
  <p class="lead">{E(c['lead'])}</p>
  <ul class="stack">
   <li><a href="mailto:{E(c['email'])}"><span class="day"><b>Mail</b>@</span><span class="tx"><b>{E(c['email'])}</b><i>{E(c['lead'])}</i></span><span class="now2">now</span></a></li>
@@ -293,7 +294,7 @@ def job_page(D, it, prev, nxt):
  </div>
 </section>
 <nav class="pn" aria-label="More films">{pn}</nav>
-<aside class="fbrief"><p class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></p><a class="pill" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
+<aside class="fbrief"><p class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="px2">{E(c['title'][2])}</span></p><a class="pill" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
 </article></main>
 """
     return s + foot(D)
