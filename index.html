@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7pVCX3faENO7XOQD+z5a3YyaKZf6V+JQf6YJampOO+A=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-5CvqKmmPf67zax28ofjtqKJ0Kx2JRQ1GGLBKtOQY6Qc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k8DP6Tsf3r+Otuee+K3eDP7m0KxfMeBTqfuaZ+x0/7A=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-J819HM1WZVFMVdIabhXQ5IIwaZASlt50MEJYLxN58S8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -721,7 +721,9 @@ window.COPY = {
   // backend for the note wall (public values only: the project URL and the publishable key)
   backend: { url: 'https://zgfanxtjdvioxpgpbcke.supabase.co', key: 'sb_publishable_C9yQE4moNWh6YPf6Oofdjg_hHrutuok' },
   nav: { reel: 'Reel', work: 'Work', play: 'Play', studio: 'Studio', contact: 'Contact',
-         hintStart: 'Scroll to step inside', hint: 'Scroll to keep going', hintTouch: 'Swipe up', hintStartTouch: 'Swipe up to enter', hintKeys: 'or use ↓ · the menu jumps anywhere' },
+         hintStart: 'Click or scroll to step inside', hint: 'Click anywhere for the next one', hintTouch: 'Tap anywhere for the next one', hintStartTouch: 'Tap to step inside', hintKeys: 'or scroll · ↓ · the menu jumps anywhere' },
+  clickToAdvance: true,  // a click or tap on empty space moves to the next station, so the site can be watched without aiming
+  soundOnFirstClick: true, // interface sounds switch on with the visitor's first click or tap (the Sound button still turns them off, and that choice is remembered)
   stations: ['The door', 'AI film', 'Showreel', 'The craft', 'Taste', 'Studio', 'Work', 'Playground', 'Contact'],
 
   door: { line: 'AI FILM · PROPERLY DIRECTED · SAIGON', push: 'PUSH ↓',
@@ -1058,7 +1060,13 @@ const Snd=window.Snd={ctx:null,on:false,m:null,
   blip(i){this.tone(PENTA[((i%PENTA.length)+PENTA.length)%PENTA.length],.08,'square',.3);},
   arp(up=true){const n=up?[0,2,4,7]:[7,4,2,0];n.forEach((k,j)=>this.tone(PENTA[k%PENTA.length],.1,'square',.28,null,j*.07));},
   creak(){this.tone(180,.35,'triangle',.4,120);this.noise(.05,.2,3000,.1);this.noise(.05,.2,3000,.22);},
-  tick(){this.tone(1400,.03,'square',.12);},
+  // soft, tactile interface sounds: a sine tap, a paper flick, a swoosh between stations, a two-note chime on arrival
+  soft(f,d=.25,v=.3,delay=0){if(!this.on||!this.ctx||quiet())return;const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.05);},
+  paper(v=.22,delay=0){this.noise(.06,v,3200,delay);},
+  swoosh(v=.2,delay=0){if(!this.on||!this.ctx||quiet())return;const c=this.ctx,t=c.currentTime+delay,d=.55,b=c.createBuffer(1,Math.max(1,c.sampleRate*d|0),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/a.length);
+    const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(450,t);f.frequency.exponentialRampToValueAtTime(2200,t+d*.7);const g=c.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(this.m);s.start(t);},
+  arrive(i,delay=.5){this.soft(PENTA[(i*2)%PENTA.length],.5,.2,delay);this.soft(PENTA[(i*2+2)%PENTA.length],.6,.14,delay+.11);this.paper(.1,delay);},
+  tick(){this.soft(1500,.05,.16);this.noise(.02,.08,4200);},
   rattle(){for(let k=0;k<5;k++)this.noise(.05,.22,5200,k*.07);},
   whoosh(){this.noise(.6,.35,800);},pop(){this.tone(300,.18,'square',.35,1100);},
   jingle(){[0,2,4,5,7].forEach((k,j)=>this.tone(PENTA[k%PENTA.length],.12,j%2?'triangle':'square',.3,null,j*.09));}
@@ -2076,15 +2084,31 @@ $('#ovClose').dataset.close='1';
    SCROLL — slow free scroll, then a long glide to the nearest station; menu jumps warp
    ========================================================= */
 let tween=null,snapT=0,lastY=scrollY,dir=1,Ts=0,warpAt=0;
-function goTo(i){i=clamp(i,0,NST-1);const to=i*STEP,from=scrollY;if(REDUCE){scrollTo(0,to);return;}const dist=Math.abs(to-from)/STEP;if(dist<.001)return;tween={from,to,t0:performance.now(),d:Math.min(2600,750+400*dist)};}
-function jump(i){if(!ov.hidden)closeOv();if(Math.abs(i-Ts)<=1.2){goTo(i);return;}tween=null;const w=$('#warp');w.classList.add('on');
+function goTo(i){i=clamp(i,0,NST-1);const to=i*STEP,from=scrollY;{const d0=Math.abs(to-from)/STEP;if(d0>.5){Snd.swoosh();Snd.arrive(i,REDUCE?.1:.55);}}if(REDUCE){scrollTo(0,to);return;}const dist=Math.abs(to-from)/STEP;if(dist<.001)return;tween={from,to,t0:performance.now(),d:Math.min(2600,750+400*dist)};}
+function jump(i){if(!ov.hidden)closeOv();if(Math.abs(i-Ts)<=1.2){goTo(i);return;}Snd.swoosh(.24);Snd.arrive(i,.4);tween=null;const w=$('#warp');w.classList.add('on');
   setTimeout(()=>{scrollTo(0,i*STEP);Ts=i;warpAt=performance.now();setTimeout(()=>w.classList.remove('on'),160);},300);}
 let touching=false;addEventListener('touchstart',()=>{touching=true;},{passive:true,capture:true});['touchend','touchcancel'].forEach(ev=>addEventListener(ev,()=>{touching=false;},{passive:true,capture:true}));
 ['wheel','touchstart','touchmove','keydown','mousedown'].forEach(ev=>addEventListener(ev,e=>{if(e.target&&e.target.closest&&e.target.closest('#hits,#nav,#tools,#pips,#ov'))return;tween=null;},{passive:true}));
 let lastUserScroll=-99;const TOUCH=matchMedia('(pointer:coarse)').matches;
 addEventListener('scroll',()=>{lastUserScroll=performance.now()/1000;const y=scrollY;if(y!==lastY)dir=Math.sign(y-lastY);lastY=y;if(tween||!ov.hidden)return;clearTimeout(snapT);if(location.hash==='#nosnap')return;snapT=setTimeout(()=>{if(tween||touching||dlgOpen())return;const T=scrollY/STEP,i=Math.floor(T),f=T-i;if(f<.002||f>.998)return;goTo(dir>0?(f>.1?i+1:i):(f<.9?i:i+1));},180);},{passive:true});
 addEventListener('keydown',e=>{if(e.defaultPrevented||dlgOpen()||e.altKey||e.ctrlKey||e.metaKey)return;const tg=e.target&&e.target.closest?e.target:null;if(tg&&tg.closest('input,textarea,select,video,[contenteditable]'))return;if(e.key===' '&&tg&&tg.closest('button,a,summary,[role=button]'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();goTo(Math.round(scrollY/STEP)+1);}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();goTo(Math.round(scrollY/STEP)-1);}});
-const sndBtn=$('#snd');sndBtn.addEventListener('click',()=>{Snd.init();Snd.on=!Snd.on;if(Snd.ctx&&Snd.ctx.state==='suspended')Snd.ctx.resume();sndBtn.classList.toggle('on',Snd.on);sndBtn.setAttribute('aria-pressed',Snd.on);sndBtn.querySelector('span').textContent=Snd.on?'Sound on':'Sound off';if(Snd.on)Snd.jingle();});
+const sndBtn=$('#snd');
+function setSound(on,chime){Snd.init();Snd.on=!!on;if(Snd.ctx&&Snd.ctx.state==='suspended')Snd.ctx.resume();sndBtn.classList.toggle('on',Snd.on);sndBtn.setAttribute('aria-pressed',Snd.on);sndBtn.querySelector('span').textContent=Snd.on?'Sound on':'Sound off';if(Snd.on&&chime)Snd.jingle();}
+sndBtn.addEventListener('click',()=>{setSound(!Snd.on,true);try{localStorage.setItem('fg-snd',Snd.on?'on':'off');}catch(e){}});
+if(COPY.soundOnFirstClick!==false){const first=e=>{if(!e.isTrusted||(e.target&&e.target.closest&&e.target.closest('#snd')))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);
+  let pref=null;try{pref=localStorage.getItem('fg-snd');}catch(_){}if(pref!=='off'&&!Snd.on)setSound(true,false);};
+  addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);}
+// phones only unlock audio on the end of a tap: resume a waiting audio context then
+['pointerup','touchend','click'].forEach(ev=>addEventListener(ev,()=>{if(Snd.ctx&&Snd.ctx.state==='suspended'&&Snd.on)Snd.ctx.resume();},{passive:true,capture:true}));
+// hover: a quiet tap on buttons and links in the interface (mouse only)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){let lastH=null;addEventListener('pointerover',e=>{const b=e.target&&e.target.closest&&e.target.closest('#hTop button,#hBot button,#workCtl button,#workTabs button,#workList,#playCtl button,#doorCta button,#s7 a,#s7 button,.ovNav a,.ovNav button');if(b&&b!==lastH){Snd.tick();}lastH=b;},{passive:true});}
+// click anywhere: a click or tap on empty space (not a button, not a drag) moves to the next station
+if(COPY.clickToAdvance!==false){let pd=null;
+  addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary){pd=null;return;}pd={x:e.clientX,y:e.clientY,t:performance.now(),tg:e.target};},{passive:true,capture:true});
+  addEventListener('pointerup',e=>{const d=pd;pd=null;if(!d||e.button>0)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8||performance.now()-d.t>600)return;
+    const tg=d.tg;if(!tg||!tg.closest)return;if(tg.closest('button,a,input,textarea,select,video,label,[role=button],[contenteditable],#ov,#idx,#wall,#hits'))return;
+    if(!(tg.id==='world'||tg.closest('#css3d')||tg.closest('#stage')))return;if(dlgOpen()||!ov.hidden||CF.drag)return;
+    const cur=tween?Math.round(tween.to/STEP):Math.round(Ts);if(cur>=NST-1)return;goTo(cur+1);},{passive:true});}
 
 layout();addEventListener('resize',()=>{if(VW()!==W||VH()!==H)layout();});
 // deep links (Instagram → straight to a station): fungiistudio.com/#play, #work, #contact…
