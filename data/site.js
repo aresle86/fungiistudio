@@ -20,9 +20,10 @@ window.FUNGII = /*DATA*/{
    "year": "2026",
    "format": "AI short film · 9:16 · 0:52",
    "line": "Christmas, seen through the Fungii lens.",
-   "desc": "A Christmas short from Fungii, made with AI as a holiday gift from the studio.",
+   "desc": "A Christmas short from Fungii, made with AI as a holiday gift from the studio. Fungii took it from the idea and script all the way to the final film.",
    "tags": [
     "Idea",
+    "Script",
     "Direction",
     "AI generation"
    ],
