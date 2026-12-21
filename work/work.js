@@ -96,6 +96,8 @@
     var vid=function(i){var s=slides[i];if(!s||REDUCE||!s.getAttribute('data-loop'))return null;var v=s.querySelector('video');
       if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=s.getAttribute('data-loop');s.querySelector('.in').appendChild(v);}return v;};
     var fitK=[];
+    // on hover a name takes another Fungii colour than the one it shows on screen, so it always visibly changes
+    items.forEach(function(li,k){li.style.setProperty('--hc',COLORS[(k+3)%COLORS.length]);});
     var B=0;  // names are set at their real size (never scaled as a picture, which makes type look jagged)
     var measure=function(){var W=list.clientWidth||innerWidth;items.forEach(function(li,k){var t=li.style.transform;li.style.transform='none';li.style.fontSize='';
         if(k===0){H=li.offsetHeight;B=parseFloat(getComputedStyle(li).fontSize)||0;}fitK[k]=Math.min(1,W/Math.max(1,li.scrollWidth));li.style.transform=t;
