@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ChuNdVAnLC8p7ZbNq96U6Lt/jF/ajFU2l41hnxvoRS8=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-H+ZW4ejUaqwyrMpZwXn+wC7RZejnRSrE+4XO957Vqb0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jN9SnXdavVYAl3h0dlGLdQi5wiVtOHQqgUerD4813mY=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-caa5v9Oh3u544Ef/3n/SzyRghil+alfuCrKDXOEArho='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -715,7 +715,8 @@ window.COPY = {
   bagStyle: 'a',         // which Got a brief set: 'a' pad + notes + pencil · 'b' spiral pad + envelope + clip · 'c' fanned cards + fountain pen + wax seal
   bagPicker: false,
   bagFilmSoft: true,     // the clear bag reflects less glare so the set inside stays readable (false: the old high-gloss film)      // shows Set A · B · C buttons at Contact so the sets can be compared (for reviews only)
-  logoInk: .17,          // how dark the Fungii logo painted on the door glass is (each of 16 brush passes; was .11)    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
+  logoInk: .17,
+  glassGloss: true,      // the logo and stickers on the door glass catch a soft glossy reflection (false: flat print)          // how dark the Fungii logo painted on the door glass is (each of 16 brush passes; was .11)    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
   // backend for the note wall (public values only: the project URL and the publishable key)
   backend: { url: 'https://zgfanxtjdvioxpgpbcke.supabase.co', key: 'sb_publishable_C9yQE4moNWh6YPf6Oofdjg_hHrutuok' },
@@ -1035,7 +1036,7 @@ function decal(canvas,wW,cx,cy,rotDeg,hFn,clip){
   const g=new THREE.PlaneGeometry(wW,hW,Math.ceil(wW/5),Math.ceil(hW/5)),pos=g.attributes.position,rot=rotDeg*Math.PI/180,c=Math.cos(rot),s=Math.sin(rot);
   for(let i=0;i<pos.count;i++){const lx=pos.getX(i),ly=pos.getY(i);pos.setZ(i,hFn(cx+lx*c-ly*s,cy+lx*s+ly*c));}
   g.computeVertexNormals();
-  const mat=new THREE.MeshStandardMaterial({map:tex,color:new THREE.Color(.52,.52,.52),alphaTest:.5,roughness:.42,metalness:0,envMapIntensity:.35,side:THREE.DoubleSide,toneMapped:false,clippingPlanes:clip||null});
+  const mat=new (COPY.glassGloss!==false?THREE.MeshPhysicalMaterial:THREE.MeshStandardMaterial)(Object.assign({map:tex,color:new THREE.Color(.52,.52,.52),alphaTest:.5,roughness:.42,metalness:0,envMapIntensity:.35,side:THREE.DoubleSide,toneMapped:false,clippingPlanes:clip||null},COPY.glassGloss!==false?{clearcoat:.85,clearcoatRoughness:.1}:{}));
   const m=new THREE.Mesh(g,mat);m.position.set(cx,cy,0);m.rotation.z=rot;m.castShadow=true;return m;
 }
 function shadowKey(r,key){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;key.castShadow=true;key.shadow.mapSize.set(2048,2048);const sc=key.shadow.camera;sc.left=-1100;sc.right=1100;sc.top=900;sc.bottom=-900;sc.near=100;sc.far=6000;sc.updateProjectionMatrix();key.shadow.bias=-.0006;key.shadow.normalBias=1.5;key.shadow.radius=4;}
@@ -1228,6 +1229,8 @@ function logoCanvas(){const S=1/1.25,cw=Math.round(WIN.SW*S*1.25),chh=Math.round
   x.globalCompositeOperation='destination-out';for(let i=0;i<(COPY.logoInk>.11?150:260);i++){x.globalAlpha=.25+Math.random()*.35;x.fillRect(cw/2-lw/2+Math.random()*lw,top+Math.random()*lh,14+Math.random()*50,1);}
   // paint noise: a light speckle sitting only on the paint
   x.globalCompositeOperation='source-atop';for(let i=0,n=COPY.logoInk>.11?4000:9000;i<n;i++){const g=Math.random();x.globalAlpha=.08+Math.random()*.22;x.fillStyle=COPY.logoInk>.11?(g<.5?'#3a3a3a':'#1e1e1e'):(g<.5?'#5a5a5a':'#2c2c2c');const s2=Math.random()<.85?1.4:2.6;x.fillRect(cw/2-lw/2+Math.random()*lw,top+Math.random()*lh,s2,s2);}
+  if(COPY.glassGloss!==false){x.globalCompositeOperation='source-atop';x.globalAlpha=1;const gr=x.createLinearGradient(cw/2-lw/2,top,cw/2+lw/2,top+lh);
+    [[0,0],[.28,0],[.36,.16],[.42,.05],[.5,0],[.62,0],[.68,.1],[.72,0],[1,0]].forEach(([o,a])=>gr.addColorStop(o,'rgba(255,255,255,'+a+')'));x.fillStyle=gr;x.fillRect(cw/2-lw/2,top,lw,lh);}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   return c;}
 function buildWindow(){
@@ -1241,7 +1244,7 @@ function buildWindow(){
   const lc=logoCanvas(),lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=8;
   const lx=lc.getContext('2d'),ld=lx.getImageData(0,0,lc.width,lc.height).data;
   const hasInk=(u0,v0,u1,v1)=>{const X0=Math.floor(u0*lc.width),X1=Math.ceil(u1*lc.width),Y0=Math.floor((1-v1)*lc.height),Y1=Math.ceil((1-v0)*lc.height);for(let y=Y0;y<Y1;y+=4)for(let xx=X0;xx<X1;xx+=4)if(ld[(y*lc.width+xx)*4+3]>60)return true;return false;};
-  const logoM=new THREE.MeshBasicMaterial({map:lt,alphaTest:.5,transparent:true,toneMapped:false,side:THREE.DoubleSide}); // transparent = kept out of the glass refraction pass (no dark halo)
+  const logoM=COPY.glassGloss!==false?new THREE.MeshPhysicalMaterial({map:lt,alphaTest:.5,transparent:true,toneMapped:false,side:THREE.DoubleSide,roughness:.55,metalness:0,clearcoat:.9,clearcoatRoughness:.08}):new THREE.MeshBasicMaterial({map:lt,alphaTest:.5,transparent:true,toneMapped:false,side:THREE.DoubleSide}); // transparent = kept out of the glass refraction pass (no dark halo)
   const gw=cw-IW,gh=ch-IW;
   for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
     const g=new THREE.Group(),cx=x0+cw*(i+.5),cy=y0+ch*(j+.5);g.position.set(cx,cy,0);G0.add(g);
