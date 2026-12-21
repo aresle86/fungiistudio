@@ -28,6 +28,20 @@
       if(day)day.innerHTML='<b>'+parts.weekday+'</b>'+parts.day;}catch(e){}};
   tick();setInterval(tick,20000);
 
+  // the top bar stays as it is and only turns white where it would be hard to read: over the films, the black bands,
+  // or a film still whose top is dark; over a pale still it stays black
+  var bar0=document.querySelector('.top');
+  var toneAt=function(){if(!bar0)return;var y=Math.max(8,Math.round(bar0.offsetHeight/2)),dark=false,els=document.elementsFromPoint?document.elementsFromPoint(innerWidth/2,y):[];
+    for(var i=0;i<els.length;i++){var el=els[i];if(bar0.contains(el))continue;var t=el.closest('[data-tone]');dark=!!t&&t.getAttribute('data-tone')==='dark';break;}
+    bar0.classList.toggle('dark',dark);};
+  var toneQ=false;var toneSoon=function(){if(toneQ)return;toneQ=true;requestAnimationFrame(function(){toneQ=false;toneAt();});};
+  addEventListener('scroll',toneSoon,{passive:true});addEventListener('resize',toneSoon);toneSoon();
+  // how light the top of a still is (0 to 255), read once from the picture itself
+  var lightTop=function(img,cb){var go=function(){try{var c=document.createElement('canvas');c.width=24;c.height=6;var x=c.getContext('2d');
+      x.drawImage(img,0,0,img.naturalWidth,img.naturalHeight*.16,0,0,24,6);var d=x.getImageData(0,0,24,6).data,sum=0;
+      for(var i=0;i<d.length;i+=4)sum+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];cb(sum/(d.length/4));}catch(e){}};
+    if(img.complete&&img.naturalWidth)go();else img.addEventListener('load',go,{once:true});};
+
   // the name in the footer runs exactly edge to edge
   var mark=document.querySelector('.mark');
   var fit=function(){if(!mark)return;mark.style.fontSize='';var sp=mark.firstElementChild,w=sp?sp.getBoundingClientRect().width:0,W=mark.clientWidth;if(w&&W){var fs=parseFloat(getComputedStyle(mark).fontSize);mark.style.fontSize=(fs*W/w*.995)+'px';}};
@@ -50,6 +64,8 @@
     var clamp=function(x,a,b){return x<a?a:x>b?b:x;},ease=function(t){return t*t*(3-2*t);};
     var vid=function(i){var s=slides[i];if(!s||REDUCE||!s.getAttribute('data-loop'))return null;var v=s.querySelector('video');
       if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=s.getAttribute('data-loop');s.querySelector('.in').appendChild(v);}return v;};
+    slides.forEach(function(sl,k){var im=sl.querySelector('img');if(!im)return;if(k>0&&im.loading==='lazy')im.loading='eager';
+      lightTop(im,function(l){sl.setAttribute('data-tone',l>170?'light':'dark');if(k===on){roll.setAttribute('data-tone',sl.getAttribute('data-tone'));toneSoon();}});});
     var measure=function(){var li=items[0];if(!li)return;var t=li.style.transform,w=li.style.fontStretch;li.style.transform='none';li.style.fontStretch='';H=li.offsetHeight;li.style.transform=t;li.style.fontStretch=w;};
     // a name is full size below the middle line; crossing it, it shrinks to a small label and narrows (Archivo's width axis)
     var size=function(d){return d>=0?1:d>-1?1+.78*d:.22;};
@@ -60,6 +76,7 @@
       var a=items[i].querySelector('a');ci.textContent=pad(i+1)+' / '+pad(N);ct.textContent=a.getAttribute('data-cap')||'';
       items.forEach(function(li,k){li.classList.toggle('hl',k===i);if(k===i)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current');});
       document.body.style.setProperty('--hl',COLORS[i%COLORS.length]);
+      roll.setAttribute('data-tone',slides[i].getAttribute('data-tone')||'dark');toneSoon();
       if(note){var fill=function(){note.querySelector('.nno').textContent=pad(i+1);note.querySelector('.nnt').textContent=a.textContent;
           note.querySelector('.nl').textContent=a.getAttribute('data-line')||'';var np=note.querySelector('.np');np.href=a.getAttribute('href');np.setAttribute('data-id',a.getAttribute('data-id'));note.classList.remove('swap');};
         if(REDUCE||was<0)fill();else{note.classList.add('swap');clearTimeout(note._t);note._t=setTimeout(fill,180);}}};
@@ -93,8 +110,6 @@
       scrollTo({top:y,behavior:REDUCE?'auto':'smooth'});});
     roll.style.cursor='pointer';
   }
-
-  // the name in the footer runs exactly edge to edge
 
   // 3 · shelf filter on the work feed
   var chips=$$('.chips button'),cards=$$('.grid > li');

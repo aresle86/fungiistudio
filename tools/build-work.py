@@ -144,7 +144,7 @@ def topbar(on, base='index.html'):
 <nav class="nav" aria-label="Site">{nav}</nav>
 <div class="tr"><span class="clock" aria-label="Studio time, Saigon">Saigon</span>
 <div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div></div></header>
-<div class="lite" hidden>This browser could not run our 3D studio, so here is the readable version of the site: every film, the studio and how to reach us.</div>
+<div class="lite" data-tone="dark" hidden>This browser could not run our 3D studio, so here is the readable version of the site: every film, the studio and how to reach us.</div>
 """
 
 
@@ -152,7 +152,7 @@ def foot(D):
     c = D['contact']
     year = datetime.date.today().year
     wa = re.sub(r'\D', '', c['whatsapp'])
-    return f"""<footer class="foot">
+    return f"""<footer class="foot" data-tone="dark">
 <div class="fgrid">
  <p class="k">Contact us</p><p><a href="mailto:{E(c['email'])}">{E(c['email'])}</a><br><a href="https://wa.me/{wa}" target="_blank" rel="noopener">{E(c['whatsapp'])}</a></p>
  <p class="k">Work with us</p><p>{E(c['lead'])}</p>
@@ -209,7 +209,7 @@ def index_page(D):
     s = head('Fungii Studio · AI film, properly directed', desc, SITE + '/work/', SITE + '/og.jpg', cls='home')
     s += topbar('', '')
     s += f"""<main id="main">
-<section class="roll" aria-label="Latest films">
+<section class="roll" data-tone="dark" aria-label="Latest films">
  <div class="stage">
   <div class="slides" aria-hidden="true">{slides}</div>
   <ol class="names">{names}</ol>
@@ -229,7 +229,7 @@ def index_page(D):
 {chr(10).join(card(it, k + 1) for k, it in enumerate(W))}
  </ol>
 </section>
-<section class="playg" id="playground">
+<section class="playg" data-tone="dark" id="playground">
  <h2 data-rv>Playground<span>Things we build for fun, free to use</span></h2>
  <div class="prow">{play}</div>
 </section>
@@ -272,7 +272,7 @@ def job_page(D, it, prev, nxt):
                    f'<span class="k">{lab}</span><b>{E(x["title"])}</b></a>')
     c = D['contact']
     s += f"""<main id="main"><article data-id="{E(it['id'])}">
-<div class="fmedia{' v' if v else ''}"><div class="media">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame" data-yt="{E(yid)}" data-title="{E(it['title'])}"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
+<div class="fmedia{' v' if v else ''}"><div class="media" data-tone="dark">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame" data-yt="{E(yid)}" data-title="{E(it['title'])}"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
 <header class="fhead">
  <p class="pills"><span>{E(flag(it))}</span><span>{E(when(it))}</span><span class="nw" hidden>New</span></p>
  <h1 data-rv>{E(it['title'])}</h1>
