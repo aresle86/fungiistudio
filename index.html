@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U4Ph8zSAWXLyTRkJX2p3nur7EpO72PZ8KKCvYBxMn/Q=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-s5mXim0+uuPHxqpjH69MmEpmfmvV3S5kiDoJKksjsj8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OaOI8F/I885ti9Bvo2mW7s8JI2QNwQjjCEXRGjuerYw=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-s5mXim0+uuPHxqpjH69MmEpmfmvV3S5kiDoJKksjsj8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -414,9 +414,9 @@ body.cf-drag,body.cf-drag *{cursor:grabbing!important;user-select:none}
 
 <script src="data/site.js"></script>
 <script>
-/* ================= which version: a visitor who picked Read with the switch gets the readable site at the home address ================= */
+/* ================= which version: the readable site opens by default; a visitor who picked 3D with the switch keeps the 3D studio ================= */
 (function(){try{if(/[?&]v=3d(&|$)/.test(location.search)){localStorage.setItem('fg-ver','3d');history.replaceState(null,'',location.pathname+location.hash);}
-  else if(localStorage.getItem('fg-ver')==='read'&&!location.hash){document.documentElement.style.visibility='hidden';location.replace('work/');}}catch(e){}})();
+  else if(localStorage.getItem('fg-ver')!=='3d'&&!location.hash){document.documentElement.style.visibility='hidden';location.replace('work/');}}catch(e){}})();
 /* ================= simple version: where browsers without 3D go ================= */
 window.__lite=function(why){if(window.__liteGo)return;window.__liteGo=1;
   try{sessionStorage.setItem('fg-lite',why||'1');}catch(e){}
