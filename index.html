@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HAqznP7ixz2FON/TGRGp2rT5/7WSG8VpLy3Nb4LkUgM=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-7JWPEjZu3DCotuGCN3Y4PJd35OYJe1tuaf5EVz/yPb8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HdeHCj3KzAlfcTdcN/qQXCyoEGWkaQ6GOL79iJzUUhc=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-/v2WoblVWW+uzVoBMggWQ0QJW+fhwpO6BYcu9VSIYBE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -701,9 +701,9 @@ var FG=window.FUNGII||{work:[],play:[],studio:{ares:{points:[]},nou:{points:[]}}
 window.COPY = {
   bgDots: false,
   workBlobs: false,      // the soft colour circles behind the films in Selected work: true shows them
-  // Selected work gets its own colour: the paper fades to workTint as you arrive, distant things melt into it (depth),
-  // and one wide soft light (workGlow) sits behind the films. workTint: null keeps plain paper.
-  workTint: '#E3EDB0', workGlow: '#FDFFEA',         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
+  // Selected work: one soft halo of colour far behind the films gives the room depth (workGlow; null removes it).
+  // workTint would also tint the whole background; null keeps the paper as it is.
+  workTint: null, workGlow: '#5FCF85', workGlowStrength: .5,         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
   // backend for the note wall (public values only: the project URL and the publishable key)
   backend: { url: 'https://zgfanxtjdvioxpgpbcke.supabase.co', key: 'sb_publishable_C9yQE4moNWh6YPf6Oofdjg_hHrutuok' },
@@ -1456,7 +1456,7 @@ const REACT=['<path d="M16 2 l4 9 10 1 -8 7 3 10 -9 -5 -9 5 3 -10 -8 -7 10 -1 Z"
   '<rect x="4" y="6" width="24" height="20" rx="4" fill="#6EE8FF" stroke="#111" stroke-width="2.4"/><path d="M10 14 h12 M10 19 h8" stroke="#111" stroke-width="2.4"/>'];
 const reacts=[];for(let k=0;k<6;k++){const d=document.createElement('div');d.style.cssText='width:70px;height:70px';d.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="70" height="70">'+REACT[k%4]+'</svg>';const m=new CSS3DObject(d);m.visible=false;scene.add(m);reacts.push({m,k,t0:-9});}
 // Selected work backdrop: one wide, smooth light behind the ring (dithered so it never bands into rings or dots)
-const workGlow=(()=>{const c=new THREE.Color(COPY.workGlow||'#FDFFEA').convertLinearToSRGB();
+const workGlow=(()=>{const c=new THREE.Color(COPY.workGlow||'#5FCF85').convertLinearToSRGB();
   const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{uC:{value:V(c.r,c.g,c.b)},uA:{value:0}},
     vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'uniform vec3 uC;uniform float uA;varying vec2 vU;void main(){float d=length(vU-.5)*2.;float a=(1.-smoothstep(0.,1.,d));a=a*a*uA;float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)/255.;gl_FragColor=vec4(uC,a+n-.5/255.);}'});
@@ -1777,7 +1777,7 @@ function layout(){W=VW();H=VH();if(typeof tasteEl!=='undefined')tasteEl._w=0;R.s
   [[headA,-1],[headN,1]].forEach(([h,sg])=>{place(h.g,STOP[5],sg*(port?.25:.28),port?.16:.02,1550,0,0,true);h.g.scale.setScalar(port?.6:short?.95:1.35);faceYaw(h.g,STOP[5].p);h.baseYaw=h.g.rotation.y;h.g.updateMatrixWorld(true);});
   {const F=frameOf(STOP[6]);CF.c.copy(inView(STOP[6],port?0:.12,port?.02:.0,port?2600:1700));CF.right.copy(F.right);CF.fwd.copy(F.fwd);CF.up.copy(F.up);CF.gap=port?720:760;CF.off=0;polas.forEach(P=>{P.sc=port?.9:short?.72:1;});
    blobs.forEach((m,k)=>{m.position.copy(inView(STOP[6],[-.8,.7,-.3,.45,.05][k],[.5,.55,-.55,-.4,.1][k],4200));m.lookAt(STOP[6].p);m.scale.setScalar(fitW(4200,[.5,.42,.46,.38,.6][k]));});
-   workGlow.position.copy(inView(STOP[6],port?0:.12,port?.04:.02,5200));workGlow.lookAt(STOP[6].p);workGlow.scale.setScalar(fitW(5200,port?1.9:1.25));}
+   workGlow.position.copy(inView(STOP[6],port?0:.12,port?.06:.04,7000));workGlow.lookAt(STOP[6].p);workGlow.scale.setScalar(fitW(7000,port?1.35:.95));}
   {const d=port?2350:1500,u=port?0:.2,v=port?.06:.0,dv=port?.04:.06,F=frameOf(STOP[7]);PF.c.copy(inView(STOP[7],u,v,d));PF.right.copy(F.right);PF.fwd.copy(F.fwd);
    const hs=fitW(d,port?.72:.34)/VIV.W,bw=fitW(d+900,port?.5:.18),lx=u*FOV2*cam.aspect*900,hb=(v+dv)*(d+900)*FOV2-v*d*FOV2;
    PF.gap=fitW(d,port?.6:.36);PF.push=port?520:420;
@@ -2061,7 +2061,7 @@ function frameBody(now){
   const [cp,ct]=camAt(Ts);cam.position.copy(cp);const tiltAmt=(Ts<.5?.35:1)*(REDUCE?0:1);ct.x+=mxN*120*tiltAmt;ct.y-=myN*80*tiltAmt;cam.position.x+=mxN*40*tiltAmt;cam.position.y-=myN*24*tiltAmt;cam.lookAt(ct);
   // paper → dark around Taste → paper
   const dk=sstep(3.25,3.7,Ts)*(1-sstep(4.2,4.6,Ts));bgC.copy(PAPER).lerp(DARK,dk);
-  {const wk=sstep(5.15,5.65,Ts)*(1-sstep(6.3,6.75,Ts));if(WORK_TINT&&wk>0)bgC.lerp(WORK_TINT,wk);workGlow.visible=!!WORK_TINT&&wk>.01;workGlow.material.uniforms.uA.value=.85*wk;
+  {const wk=sstep(5.15,5.65,Ts)*(1-sstep(6.3,6.75,Ts));if(WORK_TINT&&wk>0)bgC.lerp(WORK_TINT,wk);workGlow.visible=!!COPY.workGlow&&wk>.01;workGlow.material.uniforms.uA.value=(COPY.workGlowStrength??.5)*wk;
    scene.background.copy(bgC);scene.fog.color.copy(bgC);
    if(wk>0&&WORK_TINT){SRGB_TMP.copy(bgC).convertLinearToSRGB();fogU.fogColor.value.set(SRGB_TMP.r,SRGB_TMP.g,SRGB_TMP.b);}
    else fogU.fogColor.value.set(.961+(.118-.961)*dk,.961+(.114-.961)*dk,.953+(.137-.953)*dk);}
