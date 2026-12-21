@@ -129,7 +129,7 @@ def head(title, desc, url, image, extra='', cls=''):
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
-<meta name="description" content="{E(desc)}"><meta name="theme-color" content="#000000" media="(max-width:720px)"><meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="{E(desc)}"><meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="{E(url)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}"><meta property="og:image" content="{E(image)}"><meta name="twitter:card" content="summary_large_image">

@@ -45,6 +45,15 @@
       var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;
       e.preventDefault();glideTo(el.getBoundingClientRect().top+scrollY);if(history.replaceState)history.replaceState(null,'','#'+id);});
   }
+  // phones: the top bar hides while scrolling down and comes back, on a black band, when scrolling up
+  (function(){var bar=document.querySelector('.top'),mq=window.matchMedia&&matchMedia('(max-width:720px)');if(!bar||!mq)return;
+    var last=scrollY,acc=0;
+    SUBS.push(function(y){if(!mq.matches){if(bar.classList.contains('hid')||bar.classList.contains('solid')){bar.classList.remove('hid','solid');}last=y;return false;}
+      var d=y-last;last=y;if(document.body.classList.contains('mopen')){bar.classList.remove('hid');return false;}
+      if(y<40){bar.classList.remove('hid','solid');acc=0;return false;}
+      acc=(acc>0)===(d>0)?acc+d:d;   // only a real change of direction counts, not a jitter
+      if(acc>12)bar.classList.add('hid');else if(acc<-12){bar.classList.remove('hid');bar.classList.add('solid');}
+      return false;});})();
   var COLORS=['#FF55BB','#F2FFA0','#6EE8FF','#2BD1B0','#FFB8B0','#FF4F33','#0096E8'];  // the Fungii palette: pink, lime, cyan, teal, salmon, red, blue
 
   // which version this visitor picked with the switch: the home page opens that one next time
