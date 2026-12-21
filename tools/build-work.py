@@ -220,6 +220,18 @@ def index_page(D):
                 f'<h3>{E(p["name"].title() if p["name"].isupper() and len(p["name"]) > 6 else p["name"])}</h3><p>{E(p.get("about") or p.get("line", ""))}</p>'
                 f'<span class="tags">{"".join("<span>%s</span>" % E(t) for t in p.get("tags", []))}</span></a>')
     play = ''.join(pcard(p) for p in D['play'])
+    # what Fungii does, counted across every film, as two lines of big type that slide past each other with the scroll
+    cnt = {}
+    for it in W:
+        for tg in it.get('tags', []):
+            cnt[tg] = cnt.get(tg, 0) + 1
+    used = [tg for tg in ORDER if cnt.get(tg)] + sorted(tg for tg in cnt if tg not in ORDER)
+    half = (len(used) + 1) // 2
+    word = lambda tg: f'<span>{E(tg)}<sup>{cnt[tg]}</sup></span><i aria-hidden="true">✦</i>'
+    row = lambda ts, d: f'<div class="drow" data-dir="{d}" aria-hidden="true">' + ''.join(word(x) for x in ts) * 3 + '</div>'
+    does = (f'<section class="does" aria-label="What Fungii does"><p class="k">What we do<br><span>across {len(W)} films</span></p>'
+            f'<p class="sr">{E(", ".join("%s (%d film%s)" % (x, cnt[x], "" if cnt[x] == 1 else "s") for x in used))}</p>'
+            + row(used[:half], -1) + row(used[half:], 1) + '</section>')
     bio = lambda b: (f'<article class="bio"><h3>{E(b["name"].title())}<span>{E(b["role"])}</span></h3><p class="q">{E(b["quote"])}</p>'
                      f'<ul>{"".join("<li>%s</li>" % E(x) for x in b["points"])}</ul></article>')
     wa = re.sub(r'\D', '', c['whatsapp'])
@@ -248,6 +260,7 @@ def index_page(D):
 {chr(10).join(card(it, k + 1) for k, it in enumerate(W))}
  </ol>
 </section>
+{does}
 <section class="playg" data-tone="dark" id="playground">
  <h2 data-rv="lines"><span>Playground</span><span class="sub">Things we build for fun, free to use</span></h2>
  <div class="prow">{play}</div>

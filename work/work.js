@@ -166,7 +166,7 @@
   // the columns of the film grid trail one another, so the page settles like something with weight
   if(!REDUCE){
     // positions are measured once (and on resize, font load or a filter change); while scrolling nothing is measured
-    var MO={last:null,v:0},drift=[],cells=[],ths=[];
+    var MO={last:null,v:0},drift=[],cells=[],ths=[],rows=[];
     var collect=function(){var y0=scrollY;drift=[];
       $$('[data-rv="lines"]').forEach(function(h){var k=0;$$(':scope > span',h).forEach(function(c){if(c.classList.contains('sub'))return;
         if(getComputedStyle(c).display==='inline')c.style.display='block';drift.push({el:c,dir:k%2?1:-1,k:k++});});});
@@ -181,6 +181,8 @@
       cells=cs.map(function(li){return {el:li,k:xs.indexOf(li.offsetLeft),y:null};});
       ths=$$('.th').filter(function(t){return t.offsetParent;}).map(function(t){var r=t.getBoundingClientRect();
         return {el:t,top:r.top+y0,h:r.height,p:null};});
+      rows=$$('.does .drow').map(function(r){r.style.transform='';var b=r.parentNode.getBoundingClientRect();
+        return {el:r,dir:+r.getAttribute('data-dir')||-1,top:b.top+y0,h:b.height,w:r.scrollWidth};});
       MO.last=null;};
     SUBS.push(function(y,dt){var vh=innerHeight,dv=MO.last===null?0:y-MO.last;MO.last=y;
       MO.v+=(cl(dv*16.7/dt,-80,80)-MO.v)*.18;if(Math.abs(MO.v)<.03)MO.v=0;var v=MO.v;
@@ -190,6 +192,9 @@
         c.el.style.transform=ty?'translate3d(0,'+ty+'px,0)':'';});
       ths.forEach(function(t){var top=t.top-y;if(top+t.h<0||top>vh)return;var p=(cl((top+t.h/2-vh/2)/vh,-1.2,1.2)*-5).toFixed(2);if(p===t.p)return;t.p=p;
         $$('img,video',t.el).forEach(function(m){m.style.translate='0 '+p+'%';});});
+      // the two lines of what we do slide in opposite directions while the band crosses the screen
+      rows.forEach(function(r){var pr=cl((y+vh-r.top)/(vh+r.h),0,1),span=Math.max(0,r.w-innerWidth)*.5,
+        x=r.dir<0?-pr*span:-(1-pr)*span;r.el.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';});
       return v!==0;});
     var remeasure=function(){collect();kickBeat();};
     remeasure();

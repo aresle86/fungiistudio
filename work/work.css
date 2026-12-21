@@ -297,6 +297,17 @@ body.plon{overflow:hidden}
 @media (hover:none){.pl{cursor:auto}.pl .cur{display:none}}
 @media (max-width:860px){.pl .scr{padding:0 36px}.pl{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:56px 12px 16px}.pl .x{top:12px;right:12px}.pl h2{font-size:30px}}
 
+/* what we do: two lines of big type that slide past each other as the page scrolls */
+.does{padding:clamp(70px,9vw,130px) 0;overflow:hidden}
+.does .k{padding:0 var(--pad);margin:0 0 clamp(20px,2.5vw,36px)}
+.does .k span{color:var(--ink2)}
+.does .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drow{display:flex;align-items:baseline;gap:.32em;width:max-content;white-space:nowrap;font:900 clamp(52px,9vw,168px)/.98 var(--grot);font-stretch:112%;letter-spacing:-.045em;text-transform:uppercase;will-change:transform}
+.drow+.drow{margin-top:.04em}
+.drow sup{font:400 .16em/1 var(--pix);letter-spacing:.04em;vertical-align:top;margin-left:.15em;color:var(--ink2)}
+.drow i{font-style:normal;font-size:.5em;color:var(--pink)}
+.drow:nth-child(odd) i{color:var(--blue)}
+.drow span:hover{color:var(--pink)}
 /* a film inside a write-up: the still with a play button, the YouTube player replaces it when pressed */
 .ytf .ytb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;border-radius:2px}
 .ytf.v .ytb{width:min(340px,100%);aspect-ratio:9/16}
