@@ -140,7 +140,7 @@ def topbar(on, base='index.html'):
     links = [(base + '#work', 'Work', 'work'), (base + '#playground', 'Playground', 'play'), (base + '#studio', 'Studio', 'studio'), (base + '#contact', 'Contact', 'contact')]
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="true"' if k == on else '', l) for h, l, k in links)
     return f"""<a class="skip" href="#main">Skip to the work</a>
-<header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="60" height="39"></a>
+<header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="78" height="51"></a>
 <nav class="nav" aria-label="Site">{nav}</nav>
 <div class="tr"><span class="clock" aria-label="Studio time, Saigon">Saigon</span>
 <div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div></div></header>
@@ -178,7 +178,7 @@ def flag(it):
 def card(it, i):
     v = 'v' if it.get('vertical') else 'h'
     return (f'<li data-id="{E(it["id"])}" data-shelf="{shelf(it)}"><a class="card {v}" href="{E(it["id"])}.html" data-loop="../{E(it.get("loop", ""))}">'
-            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span></span>'
+            f'<span class="th"><img src="../{E(it["poster"])}" alt="" loading="lazy" width="400" height="{500 if v == "v" else 267}"><span class="flag">{E(flag(it))}</span><span class="nw" hidden>New</span><span class="play" aria-hidden="true">▶ Play</span></span>'
             f'<span class="meta"><span>{i:02d}</span><span>{E(when(it))}</span></span>'
             f'<h3>{E(it["title"])}</h3><p>{E(it.get("line", ""))}</p></a></li>')
 
@@ -187,9 +187,9 @@ def index_page(D):
     W = newest(D['work'])
     nC = sum(1 for it in W if shelf(it) == 'client')
     st, c = D['studio'], D['contact']
-    roll = W[:6]
+    roll = W[:5]
     slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}" data-loop="../{E(it.get("loop", ""))}"><div class="in"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div></div>' for k, it in enumerate(roll))
-    names = ''.join(f'<li><a href="{E(it["id"])}.html" data-cap="{E(flag(it))} · {E(when(it))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
+    names = ''.join(f'<li><a href="{E(it["id"])}.html" data-id="{E(it["id"])}" data-cap="{E(flag(it))} · {E(when(it))}" data-line="{E(it.get("line", ""))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
     count = {}
     for it in W:
         for t in it.get('tags', []):
@@ -213,6 +213,7 @@ def index_page(D):
  <div class="stage">
   <div class="slides" aria-hidden="true">{slides}</div>
   <ol class="names">{names}</ol>
+  <div class="note" aria-live="polite"><p class="nn"><span class="nno">01</span> <span class="nnt">{E(roll[0].get("short") or roll[0]["title"])}</span></p><p class="nl">{E(roll[0].get("line", ""))}</p><a class="np" href="{E(roll[0]["id"])}.html" data-id="{E(roll[0]["id"])}">▶ Play the film</a></div>
   <p class="bar" aria-hidden="true"><i></i></p>
   <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span></p>
  </div>
@@ -263,7 +264,7 @@ def job_page(D, it, prev, nxt):
     s += topbar('work')
     yid = yt_id(it.get('youtube'))
     dur = (it.get('format') or '').split('·')[-1].strip()
-    watch = (f'<a class="watch" href="{E(it["youtube"])}" target="_blank" rel="noopener" data-yt="{E(yid)}" data-title="{E(it["title"])}">▶ Watch the film{(" · " + E(dur)) if dur else ""}</a>' if it.get('youtube') else '')
+    watch = (f'<a class="watch" href="{E(it["youtube"])}" target="_blank" rel="noopener" data-yt="{E(yid)}" data-title="{E(it["title"])}">▶ Watch on YouTube{(" · " + E(dur)) if dur else ""}</a>' if it.get('youtube') else '')
     tags = ''.join('<span>%s</span>' % E(t) for t in it.get('tags', []))
     story_html = ''
     if body and (not draft or PREVIEW):
@@ -276,13 +277,13 @@ def job_page(D, it, prev, nxt):
                    f'<span class="k">{lab}</span><b>{E(x["title"])}</b></a>')
     c = D['contact']
     s += f"""<main id="main"><article data-id="{E(it['id'])}">
+<div class="fmedia{' v' if v else ''}"><div class="media">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame" data-yt="{E(yid)}" data-title="{E(it['title'])}"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
 <header class="fhead">
  <p class="pills"><span>{E(flag(it))}</span><span>{E(when(it))}</span><span class="nw" hidden>New</span></p>
  <h1>{E(it['title'])}</h1>
  <div class="fsub"><p class="fline">{E(it.get('line', ''))}</p>
   <p class="fcred">Client: {E(it.get('client', ''))}<br>Format: {E(it.get('format', ''))}</p></div>
 </header>
-<div class="fmedia{' v' if v else ''}"><div class="media">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
 <section class="fbody">
  <p class="k side">{SHELF[shelf(it)]}</p>
  <div class="fr">
