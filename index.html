@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-euczXCSA2dJKlFnYWKhegz98ZIrDh2hBfDonqUqiWLc=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-WZcazlJfzhwIxm7U7kPHjf2vC+tMdmJdsuXoC01phC0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9ig4nX0sAxPHsIK2j72MPqK/rQbqnbz3mpslKNI5U0M=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-tDCEA3e//m5SdHhCPK/SrosLsyFeSSCwacIVJW1ss60='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -333,6 +333,9 @@ body.cf-drag,body.cf-drag *{cursor:grabbing!important;user-select:none}
 .idc .th{position:relative}.idc .nw{position:absolute;left:8px;top:8px;font:11px/1 var(--pix);letter-spacing:.06em;background:var(--pink);color:#111;border:1.5px solid #111;padding:5px 7px}
 #loading .ldSimple{font:12px/1.4 var(--pix);letter-spacing:.05em;color:#111;text-align:center;margin-top:10px}#loading .ldSimple a{color:#111}
 #errBox a{color:#111;font-weight:700}
+#bagPick{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:7;display:flex;gap:6px;visibility:hidden}
+#bagPick button{font:12px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:#111;background:#FBFBF8;border:1.5px solid #111;border-radius:999px;padding:10px 14px;cursor:pointer}
+#bagPick button[aria-pressed=true]{background:var(--lime);box-shadow:3px 3px 0 #111}
 </style>
 </head>
 <body>
@@ -708,7 +711,10 @@ window.COPY = {
   noteCount: 2/3,        // share of flying notes kept (1 = all 540 on a computer, 240 on a phone)
   noteBorder: false,     // the black outline around each flying note
   noteHitFlash: true,    // when two flying notes cut through each other they flash white and fade, like a digital glitch
-  bag3d: true,           // Got a brief: the pad, notes and pencil are built as lit 3D objects (false: the flat drawings)    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
+  bag3d: true,           // Got a brief: the pad, notes and pencil are built as lit 3D objects (false: the flat drawings)
+  bagStyle: 'a',         // which Got a brief set: 'a' pad + notes + pencil · 'b' spiral pad + envelope + clip · 'c' fanned cards + fountain pen + wax seal
+  bagPicker: false,      // shows Set A · B · C buttons at Contact so the sets can be compared (for reviews only)
+  logoInk: .17,          // how dark the Fungii logo painted on the door glass is (each of 16 brush passes; was .11)    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
   // backend for the note wall (public values only: the project URL and the publishable key)
   backend: { url: 'https://zgfanxtjdvioxpgpbcke.supabase.co', key: 'sb_publishable_C9yQE4moNWh6YPf6Oofdjg_hHrutuok' },
@@ -1216,11 +1222,11 @@ function logoCanvas(){const S=1/1.25,cw=Math.round(WIN.SW*S*1.25),chh=Math.round
   WIN.logo={x1:(cw/2+lw/2)/cw*WIN.SW-WIN.SW/2,yb:FLOOR+(1-(top+lh)/chh)*WIN.SH,h:lh/chh*WIN.SH};
   // brush: many slightly offset passes build a solid core with a bristly edge (alphaTest cuts it)
   const pc=document.createElement('canvas');pc.width=cw;pc.height=chh;const px=pc.getContext('2d');
-  for(let k=0;k<16;k++){px.globalAlpha=.11;drawLogo(px,cw/2+(Math.random()-.5)*7,top+(Math.random()-.5)*7,lw*(1+(Math.random()-.5)*.006),'#141414');}
+  for(let k=0;k<16;k++){px.globalAlpha=+COPY.logoInk||.11;drawLogo(px,cw/2+(Math.random()-.5)*7,top+(Math.random()-.5)*7,lw*(1+(Math.random()-.5)*.006),'#0B0B0B');}
   px.globalAlpha=1;x.drawImage(pc,0,0);
-  x.globalCompositeOperation='destination-out';for(let i=0;i<260;i++){x.globalAlpha=.25+Math.random()*.35;x.fillRect(cw/2-lw/2+Math.random()*lw,top+Math.random()*lh,14+Math.random()*50,1);}
+  x.globalCompositeOperation='destination-out';for(let i=0;i<(COPY.logoInk>.11?150:260);i++){x.globalAlpha=.25+Math.random()*.35;x.fillRect(cw/2-lw/2+Math.random()*lw,top+Math.random()*lh,14+Math.random()*50,1);}
   // paint noise: a light speckle sitting only on the paint
-  x.globalCompositeOperation='source-atop';for(let i=0;i<9000;i++){const g=Math.random();x.globalAlpha=.08+Math.random()*.22;x.fillStyle=g<.5?'#5a5a5a':'#2c2c2c';const s2=Math.random()<.85?1.4:2.6;x.fillRect(cw/2-lw/2+Math.random()*lw,top+Math.random()*lh,s2,s2);}
+  x.globalCompositeOperation='source-atop';for(let i=0,n=COPY.logoInk>.11?4000:9000;i<n;i++){const g=Math.random();x.globalAlpha=.08+Math.random()*.22;x.fillStyle=COPY.logoInk>.11?(g<.5?'#3a3a3a':'#1e1e1e'):(g<.5?'#5a5a5a':'#2c2c2c');const s2=Math.random()<.85?1.4:2.6;x.fillRect(cw/2-lw/2+Math.random()*lw,top+Math.random()*lh,s2,s2);}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   return c;}
 function buildWindow(){
@@ -1643,15 +1649,15 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     if(BG.sub){fit(BG.sub,'italic 400 #px "Instrument Serif"',64,740);x.fillText(BG.sub,284,246);}
     x.setLineDash([10,8]);x.beginPath();x.moveTo(40,292);x.lineTo(w-40,292);x.stroke();x.setLineDash([]);
     const line=(BG.contents||'AI FILM - PROPERLY DIRECTED - SAIGON - 2026')+(BG.foot?'   '+BG.foot:'');fit(line,'400 #px "Share Tech Mono"',38,w-120);x.fillText(line,60,360);});
-  const B3=COPY.bag3d!==false,lit=o=>B3?new THREE.MeshStandardMaterial(Object.assign({roughness:.82,metalness:0,toneMapped:false,envMapIntensity:1.7},o)):new THREE.MeshBasicMaterial(Object.assign({toneMapped:false},o));
-  const sideM=lit({color:'#B7CCC6'}),hm=lit({map:hdr});
+  const B3=COPY.bag3d!==false,lit=o=>B3?new THREE.MeshStandardMaterial(Object.assign({roughness:.82,metalness:0,toneMapped:false,envMap:scene.environment,envMapIntensity:1.6},o)):new THREE.MeshBasicMaterial(Object.assign({toneMapped:false},o));
+  const sideM=lit({color:'#B7CCC6'}),hm=lit({map:hdr}),vA=new THREE.Group();bag.add(vA);
   const card2=new THREE.Mesh(new THREE.BoxGeometry(BW+20,210,6),[sideM,sideM,sideM,sideM,hm,hm]);card2.position.y=BH/2+80;bag.add(card2);
   // little notes other visitors left, peeking out behind the pad
   const scrib=(g,x0,y0,wd,rows)=>{g.strokeStyle='#111';g.lineWidth=5;g.lineCap='round';for(let r=0;r<rows;r++){g.beginPath();let px=x0,py=y0+r*34;g.moveTo(px,py);const n=4+((r*3)%3);for(let k=0;k<n;k++){g.quadraticCurveTo(px+wd/n/2,py-10+(k%2)*20,px+wd/n,py);px+=wd/n;}g.stroke();}};
   [['#FFB8B0',-165,150,.32],['#BFEFF7',170,165,-.28],['#BFE9E0',-175,-175,-.2],['#FBFBF8',175,-150,.24]].forEach(([c,x,y,r],k)=>{
     const t=canvasTex(256,256,(g,w,h)=>{g.fillStyle=c;g.fillRect(14,14,228,228);g.strokeStyle='#111';g.lineWidth=6;g.strokeRect(14,14,228,228);g.fillStyle='rgba(245,245,243,.8)';g.fillRect(88,4,80,26);scrib(g,40,86,176,3+(k%2));});
     const ng=new THREE.PlaneGeometry(190,190,10,2);if(B3){const q=ng.attributes.position;for(let i=0;i<q.count;i++){const u=q.getX(i)/190+.5;q.setZ(i,10*u*u*(k%2?1:-1)+4*Math.sin(u*3.1));}ng.computeVertexNormals();}
-    const m=new THREE.Mesh(ng,lit({map:t,side:THREE.DoubleSide}));m.position.set(x,y,-3);m.rotation.set(r*.08,r*.1,r);bag.add(m);});
+    const m=new THREE.Mesh(ng,lit({map:t,side:THREE.DoubleSide}));m.position.set(x,y,-3);m.rotation.set(r*.08,r*.1,r);vA.add(m);});
   // the pad: "leave us a note", the thing you touch
   const padT=canvasTex(720,800,(g,w,h)=>{
     [['#FBFBF8',34,50],['#BFEFF7',22,34],['#FFB8B0',10,18]].forEach(([c,ox,oy])=>{g.fillStyle=c;g.fillRect(40+ox,56+oy,600,680);g.strokeStyle='#111';g.lineWidth=5;g.strokeRect(40+ox,56+oy,600,680);});
@@ -1681,14 +1687,45 @@ const bag=new THREE.Group();scene.add(bag);const pz0=m=>m.userData.z0||0;
     g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(c-90,c-120,70,26,-.6,0,7);g.fill();});
   const stk=new THREE.Mesh(new THREE.PlaneGeometry(210,210),new THREE.MeshBasicMaterial({map:stT,toneMapped:false,transparent:true}));
   stk.position.set(BW/2-70,BH/2-30,Math.max(pz(BW/2-70,BH/2-30),6)+14);stk.rotation.z=.16;stk.userData.z0=stk.position.z;bag.add(stk);bag.userData.stk=stk;
-  if(B3){// a real pencil: eraser, metal band, hexagonal body, wooden cone, graphite tip
-    const pen=new THREE.Group(),seg=(geo,o,x)=>{const m=new THREE.Mesh(geo,lit(o));m.rotation.z=-Math.PI/2;m.position.x=x;pen.add(m);return m;};
-    seg(new THREE.CylinderGeometry(13,13,40,24),{color:'#FFB8B0',roughness:.7},-150);
-    seg(new THREE.CylinderGeometry(14,14,26,24),{color:'#C9CBCC',roughness:.28,metalness:.85,envMapIntensity:1.2},-117);
-    seg(new THREE.CylinderGeometry(15,15,220,6),{color:'#2BD1B0',roughness:.55},6);
-    seg(new THREE.CylinderGeometry(4,15,50,24),{color:'#F3CDB0',roughness:.9},141);
-    seg(new THREE.ConeGeometry(4,12,16),{color:'#2A2A2C',roughness:.4},172);
-    pen.position.set(40,-200,30);pen.rotation.set(0,.12,.42);bag.add(pen);
+  if(B3){
+    const rod=(g,geo,o,x)=>{const m=new THREE.Mesh(geo,lit(o));m.rotation.z=-Math.PI/2;m.position.x=x;g.add(m);return m;};
+    // a real pencil: eraser, metal band, hexagonal body, wooden cone, graphite tip
+    const pencil=()=>{const g=new THREE.Group();
+      rod(g,new THREE.CylinderGeometry(13,13,40,24),{color:'#FFB8B0',roughness:.7},-150);
+      rod(g,new THREE.CylinderGeometry(14,14,26,24),{color:'#C9CBCC',roughness:.28,metalness:.85,envMapIntensity:1.2},-117);
+      rod(g,new THREE.CylinderGeometry(15,15,220,6),{color:'#2BD1B0',roughness:.55},6);
+      rod(g,new THREE.CylinderGeometry(4,15,50,24),{color:'#F3CDB0',roughness:.9},141);
+      rod(g,new THREE.ConeGeometry(4,12,16),{color:'#2A2A2C',roughness:.4},172);return g;};
+    {const p1=pencil();p1.position.set(40,-200,30);p1.rotation.set(0,.12,.42);vA.add(p1);}
+    // set B: spiral-bound pad, a kraft envelope behind it, a paper clip on the top sheet, the pencil lying lower
+    const vB=new THREE.Group(),vC=new THREE.Group();bag.add(vB,vC);
+    const metal={color:'#C9CBCC',roughness:.25,metalness:.9,envMapIntensity:1.3};
+    const rings=new THREE.Group();{const rg=new THREE.TorusGeometry(15,3.2,10,28);for(let i=0;i<11;i++){const r=new THREE.Mesh(rg,lit(metal));r.rotation.y=Math.PI/2;r.position.set(-150+i*30,192,0);rings.add(r);}}pad.add(rings);
+    {const env=new THREE.Group();env.add(new THREE.Mesh(new THREE.BoxGeometry(270,180,5),lit({color:'#EAD9B8',roughness:.9})));
+     const fs=new THREE.Shape();fs.moveTo(-135,90);fs.lineTo(135,90);fs.lineTo(0,-10);fs.closePath();const fl=new THREE.Mesh(new THREE.ShapeGeometry(fs),lit({color:'#DDC9A2',roughness:.9,side:THREE.DoubleSide}));fl.position.z=2.8;env.add(fl);
+     const st=new THREE.Mesh(new THREE.BoxGeometry(44,54,2),lit({color:'#FF55BB',roughness:.7}));st.position.set(98,52,4);env.add(st);
+     env.position.set(160,150,-2);env.rotation.set(.05,-.08,.22);vB.add(env);}
+    {const P=[[0,0],[0,62],[6,70],[14,70],[20,62],[20,12],[14,6],[8,12],[8,54]].map(([x,y])=>V(x,y,0));const clip=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),64,2.2,8,false),lit(metal));
+     clip.position.set(-160,140,26);clip.rotation.z=-.12;vB.add(clip);}
+    {const p2=pencil();p2.position.set(60,-230,30);p2.rotation.set(0,-.1,.18);vB.add(p2);}
+    // set C: two cards fanned under the pad, a black fountain pen with gold trim, a red wax seal
+    [['#FFB8B0',-.14,-26],['#BFEFF7',.11,22]].forEach(([c,r,dx])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(330,380,6),lit({color:c,roughness:.85}));m.position.set(-10+dx,-14,2);m.rotation.z=r;vC.add(m);});
+    {const g=new THREE.Group(),gold={color:'#D8B25A',roughness:.22,metalness:.95,envMapIntensity:1.4};
+     rod(g,new THREE.CylinderGeometry(14,12,150,32),{color:'#1D1D1F',roughness:.18,metalness:.25},-60);
+     rod(g,new THREE.CylinderGeometry(14.5,14.5,10,32),gold,18);
+     rod(g,new THREE.CylinderGeometry(12,9,70,32),{color:'#1D1D1F',roughness:.18,metalness:.25},58);
+     rod(g,new THREE.ConeGeometry(9,34,24),gold,110);
+     const cl=new THREE.Mesh(new THREE.BoxGeometry(90,4,6),lit(gold));cl.position.set(-80,0,15);g.add(cl);
+     g.position.set(30,-215,32);g.rotation.set(0,.1,.32);vC.add(g);}
+    {const s=new THREE.Group();s.add(new THREE.Mesh(new THREE.CylinderGeometry(46,48,10,40),lit({color:'#E8452C',roughness:.45})));
+     const em=new THREE.Mesh(new THREE.CylinderGeometry(30,30,3,40),lit({color:'#C7341E',roughness:.6}));em.position.y=6;s.add(em);
+     s.rotation.x=Math.PI/2;s.position.set(150,-150,28);vC.add(s);}
+    const SETS={a:vA,b:vB,c:vC};
+    const setBag=k=>{if(!SETS[k])k='a';for(const n in SETS)SETS[n].visible=n===k;rings.visible=k==='b';bag.userData.style=k;
+      document.querySelectorAll('#bagPick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));};
+    bag.userData.setStyle=setBag;setBag(COPY.bagStyle||'a');
+    if(COPY.bagPicker){const d=document.createElement('div');d.id='bagPick';d.innerHTML=['a','b','c'].map(k=>'<button type="button" data-k="'+k+'">Set '+k.toUpperCase()+'</button>').join('');
+      document.getElementById('stage').appendChild(d);d.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{setBag(b.dataset.k);Snd.tick();}));setBag(bag.userData.style);}
   }else{const pen=new THREE.Mesh(new THREE.PlaneGeometry(320,45),new THREE.MeshBasicMaterial({map:penT,toneMapped:false,alphaTest:.5 /* opaque: seen through the film's transmission pass */}));pen.position.set(40,-200,7);pen.rotation.z=.42;bag.add(pen);}
 }
 
@@ -1721,7 +1758,7 @@ const noteMat=new THREE.ShaderMaterial({uniforms:fogU,side:THREE.DoubleSide,
    vS=.8+.2*abs(dot(vn,normalize(vec3(-.5,.7,.6))));vec4 mv=mm*vec4(p,1.);vD=-mv.z;vF=abs(dot(vn,normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}`,
   fragmentShader:`uniform sampler2D map;uniform vec3 fogColor;uniform float fogNear,fogFar,uFocus,uRange,uTime;varying vec2 vUv;varying vec2 vL;varying float vD;varying float vS;varying float vF;varying float vH;
   void main(){vec4 c=texture2D(map,vUv);float e=min(min(vL.x-.0859,.9141-vL.x),min(vL.y-.0859,.9141-vL.y));float a=clamp(.5+e/max(fwidth(e),1e-5),0.,1.);${COPY.noteEdgeFade===false?'':'a*=smoothstep(.14,.4,vF);'}if(a<.01)discard;float bl=clamp(abs(vD-uFocus)/uRange,0.,1.);bl=bl*bl*(3.-2.*bl);
-   vec3 col=c.rgb*vS;col=mix(col,max(col,vec3(.66)),bl*.75);col=mix(col,fogColor,bl*.32);float f=smoothstep(fogNear,fogFar,vD);if(vH>.01){float sl=.72+.28*step(.5,fract(gl_FragCoord.y*.17+uTime*24.));col=mix(col,vec3(1.),vH*.9);a*=1.-vH*.55*sl;}gl_FragColor=vec4(mix(col,fogColor,f),a);}`});
+   vec3 col=c.rgb*vS;col=mix(col,max(col,vec3(.66)),bl*.75);col=mix(col,fogColor,bl*.32);float f=smoothstep(fogNear,fogFar,vD);if(vH>.01){float sl=.72+.28*step(.5,fract(gl_FragCoord.y*.17+uTime*24.));col=mix(col,vec3(1.),vH*.85);a*=1.-vH*.35*sl;}gl_FragColor=vec4(mix(col,fogColor,f),a);}`});
 noteMat.alphaToCoverage=true;
 const flock=new THREE.InstancedMesh(noteGeo,noteMat,NN);flock.frustumCulled=false;scene.add(flock);
 const NS=[];for(let i=0;i<NN;i++)NS.push({r:[Math.random(),Math.random(),Math.random(),Math.random(),Math.random(),Math.random(),Math.random()],d:Math.random(),near:i<40?i%NST:-1,stream:i>=40&&i%3===1,lead:Math.random()<.6});
@@ -1755,14 +1792,15 @@ function leadPos(i0,i,t,out){const r=NS[i].r,a0=SIDX[i0]/(RAW.length-1),a1=SIDX[
 const FA=V(),FB=V(),FL=V(),Q=new THREE.Quaternion(),EU=new THREE.Euler(),M4=new THREE.Matrix4(),SC=V();
 let burstDone=false;
 // notes that cut through each other light up white and fade (sweep along x: no allocations per frame)
-const FP=new Float32Array(NN*3),FQ=new Float32Array(NN*4),FS=new Float32Array(NN),NOTE_R=66*.7071*.8,HIT_T=new Uint8Array(NN),HIT_I=new Uint16Array(NN).map((_,i)=>i);
+const FP=new Float32Array(NN*3),FQ=new Float32Array(NN*4),FS=new Float32Array(NN),NOTE_R=66*.7071*.8,HIT_T=new Uint8Array(NN),HIT_P=new Uint8Array(NN),HIT_I=new Uint16Array(NN).map((_,i)=>i);
 const HIT=new THREE.InstancedBufferAttribute(new Float32Array(NN),1);HIT.setUsage(THREE.DynamicDrawUsage);noteGeo.setAttribute('aHit',HIT);
 function noteHits(dt){const A=HIT.array;if(COPY.noteHitFlash===false){if(A[0]!==0||A.some(v=>v)){A.fill(0);HIT.needsUpdate=true;}return;}
   HIT_T.fill(0);HIT_I.sort((p,q)=>FP[p*3]-FP[q*3]);
   for(let a=0;a<NN;a++){const i=HIT_I[a];if(FS[i]<.05)continue;const ri=NOTE_R*FS[i],xi=FP[i*3];
     for(let b=a+1;b<NN;b++){const j=HIT_I[b],m=ri+NOTE_R*1.45;if(FP[j*3]-xi>m)break;if(FS[j]<.05)continue;const mm=ri+NOTE_R*FS[j],dx=FP[j*3]-xi,dy=FP[j*3+1]-FP[i*3+1],dz=FP[j*3+2]-FP[i*3+2];
       if(dx*dx+dy*dy+dz*dz<mm*mm){HIT_T[i]=HIT_T[j]=1;}}}
-  const k=Math.exp(-dt*3.2);for(let i=0;i<NN;i++)A[i]=HIT_T[i]?Math.min(1,A[i]+dt*12):A[i]*k;HIT.needsUpdate=true;}
+  // a quick flash the moment two notes meet, then straight back to their colours even if they stay crossed
+  const k=Math.exp(-dt*9);for(let i=0;i<NN;i++){A[i]=(HIT_T[i]&&!HIT_P[i])?1:A[i]*k;if(A[i]<.004)A[i]=0;HIT_P[i]=HIT_T[i];}HIT.needsUpdate=true;}
 
 const TD=V(),CR=V(),CU=V();
 function updateFlock(Ts,t,dt){CR.setFromMatrixColumn(cam.matrixWorld,0);CU.setFromMatrixColumn(cam.matrixWorld,1);const i0=Math.min(Math.floor(Ts),NST-2),f=Ts-i0,lwBase=Math.pow(Math.sin(Math.PI*f),1.1),rm=REDUCE?0:1;
@@ -2039,6 +2077,7 @@ const HASH_ST={'#reel':2,'#work':6,'#client':6,'#originals':6,'#play':7,'#playgr
 const HASH_TAB={'#work':'all','#client':'client','#originals':'orig'};
 {const i=HASH_ST[location.hash];if(i!==undefined){scrollTo(0,i*STEP);Ts=i;lastY=scrollY;}if(HASH_TAB[location.hash])setWorkTab(HASH_TAB[location.hash]);}
 addEventListener('hashchange',()=>{const i=HASH_ST[location.hash];if(i!==undefined)jump(i);if(HASH_TAB[location.hash])setWorkTab(HASH_TAB[location.hash]);});
+{const a2c=()=>scene.traverse(o=>{const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];for(const m of ms)if(m.alphaTest>0&&!m.alphaToCoverage){m.alphaToCoverage=true;m.needsUpdate=true;}});a2c();setTimeout(a2c,4000);}
 performance.mark('fg:built');const warm=warmGPU();$('#loading').hidden=true;performance.mark('fg:shown');warm.then(()=>{performance.mark('fg:warm');setTimeout(drainLazy,60);});
 
 
@@ -2169,7 +2208,7 @@ function frameBody(now){
   updateFlock(Ts,REDUCE?t*.15:t,REDUCE?dt*.15:dt);
   // DOM layers
   const bell=(k,w)=>sstep(k-w,k-w*.3,Ts)*(1-sstep(k+w*.3,k+w,Ts));
-  showLay(lays.door,(1-sstep(.03,.3,Ts))*(ov.hidden&&idx.hidden?1:0));showLay(lays.s1,bell(1,.42));showLay(lays.reel,bell(2,.35));showLay(lays.taste,bell(4,.3));showLay(lays.bios,bell(5,.3));showLay(lays.work,bell(6,.35));showLay(lays.play,bell(7,.35));showLay(lays.s7,sstep(7.7,7.95,Ts));
+  showLay(lays.door,(1-sstep(.03,.3,Ts))*(ov.hidden&&idx.hidden?1:0));showLay(lays.s1,bell(1,.42));showLay(lays.reel,bell(2,.35));showLay(lays.taste,bell(4,.3));showLay(lays.bios,bell(5,.3));showLay(lays.work,bell(6,.35));showLay(lays.play,bell(7,.35));showLay(lays.s7,sstep(7.7,7.95,Ts));{const bp=document.getElementById('bagPick');if(bp)bp.style.visibility=Ts>7.8&&ov.hidden?'visible':'hidden';}
   {const sh=$('#scrollHint'),N=COPY.nav,idle=t-lastUserScroll,atSt=Math.abs(Ts-Math.round(Ts))<.02;
    const show=ov.hidden&&idx.hidden&&!tween&&atSt&&Math.round(Ts)<NST-1&&(Ts<.02?true:idle>3.5);sh.classList.toggle('on',show);sh.classList.toggle('s0',Ts<.02);
    if(show&&!matches820()){let bt=58;for(const q of Math.round(Ts)===6?['#workCtl']:[]){const e=$(q);if(e&&e.offsetParent){const r=e.getBoundingClientRect();const hr=sh.getBoundingClientRect(),hw=Math.max(hr.width,300);if(r.bottom>VH()-140&&r.top<VH()&&r.left<VW()/2+hw/2+12&&r.right>VW()/2-hw/2-12)bt=Math.max(bt,VH()-r.top+14);}}sh.style.bottom=bt+'px';}
