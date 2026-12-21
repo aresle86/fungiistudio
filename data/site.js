@@ -11,6 +11,27 @@
 window.FUNGII = /*DATA*/{
  "work": [
   {
+   "id": "xmasgift",
+   "date": "2026-12-21",
+   "added": "2026-12-21",
+   "title": "Xmas Gift",
+   "short": "Xmas Gift",
+   "client": "Fungii original",
+   "year": "2026",
+   "format": "AI short film · 9:16",
+   "line": "Christmas, seen through the Fungii lens.",
+   "desc": "A Christmas short from Fungii, made with AI as a holiday gift from the studio.",
+   "tags": [
+    "Idea",
+    "Direction",
+    "AI generation"
+   ],
+   "youtube": "https://www.youtube.com/shorts/KQXaX-G8Oxg",
+   "loop": "media/xmasgift-loop.mp4",
+   "poster": "media/xmasgift.jpg",
+   "vertical": true
+  },
+  {
    "id": "saree",
    "date": "2026-12-21",
    "added": "2026-12-21",
@@ -365,7 +386,7 @@ window.FUNGII = /*DATA*/{
   "full": "media/showreel.mp4"
  },
  "studio": {
-  "title": "Every film starts as a scribble on paper.",
+  "title": "Everything starts with a scribble.",
   "kicker": "TWO HEADS · ONE STUDIO",
   "ares": {
    "name": "ARES",
