@@ -140,7 +140,7 @@ def topbar(on, base='index.html'):
     links = [(base + '#work', 'Work', 'work'), (base + '#playground', 'Playground', 'play'), (base + '#studio', 'Studio', 'studio'), (base + '#contact', 'Contact', 'contact')]
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="true"' if k == on else '', l) for h, l, k in links)
     return f"""<a class="skip" href="#main">Skip to the work</a>
-<header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="78" height="51"></a>
+<header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="96" height="62"></a>
 <nav class="nav" aria-label="Site">{nav}</nav>
 <div class="tr"><span class="clock" aria-label="Studio time, Saigon">Saigon</span>
 <div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div></div></header>
@@ -161,8 +161,8 @@ def foot(D):
  <p class="k">Pages</p><p><a href="index.html#work">Work</a><br><a href="index.html#playground">Playground</a><br><a href="index.html#studio">Studio</a><br><a href="index.html#contact">Contact</a></p>
  <p class="r"><span class="k">Versions</span><br><a href="index.html" data-ver="read">Read</a><br><a href="../?v=3d" data-ver="3d">3D studio ↗</a></p>
 </div>
-<p class="mark" aria-hidden="true"><span>FUNGII STUDIO</span></p>
-<div class="fbot"><span>© {year} Fungii Studio</span><a href="feed.xml">New work by RSS</a></div>
+<p class="mark" aria-hidden="true"><img src="logo.svg" alt="" width="1260" height="820" loading="lazy"></p>
+<div class="fbot"><span>© {year} Fungii Studio</span><span>Saigon</span></div>
 </footer>
 <script src="../data/site.js"></script>
 <script src="work.js"></script>
@@ -219,31 +219,26 @@ def index_page(D):
  </div>
 </section>
 <section class="say" aria-label="About Fungii">
- <h1 class="sayh"><span class="w1">AI film.</span><span class="w3 prop">{''.join('<span class="%s m%d">%s</span>' % (PROP[k % 8], k % 8, E(ch)) for k, ch in enumerate('Properly'))}</span><span class="w4">directed.</span></h1>
+ <h1 class="sayh" data-rv="lines"><span class="w1">AI film.</span><span class="w3 prop">{''.join('<span class="%s m%d">%s</span>' % (PROP[k % 8], k % 8, E(ch)) for k, ch in enumerate('Properly'))}</span><span class="w4">directed.</span></h1>
  <div class="sayp"><p>A two-person AI film studio in Saigon. Every film we have made, newest first.</p><a class="pill" href="#studio">Studio</a><p class="fresh" hidden></p></div>
 </section>
 <section class="feed" id="work">
- <div class="fbar"><h2>Work <span>{len(W)} films</span></h2><div class="chips" role="group" aria-label="Show">
+ <div class="fbar"><h2 data-rv>Work <span>{len(W)} films</span></h2><div class="chips" role="group" aria-label="Show">
   <button type="button" data-k="all" aria-pressed="true">All {len(W)}</button><button type="button" data-k="client" aria-pressed="false">Client {nC}</button><button type="button" data-k="orig" aria-pressed="false">Originals {len(W) - nC}</button></div></div>
  <ol class="grid">
 {chr(10).join(card(it, k + 1) for k, it in enumerate(W))}
  </ol>
 </section>
-<section class="does" aria-label="Fungii did">
- <p class="k">Fungii did<br><span>across {len(W)} films</span></p>
- <div class="dimg" aria-hidden="true"><img src="../media/extreme.jpg" alt="" loading="lazy"></div>
- <ul class="dlist">{does}</ul>
-</section>
 <section class="playg" id="playground">
- <h2>Playground<span>Things we build for fun, free to use</span></h2>
+ <h2 data-rv>Playground<span>Things we build for fun, free to use</span></h2>
  <div class="prow">{play}</div>
 </section>
 <section class="studio" id="studio">
- <div class="stl"><h2>Studio</h2><p>{E(st['title'])}</p><span class="k">{E(st['kicker'])}</span></div>
+ <div class="stl"><h2 data-rv="lines"><span>Two heads.</span> <span>One studio.</span></h2><p>{E(st['title'])}</p></div>
  <div class="str">{bio(st['ares'])}{bio(st['nou'])}</div>
 </section>
 <section class="brief" id="contact">
- <h2 class="gab"><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></h2>
+ <h2 class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></h2>
  <p class="lead">{E(c['lead'])}</p>
  <ul class="stack">
   <li><a href="mailto:{E(c['email'])}"><span class="day"><b>Mail</b>@</span><span class="tx"><b>{E(c['email'])}</b><i>{E(c['lead'])}</i></span><span class="now2">now</span></a></li>
@@ -280,7 +275,7 @@ def job_page(D, it, prev, nxt):
 <div class="fmedia{' v' if v else ''}"><div class="media">{'<img class="blur" src="../' + E(it['poster']) + '" alt="">' if v else ''}<div class="frame" data-yt="{E(yid)}" data-title="{E(it['title'])}"><video src="../{E(it.get('loop', ''))}" poster="../{E(it['poster'])}" autoplay muted loop playsinline preload="metadata" aria-label="A silent clip from {E(it['title'])}"></video></div>{watch}</div></div>
 <header class="fhead">
  <p class="pills"><span>{E(flag(it))}</span><span>{E(when(it))}</span><span class="nw" hidden>New</span></p>
- <h1>{E(it['title'])}</h1>
+ <h1 data-rv>{E(it['title'])}</h1>
  <div class="fsub"><p class="fline">{E(it.get('line', ''))}</p>
   <p class="fcred">Client: {E(it.get('client', ''))}<br>Format: {E(it.get('format', ''))}</p></div>
 </header>
@@ -295,7 +290,7 @@ def job_page(D, it, prev, nxt):
  </div>
 </section>
 <nav class="pn" aria-label="More films">{pn}</nav>
-<aside class="fbrief"><p class="gab"><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></p><a class="pill" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
+<aside class="fbrief"><p class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="fk1">{E(c['title'][2])}</span></p><a class="pill" href="mailto:{E(c['email'])}">{E(c['email'])}</a></aside>
 </article></main>
 """
     return s + foot(D)

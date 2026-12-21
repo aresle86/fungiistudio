@@ -1,6 +1,7 @@
 /* Fungii Studio · the readable site (work/), v2: the film roll, Saigon time, the version switch, NEW marks,
    the shelf filter, hover previews and the in-page player. The pages read fine without this file. */
 (function(){
+  document.documentElement.classList.add('js');
   var F=window.FUNGII||{},byId={};(F.work||[]).forEach(function(it){byId[it.id]=it;});
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
   var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +13,7 @@
   var OWN=/(^|\.)fungiistudio\.com$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var ytId=function(u){var m=/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(u||'');return m?m[1]:'';};
   var ytSrc=function(id,mute){return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1&modestbranding=1'+(mute?'&mute=1':'');};
-  var COLORS=['#FF55BB','#6EE8FF','#FF4F33','#2BD1B0','#F2FFA0'];
+  var COLORS=['#FF55BB','#F2FFA0'];  // Fungii pink and Fungii lime, as on the 3D site
 
   // which version this visitor picked with the switch: the home page opens that one next time
   $$('[data-ver]').forEach(function(a){a.addEventListener('click',function(){store('fg-ver',a.getAttribute('data-ver'));});});
@@ -39,12 +40,14 @@
   var roll=document.querySelector('.roll');
   if(roll){
     var slides=$$('.slide',roll),items=$$('.names li',roll),list=roll.querySelector('.names'),ci=roll.querySelector('.ci'),ct=roll.querySelector('.ct'),
-      bar=roll.querySelector('.bar i'),note=roll.querySelector('.note'),N=slides.length,STEP=.7,want=0,shown=0,ticking=false,on=-1,mid=[];
+      bar=roll.querySelector('.bar i'),note=roll.querySelector('.note'),N=slides.length,STEP=.7,want=0,shown=0,ticking=false,on=-1,H=0;
     roll.style.height='calc(100vh + '+Math.round(N*STEP*100)+'vh)';
     var clamp=function(x,a,b){return x<a?a:x>b?b:x;},ease=function(t){return t*t*(3-2*t);};
     var vid=function(i){var s=slides[i];if(!s||REDUCE||!s.getAttribute('data-loop'))return null;var v=s.querySelector('video');
       if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=s.getAttribute('data-loop');s.querySelector('.in').appendChild(v);}return v;};
-    var measure=function(){mid=items.map(function(li){return li.offsetTop+li.offsetHeight/2;});};
+    var measure=function(){var li=items[0];if(!li)return;var t=li.style.transform,w=li.style.fontStretch;li.style.transform='none';li.style.fontStretch='';H=li.offsetHeight;li.style.transform=t;li.style.fontStretch=w;};
+    // a name is full size below the middle line; crossing it, it shrinks to a small label and narrows (Archivo's width axis)
+    var size=function(d){return d>=0?1:d>-1?1+.78*d:.22;};
     var now=function(i){if(i===on)return;var was=on;on=i;
       slides.forEach(function(s,k){var v=s.querySelector('video');if(v&&k!==i&&k!==i+1)v.pause();});
       var v=vid(i);if(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
@@ -61,9 +64,12 @@
           inn.style.transform='translateY('+((1-e)*18).toFixed(2)+'%) scale('+(1.08-.08*e).toFixed(4)+')';}
         var past=clamp(p-k,0,1);if(past>0)inn.style.transform='translateY('+(-past*8).toFixed(2)+'%) scale('+(1+past*.06).toFixed(4)+')';
         else if(k===0)inn.style.transform='none';});
-      if(!mid.length)measure();
-      var f=Math.floor(p),t=p-f,c=mid[f]+((mid[Math.min(f+1,N-1)]||mid[f])-mid[f])*t;
-      list.style.transform='translateY('+(-c).toFixed(1)+'px)';
+      if(!H)measure();
+      var b=Math.floor(p),Y=[],S=[];for(var k=0;k<N;k++)S[k]=size(k-p);
+      if(b<N){Y[b]=-(p-b)*S[b]*H;for(k=b+1;k<N;k++)Y[k]=Y[k-1]+S[k-1]*H;for(k=b-1;k>=0;k--)Y[k]=Y[k+1]-S[k]*H;}
+      items.forEach(function(li,k){var sc=S[k],t=(sc-.22)/.78;li.style.top='0';
+        li.style.transform='translate3d(0,'+Y[k].toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+        li.style.fontStretch=(70+42*t).toFixed(1)+'%';});
       if(bar)bar.style.width=(N>1?p/(N-1)*100:100).toFixed(2)+'%';
       now(clamp(Math.round(p),0,N-1));};
     var target=function(){var r=roll.getBoundingClientRect();document.body.classList.toggle('onroll',r.bottom>60);
@@ -84,9 +90,6 @@
   }
 
   // the name in the footer runs exactly edge to edge
-  var mark=document.querySelector('.mark');
-  var fit=function(){if(!mark)return;mark.style.fontSize='';var sp=mark.firstElementChild,w=sp?sp.getBoundingClientRect().width:0,W=mark.clientWidth;if(w&&W){var fs=parseFloat(getComputedStyle(mark).fontSize);mark.style.fontSize=(fs*W/w*.995)+'px';}};
-  if(mark){fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);}
 
   // 3 · shelf filter on the work feed
   var chips=$$('.chips button'),cards=$$('.grid > li');
@@ -100,6 +103,26 @@
     c.addEventListener('mouseenter',function(){if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=c.getAttribute('data-loop');th.insertBefore(v,th.querySelector('.flag'));}var p=v.play();if(p&&p.catch)p.catch(function(){});});
     c.addEventListener('mouseleave',function(){if(v)v.pause();});});
 
+  // letters roll on hover (each letter slides up and its copy follows from below)
+  var rollText=function(el){if(!el||el.querySelector('.rl'))return;var tx=el.textContent;if(!tx.trim()||el.children.length)return;
+    var w=document.createElement('span');w.className='rl';w.setAttribute('aria-hidden','true');
+    Array.prototype.forEach.call(tx,function(ch,i){var c=document.createElement('span');c.textContent=ch;c.setAttribute('data-ch',ch);c.style.setProperty('--i',i);w.appendChild(c);});
+    if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',tx.trim());el.textContent='';el.appendChild(w);};
+  var ROLL='.nav a,.ver a,.chips button,.pill,.np,.ext,.fgrid a,.pl .row a,.pl .row button,.pl .x,.watch';
+  if(!REDUCE)$$(ROLL).forEach(rollText);
+
+  // big type rises out of its own line as it comes into view
+  var rv=$$('[data-rv]');
+  rv.forEach(function(el){var n=0,wrap=function(node){var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);m.appendChild(i);node.parentNode.insertBefore(m,node);i.appendChild(node);};
+    if(el.getAttribute('data-rv')==='lines'){$$(':scope > *',el).forEach(function(c){var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);while(c.firstChild)i.appendChild(c.firstChild);m.appendChild(i);c.appendChild(m);});return;}
+    Array.prototype.slice.call(el.childNodes).forEach(function(node){
+      if(node.nodeType===3){var parts=node.nodeValue.split(/(\s+)/);var frag=document.createDocumentFragment();
+        parts.forEach(function(t){if(!t)return;if(/^\s+$/.test(t))frag.appendChild(document.createTextNode(t));else{var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);i.textContent=t;m.appendChild(i);frag.appendChild(m);}});
+        el.replaceChild(frag,node);}
+      else if(node.nodeType===1)wrap(node);});});
+  if(REDUCE||!('IntersectionObserver' in window))rv.forEach(function(el){el.classList.add('in');});
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});rv.forEach(function(el){io.observe(el);});}
+
   // a film's page: the film itself starts at once (muted, as browsers ask); YouTube's own button turns the sound on
   $$('.media video').forEach(function(v){if(REDUCE){v.removeAttribute('autoplay');v.pause();}});
   $$('.media .frame[data-yt]').forEach(function(fr){var id=fr.getAttribute('data-yt');if(!OWN||!id)return;
@@ -112,7 +135,7 @@
     var pl=null,at=0,back=null;
     var build=function(){pl=document.createElement('div');pl.className='pl';pl.hidden=true;pl.setAttribute('role','dialog');pl.setAttribute('aria-modal','true');pl.setAttribute('aria-label','Film player');
       pl.innerHTML='<button class="x" type="button">Close ✕</button><div class="scr"><div class="box"></div></div><div class="inf"><p class="pno"></p><h2></h2><p class="pli"></p><p class="tip" hidden></p><p class="row"><button type="button" class="pv">← Prev</button><button type="button" class="nx">Next →</button><a class="ab">About the film</a><a class="yt" target="_blank" rel="noopener">YouTube ↗</a></p></div>';
-      document.body.appendChild(pl);
+      document.body.appendChild(pl);if(!REDUCE)$$('.row a,.row button,.x',pl).forEach(rollText);
       pl.querySelector('.x').addEventListener('click',close);
       pl.querySelector('.pv').addEventListener('click',function(){show(at-1);});
       pl.querySelector('.nx').addEventListener('click',function(){show(at+1);});
