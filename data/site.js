@@ -31,7 +31,7 @@ window.FUNGII = /*DATA*/{
    "youtube": "",
    "loop": "media/saree-loop.mp4",
    "poster": "media/saree.jpg",
-  "grain": true,
+   "grain": true,
    "vertical": false
   },
   {
@@ -311,6 +311,13 @@ window.FUNGII = /*DATA*/{
    "poster": "media/trungthu.jpg",
    "vertical": true
   }
+ ],
+ "roll": [
+  "saree",
+  "noa",
+  "extreme",
+  "fashion",
+  "mientay"
  ],
  "play": [
   {

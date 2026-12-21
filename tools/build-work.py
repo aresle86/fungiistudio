@@ -190,7 +190,9 @@ def index_page(D):
     W = newest(D['work'])
     nC = sum(1 for it in W if shelf(it) == 'client')
     st, c = D['studio'], D['contact']
-    roll = W[:5]
+    # the films on the roll at the top: data/site.js "roll" lists them by id; without it, the five newest
+    ids = {x['id']: x for x in W}
+    roll = [ids[i] for i in D.get('roll', []) if i in ids] or W[:5]
     slides = ''.join(f'<div class="slide{" v" if it.get("vertical") else ""}{" gr" if it.get("grain") else ""}" data-loop="../{E(it.get("loop", ""))}"><div class="in"><img src="../{E(it["poster"])}" alt="" {"" if k == 0 else "loading=\"lazy\" "}width="1280" height="720"></div></div>' for k, it in enumerate(roll))
     names = ''.join(f'<li><a href="{E(it["id"])}.html" data-id="{E(it["id"])}" data-cap="{E(flag(it))} · {E(when(it))}" data-line="{E(it.get("line", ""))}">{E(it.get("short") or it["title"])}</a></li>' for it in roll)
     count = {}
