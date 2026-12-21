@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HdeHCj3KzAlfcTdcN/qQXCyoEGWkaQ6GOL79iJzUUhc=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-/v2WoblVWW+uzVoBMggWQ0QJW+fhwpO6BYcu9VSIYBE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p/plYzAWsTXlFhgzT99UZbpcogXTXlKky3RBnDdUOts=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8=' 'sha256-1N0M8P8y+dvEmzifZKWjk48bXGr6m9jkidPDTv5gP9U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://zgfanxtjdvioxpgpbcke.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="./vendor/three.module.min.js"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed."><meta name="theme-color" content="#F5F5F3">
 <meta property="og:type" content="website"><meta property="og:title" content="Fungii Studio · AI film, properly directed"><meta property="og:description" content="Fungii is a two-person AI film studio in Saigon. AI film, properly directed.">
 <meta property="og:image" content="https://fungiistudio.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -703,7 +703,8 @@ window.COPY = {
   workBlobs: false,      // the soft colour circles behind the films in Selected work: true shows them
   // Selected work: one soft halo of colour far behind the films gives the room depth (workGlow; null removes it).
   // workTint would also tint the whole background; null keeps the paper as it is.
-  workTint: null, workGlow: '#5FCF85', workGlowStrength: .5,         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
+  workTint: null, workGlow: '#5FCF85', workGlowStrength: .5,
+  noteEdgeFade: true,    // flying notes fade out as they turn edge-on, so no thin slivers; false shows them as before         // the floating confetti dots around the 3D world: true shows them, false keeps the background clean
   grainDefault: 'none',   // paper grain on first visit: 'none', 'a', 'warm' (B), 'pink' or 'blue'
   // backend for the note wall (public values only: the project URL and the publishable key)
   backend: { url: 'https://zgfanxtjdvioxpgpbcke.supabase.co', key: 'sb_publishable_C9yQE4moNWh6YPf6Oofdjg_hHrutuok' },
@@ -1696,12 +1697,12 @@ const cellA=new Float32Array(NN*2),seedA=new Float32Array(NN);
 for(let i=0;i<NN;i++){const c=(i*7)%16;cellA[i*2]=c%4;cellA[i*2+1]=3-Math.floor(c/4);seedA[i]=Math.random();}
 noteGeo.setAttribute('aCell',new THREE.InstancedBufferAttribute(cellA,2));noteGeo.setAttribute('aSeed',new THREE.InstancedBufferAttribute(seedA,1));
 const noteMat=new THREE.ShaderMaterial({uniforms:fogU,side:THREE.DoubleSide,
-  vertexShader:`attribute vec2 aCell;attribute float aSeed;uniform float uTime;varying vec2 vUv;varying float vD;varying float vS;
+  vertexShader:`attribute vec2 aCell;attribute float aSeed;uniform float uTime;varying vec2 vUv;varying float vD;varying float vS;varying float vF;
   void main(){vec3 p=position;float k=uv.x;float w=uTime*1.7+aSeed*6.2831+uv.y*1.3;p.z+=sin(w)*10.*k*k+5.*k;
    vUv=(uv*.84+.08+aCell)*.25;mat4 mm=modelViewMatrix*instanceMatrix;vec3 n=normalize(vec3(-cos(w)*.16*k-.08,0.,1.));vec3 vn=normalize(mat3(mm)*n);
-   vS=.8+.2*abs(dot(vn,normalize(vec3(-.5,.7,.6))));vec4 mv=mm*vec4(p,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`uniform sampler2D map;uniform vec3 fogColor;uniform float fogNear,fogFar,uFocus,uRange;varying vec2 vUv;varying float vD;varying float vS;
-  void main(){vec4 c=texture2D(map,vUv);float a=smoothstep(.3,.7,c.a);if(a<.01)discard;float bl=clamp(abs(vD-uFocus)/uRange,0.,1.);bl=bl*bl*(3.-2.*bl);
+   vS=.8+.2*abs(dot(vn,normalize(vec3(-.5,.7,.6))));vec4 mv=mm*vec4(p,1.);vD=-mv.z;vF=abs(dot(vn,normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform sampler2D map;uniform vec3 fogColor;uniform float fogNear,fogFar,uFocus,uRange;varying vec2 vUv;varying float vD;varying float vS;varying float vF;
+  void main(){vec4 c=texture2D(map,vUv);float a=smoothstep(.3,.7,c.a);${COPY.noteEdgeFade===false?'':'a*=smoothstep(.14,.4,vF);'}if(a<.01)discard;float bl=clamp(abs(vD-uFocus)/uRange,0.,1.);bl=bl*bl*(3.-2.*bl);
    vec3 col=c.rgb*vS;col=mix(col,max(col,vec3(.66)),bl*.75);col=mix(col,fogColor,bl*.32);float f=smoothstep(fogNear,fogFar,vD);gl_FragColor=vec4(mix(col,fogColor,f),a);}`});
 noteMat.alphaToCoverage=true;
 const flock=new THREE.InstancedMesh(noteGeo,noteMat,NN);flock.frustumCulled=false;scene.add(flock);
