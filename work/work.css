@@ -97,7 +97,6 @@ body.mopen .logo img{filter:invert(1)}
 .js .names li:not(:first-child){top:100vh}
 .names li.hl{color:var(--hl,var(--lime))}
 .names a{display:inline-block}
-.names a:hover{color:var(--hc,var(--lime))}
 .cap{position:absolute;left:var(--pad);bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:18px;font:400 11px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;z-index:2}
 .cap .ci{font-variant-numeric:tabular-nums}
 .bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.18)}

@@ -28,7 +28,7 @@ window.FUNGII = /*DATA*/{
     "Direction",
     "AI generation"
    ],
-   "youtube": "",
+   "youtube": "https://www.youtube.com/watch?v=ciE3TGbCHVI",
    "loop": "media/saree-loop.mp4",
    "poster": "media/saree.jpg",
    "grain": true,
