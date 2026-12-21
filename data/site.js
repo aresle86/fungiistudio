@@ -18,7 +18,7 @@ window.FUNGII = /*DATA*/{
    "short": "Xmas Gift",
    "client": "Fungii original",
    "year": "2026",
-   "format": "AI short film · 9:16",
+   "format": "AI short film · 9:16 · 0:52",
    "line": "Christmas, seen through the Fungii lens.",
    "desc": "A Christmas short from Fungii, made with AI as a holiday gift from the studio.",
    "tags": [
