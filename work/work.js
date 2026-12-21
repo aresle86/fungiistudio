@@ -134,14 +134,18 @@
   // big type rises out of its own line as it comes into view
   var rv=$$('[data-rv]');
   rv.forEach(function(el){var n=0,wrap=function(node){var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);m.appendChild(i);node.parentNode.insertBefore(m,node);i.appendChild(node);};
-    if(el.getAttribute('data-rv')==='lines'){$$(':scope > *',el).forEach(function(c){var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);while(c.firstChild)i.appendChild(c.firstChild);m.appendChild(i);c.appendChild(m);});return;}
+    if(el.getAttribute('data-rv')==='lines'){$$(':scope > *',el).forEach(function(c){var m=document.createElement('span');m.className='mk ln';var i=document.createElement('i');i.style.setProperty('--i',n++);while(c.firstChild)i.appendChild(c.firstChild);m.appendChild(i);c.appendChild(m);});return;}
     Array.prototype.slice.call(el.childNodes).forEach(function(node){
       if(node.nodeType===3){var parts=node.nodeValue.split(/(\s+)/);var frag=document.createDocumentFragment();
         parts.forEach(function(t){if(!t)return;if(/^\s+$/.test(t))frag.appendChild(document.createTextNode(t));else{var m=document.createElement('span');m.className='mk';var i=document.createElement('i');i.style.setProperty('--i',n++);i.textContent=t;m.appendChild(i);frag.appendChild(m);}});
         el.replaceChild(frag,node);}
       else if(node.nodeType===1)wrap(node);});});
-  if(REDUCE||!('IntersectionObserver' in window))rv.forEach(function(el){el.classList.add('in');});
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});rv.forEach(function(el){io.observe(el);});}
+  // a heading set with display:contents has no box of its own, so it is measured by its first line
+  var pending=rv.slice();
+  var reveal=function(){pending=pending.filter(function(el){var box=getComputedStyle(el).display==='contents'?el.firstElementChild:el;
+      var r=box?box.getBoundingClientRect():{top:0};if(r.top<innerHeight*.9){el.classList.add('in');return false;}return true;});
+    if(!pending.length)removeEventListener('scroll',reveal);};
+  if(REDUCE)rv.forEach(function(el){el.classList.add('in');});else{addEventListener('scroll',reveal,{passive:true});addEventListener('resize',reveal);reveal();setTimeout(reveal,400);}
 
   // a film's page: the film itself starts at once (muted, as browsers ask); YouTube's own button turns the sound on
   $$('.media video').forEach(function(v){if(REDUCE){v.removeAttribute('autoplay');v.pause();}});

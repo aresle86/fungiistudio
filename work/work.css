@@ -32,6 +32,11 @@ a:hover>.rl>span,button:hover>.rl>span,a:focus-visible>.rl>span,button:focus-vis
 .mk{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .04em .08em;margin:-.1em -.04em -.08em}
 .mk>i{display:inline-block;font-style:inherit;transition:transform 1s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--i) * 70ms)}
 .js [data-rv]:not(.in) .mk>i{transform:translateY(110%) rotate(4deg)}
+/* a whole line: the mask is the line itself, with room above and below for the tall letters */
+.mk.ln{display:block;padding:.22em .06em .16em;margin:-.22em -.06em -.16em}
+.mk.ln>i{display:block}
+.prop .mk.ln>i{display:flex;align-items:baseline}
+.prop .mk,.prop .mk>i{line-height:inherit}
 .skip{position:fixed;left:8px;top:-60px;z-index:60;background:var(--ink);color:#fff;padding:8px 12px;font:12px var(--pix)}
 .skip:focus{top:8px}
 
