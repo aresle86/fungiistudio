@@ -71,8 +71,6 @@
     var clamp=function(x,a,b){return x<a?a:x>b?b:x;},ease=function(t){return t*t*(3-2*t);};
     var vid=function(i){var s=slides[i];if(!s||REDUCE||!s.getAttribute('data-loop'))return null;var v=s.querySelector('video');
       if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=s.getAttribute('data-loop');s.querySelector('.in').appendChild(v);}return v;};
-    slides.forEach(function(sl,k){var im=sl.querySelector('img');if(!im)return;if(k>0&&im.loading==='lazy')im.loading='eager';
-      lightTop(im,function(l){sl.setAttribute('data-tone',l>170?'light':'dark');if(k===on){roll.setAttribute('data-tone',sl.getAttribute('data-tone'));toneSoon();}});});
     var fitK=[];
     var measure=function(){var W=list.clientWidth||innerWidth;items.forEach(function(li,k){var t=li.style.transform,w=li.style.fontStretch;li.style.transform='none';li.style.fontStretch='';
         if(k===0)H=li.offsetHeight;fitK[k]=Math.min(1,W/Math.max(1,li.scrollWidth));li.style.transform=t;li.style.fontStretch=w;});};
@@ -85,7 +83,6 @@
       var a=items[i].querySelector('a');ci.textContent=pad(i+1)+' / '+pad(N);ct.textContent=a.getAttribute('data-cap')||'';
       items.forEach(function(li,k){li.classList.toggle('hl',k===i);if(k===i)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current');});
       document.body.style.setProperty('--hl',COLORS[i%COLORS.length]);
-      roll.setAttribute('data-tone',slides[i].getAttribute('data-tone')||'dark');toneSoon();
       if(note){var fill=function(){note.querySelector('.nno').textContent=pad(i+1);note.querySelector('.nnt').textContent=a.textContent;
           note.querySelector('.nl').textContent=a.getAttribute('data-line')||'';var np=note.querySelector('.np');np.href=a.getAttribute('href');np.setAttribute('data-id',a.getAttribute('data-id'));note.classList.remove('swap');};
         if(REDUCE||was<0)fill();else{note.classList.add('swap');clearTimeout(note._t);note._t=setTimeout(fill,180);}}};
