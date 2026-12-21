@@ -129,7 +129,7 @@ def head(title, desc, url, image, extra='', cls=''):
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
-<meta name="description" content="{E(desc)}"><meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="{E(desc)}"><meta name="theme-color" content="#000000" media="(max-width:720px)"><meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="{E(url)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}"><meta property="og:image" content="{E(image)}"><meta name="twitter:card" content="summary_large_image">
@@ -246,7 +246,7 @@ def index_page(D):
   <div class="note" aria-live="polite"><p class="nn"><span class="nno">01</span> <span class="nnt">{E(roll[0].get("short") or roll[0]["title"])}</span></p><p class="nl">{E(roll[0].get("line", ""))}</p><a class="np" href="{E(roll[0]["id"])}.html" data-id="{E(roll[0]["id"])}">▶︎ Play the film</a></div>
   <p class="bar" aria-hidden="true"><i></i></p>
   <p class="rclock clock" aria-label="Studio time, Saigon">Saigon</p>
-  <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span><span class="clock cl2" aria-hidden="true"></span></p>
+  <p class="cap"><span class="ci">01 / {len(roll):02d}</span><span class="ct">{E(flag(roll[0]))} · {E(when(roll[0]))}</span></p>
  </div>
 </section>
 <section class="say" aria-label="About Fungii">
