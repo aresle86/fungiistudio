@@ -96,10 +96,12 @@
     var vid=function(i){var s=slides[i];if(!s||REDUCE||!s.getAttribute('data-loop'))return null;var v=s.querySelector('video');
       if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=s.getAttribute('data-loop');s.querySelector('.in').appendChild(v);}return v;};
     var fitK=[];
-    var measure=function(){var W=list.clientWidth||innerWidth;items.forEach(function(li,k){var t=li.style.transform,w=li.style.fontStretch;li.style.transform='none';li.style.fontStretch='';
-        if(k===0)H=li.offsetHeight;fitK[k]=Math.min(1,W/Math.max(1,li.scrollWidth));li.style.transform=t;li.style.fontStretch=w;});};
-    // a name is full size below the middle line; crossing it, it shrinks to a small label and narrows (Archivo's width axis)
-    var size=function(d){return d>=0?1:d>-1?1+.78*d:.22;};
+    var B=0;  // names are set at their real size (never scaled as a picture, which makes type look jagged)
+    var measure=function(){var W=list.clientWidth||innerWidth;items.forEach(function(li,k){var t=li.style.transform;li.style.transform='none';li.style.fontSize='';
+        if(k===0){H=li.offsetHeight;B=parseFloat(getComputedStyle(li).fontSize)||0;}fitK[k]=Math.min(1,W/Math.max(1,li.scrollWidth));li.style.transform=t;
+        if(B)li.style.fontSize=(B*fitK[k]).toFixed(2)+'px';});};
+    // every name stays full size; the one crossing the middle line is the film on screen
+    var size=function(){return 1;};
     var now=function(i){if(i===on)return;var was=on;on=i;
       slides.forEach(function(s,k){var v=s.querySelector('video');if(v&&k!==i&&k!==i+1)v.pause();});
       var v=vid(i);if(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
@@ -120,9 +122,7 @@
       var b=Math.floor(p),Y=[],S=[];for(var k=0;k<N;k++)S[k]=size(k-p);
       var F2=function(k){return S[k]*(fitK[k]||1)*H;};
       if(b<N){Y[b]=-(p-b)*F2(b);for(k=b+1;k<N;k++)Y[k]=Y[k-1]+F2(k-1);for(k=b-1;k>=0;k--)Y[k]=Y[k+1]-F2(k);}
-      items.forEach(function(li,k){var sc=S[k],t=(sc-.22)/.78;li.style.top='0';
-        li.style.transform='translate3d(0,'+Y[k].toFixed(1)+'px,0) scale('+(sc*(fitK[k]||1)).toFixed(4)+')';
-        li.style.fontStretch=(70+42*t).toFixed(1)+'%';});
+      items.forEach(function(li,k){li.style.top='0';li.style.transform='translate3d(0,'+Y[k].toFixed(1)+'px,0)';});
       if(bar)bar.style.width=(N>1?p/(N-1)*100:100).toFixed(2)+'%';
       now(clamp(Math.round(p),0,N-1));};
     var target=function(){var r=roll.getBoundingClientRect();document.body.classList.toggle('onroll',r.bottom>60);
