@@ -303,5 +303,5 @@ body.plon{overflow:hidden}
 @keyframes grain{0%{transform:translate(0,0)}14%{transform:translate(-7%,4%)}28%{transform:translate(5%,-9%)}42%{transform:translate(-3%,8%)}57%{transform:translate(9%,2%)}71%{transform:translate(-8%,-5%)}85%{transform:translate(3%,7%)}100%{transform:translate(0,0)}}
 /* the big type drifts sideways with the scroll: keep it from widening the page */
 .say,.feed,.playg,.studio,.brief{overflow-x:clip}
-.js [data-rv] .mk.ln,.grid>li{will-change:transform}
+.grid>li{will-change:transform}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.th img,.th video{scale:1}}
