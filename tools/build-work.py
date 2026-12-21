@@ -150,10 +150,10 @@ def topbar(on, base='index.html'):
 <header class="top"><a class="logo" href="index.html" aria-label="Fungii Studio, home"><img src="logo.svg" alt="Fungii Studio" width="96" height="62"></a>
 <nav class="nav" aria-label="Site">{nav}</nav>
 <div class="tr">
-<div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">Read</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div>
+<div class="ver" role="group" aria-label="Choose a version of the site"><a href="index.html" aria-current="page" data-ver="read">2D</a><a href="../?v=3d" data-ver="3d" title="The 3D studio, best on a laptop">3D</a></div>
 <button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></header>
 <div class="mnav" id="mnav" data-tone="dark" hidden><nav aria-label="Site">{nav}</nav>
-<p class="mver"><a href="index.html" aria-current="page" data-ver="read">Read</a> <a href="../?v=3d" data-ver="3d">3D studio</a></p></div>
+<p class="mver"><a href="index.html" aria-current="page" data-ver="read">2D</a> <a href="../?v=3d" data-ver="3d">3D</a></p></div>
 <div class="lite" data-tone="dark" hidden>This browser could not run our 3D studio, so here is the readable version of the site: every film, the studio and how to reach us.</div>
 """
 
@@ -169,7 +169,7 @@ def foot(D):
  <p class="r">{E(c['place'])}</p>
  <p class="k">Follow us</p><p><a href="https://instagram.com/{E(c['instagram'])}" target="_blank" rel="noopener">Instagram</a></p>
  <p class="k">Pages</p><p><a href="index.html#work">Work</a><br><a href="index.html#playground">Playground</a><br><a href="index.html#studio">Studio</a><br><a href="index.html#contact">Contact</a></p>
- <p class="r"><span class="k">Versions</span><br><a href="index.html" data-ver="read">Read</a><br><a href="../?v=3d" data-ver="3d">3D studio ↗</a></p>
+ <p class="r"><span class="k">Versions</span><br><a href="index.html" data-ver="read">2D</a><br><a href="../?v=3d" data-ver="3d">3D ↗</a></p>
 </div>
 <p class="mark" aria-hidden="true"><span>FUNGII STUDIO</span></p>
 <div class="fbot"><span>© {year} Fungii Studio</span><span class="clock" aria-label="Studio time, Saigon">Saigon</span></div>
