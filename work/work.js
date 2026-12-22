@@ -300,13 +300,14 @@
     var rooms=$$('.room',row),tabs=$$('.ptabs button'),cnt=document.querySelector('.pcount'),n=rooms.length,cur=0;
     var mark=function(i){cur=i;tabs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i?'true':'false');});
       if(cnt)cnt.textContent=pad(i+1)+' / '+pad(n);};
-    var go=function(i){i=(i+n)%n;row.scrollTo({left:i*row.clientWidth,behavior:REDUCE?'auto':'smooth'});mark(i);};
+    var left=function(i){return rooms[i].offsetLeft-rooms[0].offsetLeft;};
+    var go=function(i){i=(i+n)%n;row.scrollTo({left:left(i),behavior:REDUCE?'auto':'smooth'});mark(i);};
     tabs.forEach(function(t,k){t.addEventListener('click',function(){go(k);});});
     var pv=document.querySelector('.pprev'),nx=document.querySelector('.pnext');
     if(pv)pv.addEventListener('click',function(){go(cur-1);});if(nx)nx.addEventListener('click',function(){go(cur+1);});
     var q=0;row.addEventListener('scroll',function(){if(q)return;q=setTimeout(function(){q=0;
-      var i=Math.round(row.scrollLeft/Math.max(1,row.clientWidth));if(i!==cur)mark(i);},90);},{passive:true});
-    addEventListener('resize',function(){row.scrollLeft=cur*row.clientWidth;});
+      var b=0;for(var i=1;i<n;i++)if(Math.abs(left(i)-row.scrollLeft)<Math.abs(left(b)-row.scrollLeft))b=i;if(b!==cur)mark(b);},90);},{passive:true});
+    addEventListener('resize',function(){row.scrollLeft=left(cur);});
   })();
   // VIVERA: scattered like the gallery page of its own site, afresh on every visit; the loops play only while seen
   (function(){
@@ -321,90 +322,93 @@
       for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){if(!narrow&&j===1&&i>0&&i<cols-1)continue;slots.push([i,j]);}
       for(var k=slots.length-1;k>0;k--){var m=Math.floor(rnd()*(k+1)),t=slots[k];slots[k]=slots[m];slots[m]=t;}
       cards.forEach(function(c,k){var sl=slots[k];if(!sl){c.style.display='none';return;}c.style.display='';
-        var sc=.5+rnd()*.42,w=Math.min(cw*sc,ch*.92*.75),h=w*4/3,x=sl[0]*cw+rnd()*(cw-w),f=rnd(),
+        var dp=k<4?0:k<9?1:2,sc=[.86,.62,.4][dp]+rnd()*.1,w=Math.min(cw*sc,ch*.92*.75),h=w*4/3,x=sl[0]*cw+rnd()*(cw-w),f=rnd(),
           // above and below the name, keep clear of it: top-row pictures hang high, bottom-row ones sit low
           mid=!narrow&&sl[0]>0&&sl[0]<cols-1,y=sl[1]*ch+(ch-h)*(mid?(sl[1]===0?f*.15:.85+f*.15):f);
-        c.style.cssText='left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px;width:'+w.toFixed(0)+'px;height:'+h.toFixed(0)+'px;z-index:'+(1+Math.floor(rnd()*4));});
+        c.className='vc d'+dp;
+        c.style.cssText='left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px;width:'+w.toFixed(0)+'px;height:'+h.toFixed(0)+'px;z-index:'+(30-dp*10)+
+          ';--big:'+cl(H*.5/h,1.15,2.6).toFixed(2)+';transform-origin:'+(100*x/Math.max(1,W-w)).toFixed(0)+'% '+(100*y/Math.max(1,H-h)).toFixed(0)+'%'+
+          ';animation-duration:'+(5+rnd()*3).toFixed(1)+'s;animation-delay:-'+(rnd()*6).toFixed(1)+'s';});
       strands.forEach(function(o){o.el.style.cssText='left:'+(o.x*W).toFixed(0)+'px;top:'+(o.y*H).toFixed(0)+'px;width:'+o.w.toFixed(0)+'px;background:'+o.c+';transform:rotate('+o.a.toFixed(0)+'deg)';});};
     lay();addEventListener('resize',lay);
+    if(FINE)cards.forEach(function(c){c.addEventListener('pointerenter',function(){gal.classList.add('has-focus');room.classList.add('has-focus');c.classList.add('focus');});
+      c.addEventListener('pointerleave',function(){c.classList.remove('focus');gal.classList.remove('has-focus');room.classList.remove('has-focus');});});
     var vids=$$('video',gal);
     if('IntersectionObserver' in window&&vids.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
         if(e.isIntersecting&&!REDUCE){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});});
       vids.forEach(function(v){io.observe(v);});}
   })();
-  // the two of us, as algorithmic drawings made of the letters of our names: Ares a flame, Nou a sword.
-  // Each visit lays them at a new random tilt, with a few letters flung loose; letters scatter from the pointer,
-  // the flame flickers while it is on screen (all on the shared beat, never a loop of its own)
+  // ---------- the studio: tiles ----------
+  // little square tiles, as in Ares's reference: solid, bow-tie, half, outline, corner, checker, cross.
+  // They draw Ares's flame and Nou's sword in front of the names, and trail after the pointer across the section.
   (function(){
-    var cvs=$$('canvas.glyph');if(!cvs.length)return;
-    var DPR=Math.min(2,window.devicePixelRatio||1),SYM='#?!:*';
-    var rnd=function(s){return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};};
-    // the shapes, in their own frame: u runs along the object (0 at the tip), v across it; both in units of the canvas width
+    var sec=document.querySelector('.studio');if(!sec)return;
+    var DPR=Math.min(2,window.devicePixelRatio||1),INK='#0E0E0E';
+    var tile=function(x,c,X,Y,s,t){var h=s/2,cx=X+h,cy=Y+h;c&&(x.fillStyle=c,x.strokeStyle=c);x.lineWidth=Math.max(1,s/8);
+      switch(t){
+        case 0:x.fillRect(X,Y,s,s);break;
+        case 1:x.beginPath();x.moveTo(X,Y);x.lineTo(X+s,Y);x.lineTo(cx,cy);x.closePath();x.moveTo(X,Y+s);x.lineTo(X+s,Y+s);x.lineTo(cx,cy);x.closePath();x.fill();break;
+        case 2:x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+s);x.lineTo(cx,cy);x.closePath();x.moveTo(X+s,Y);x.lineTo(X+s,Y+s);x.lineTo(cx,cy);x.closePath();x.fill();break;
+        case 3:x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+s);x.lineTo(X+s,Y+s);x.closePath();x.fill();break;
+        case 4:x.strokeRect(X+x.lineWidth/2,Y+x.lineWidth/2,s-x.lineWidth,s-x.lineWidth);break;
+        case 5:x.beginPath();x.moveTo(X+x.lineWidth/2,Y);x.lineTo(X+x.lineWidth/2,Y+s-x.lineWidth/2);x.lineTo(X+s,Y+s-x.lineWidth/2);x.stroke();break;
+        case 6:x.fillRect(X,Y,h,h);x.fillRect(cx,cy,h,h);break;
+        case 7:x.beginPath();x.moveTo(X,Y);x.lineTo(X+s,Y+s);x.moveTo(X+s,Y);x.lineTo(X,Y+s);x.stroke();break;}};
+
+    // 1 · the flame and the sword, small, in front of each name; they shimmer, and the flame flickers
     var SHAPE={
       sword:function(u,v){var a=Math.abs(v);
-        if(u>=0&&u<.64){var w=.085*Math.min(1,u/.12);if(a<w)return a<w*.22&&u>.1?2:1;return 0;}
-        if(u>=.64&&u<.7)return a<.24-.04*Math.abs(u-.67)/.03?3:0;
-        if(u>=.7&&u<.88)return a<.045?4:0;
-        var du=u-.92;return du*du+v*v<.065*.065?3:0;},
-      flame:function(u,v,t){var main=drop(1-u,v,.25,t,0);if(main)return main;
-        // two smaller tongues licking up beside the main flame
-        return drop(1-u+.06,v+.17,.11,t,1.7)||drop(1-u+.12,v-.16,.09,t,3.1)?1:0;}};
-    // a teardrop flame: round at the bottom, pulled to a swaying point at the top; y runs 0 (base) to 1 (tip)
+        if(u>=0&&u<.64){var w=.11*Math.min(1,u/.14);if(a<w)return a<w*.3&&u>.12?2:1;return 0;}
+        if(u>=.64&&u<.71)return a<.3?3:0;
+        if(u>=.71&&u<.88)return a<.06?4:0;
+        var du=u-.92;return du*du+v*v<.075*.075?3:0;},
+      flame:function(u,v,t){return drop(1-u,v,.3,t,0)||(drop(1-u+.08,v+.2,.13,t,1.7)||drop(1-u+.14,v-.19,.11,t,3.1)?1:0);}};
     var drop=function(y,v,R,t,ph){if(y<0||y>1)return 0;var w,k=0;
       if(y<.3)w=R*Math.sqrt(Math.max(0,1-Math.pow((.3-y)/.3,2)));else{k=(y-.3)/.7;w=R*Math.pow(1-k,1.25);}
       var sway=(.07*Math.sin(k*4.2-t*3.3+ph)+.02*Math.sin(k*11+t*6+ph))*k*(R/.25),a=Math.abs(v-sway);
       w*=1+.1*Math.sin(y*19-t*8+ph);if(a>=w)return 0;return (a<w*.32&&y>.06&&y<.32)?3:(a<w*.6&&y>.04&&y<.6)?2:1;};
-    var P=cvs.map(function(c){var seed=(Math.random()*4294967296)>>>0,R=rnd(seed),art=c.getAttribute('data-art'),
-        nm=(c.getAttribute('data-name')||'FUNGII').toUpperCase();
-      return {c:c,x:c.getContext('2d'),art:art,nm:nm,seed:seed,
-        ang:(R()<.5?-1:1)*(10+R()*20)*Math.PI/180,cx:.5+(R()-.5)*.06,cy:.46+(R()-.5)*.04,len:1+R()*.06,
-        on:REDUCE?1:0,w:0,h:0,top:0,mx:-1e4,my:-1e4,st:0,s:0,t:R()*10,acc:0,dirty:true,cells:null,loose:null};});
-    var size=function(p){p.w=p.c.clientWidth;p.h=p.c.clientHeight;if(!p.w)return;p.c.width=Math.round(p.w*DPR);p.c.height=Math.round(p.h*DPR);
-      p.top=p.c.getBoundingClientRect().top+scrollY;
-      var cs=p.w/20,cols=Math.ceil(p.w/cs),rows=Math.ceil(p.h/cs),R=rnd(p.seed^0x9e37);p.cs=cs;p.cells=[];
-      for(var j=0;j<rows;j++)for(var i=0;i<cols;i++)p.cells.push({x:(i+.5)*cs,y:(j+.5)*cs,r:R(),ch:R(),jx:(R()-.5)*cs*.2,jy:(R()-.5)*cs*.2});
-      // letters flung loose from the shape, larger, like the ones round the mantis in the reference
-      p.bits=[];for(var m=0;m<7;m++)p.bits.push({x:.04+R()*.92,y:.04+R()*.92,c:Math.floor(R()*3),r:R()});
-      p.loose=[];for(var n=0;n<9;n++)p.loose.push({x:.06+R()*.88,y:.06+R()*.88,ch:p.nm[Math.floor(R()*p.nm.length)],z:1.3+R()*1.1,r:R()});
-      p.dirty=true;};
-    // a point on the canvas, in the shape's own frame
-    var local=function(p,x,y){var W=p.w,X=x/W-p.cx,Y=y/W-p.cy*p.h/W,c=Math.cos(-p.ang),s=Math.sin(-p.ang),
-      lx=X*c-Y*s,ly=X*s+Y*c;return [ly/p.len+.5,lx/p.len];};
-    var INK='#0E0E0E',
-      // the pixel picture under the letters (as the photo under the mantis in the reference), one colour per part
-      PIX={flame:['#FFB8B0','#FF4F33','#F2FFA0'],sword:['#FF55BB','#F2FFA0','#F2FFA0',INK]},
-      TXT={flame:[INK,INK,INK],sword:[INK,INK,INK,'#fff']};
-    var FONT=function(px){return '900 '+px.toFixed(1)+'px Archivo,"Helvetica Neue",Arial,sans-serif';};
-    var draw=function(p){var x=p.x,cs=p.cs,f=SHAPE[p.art];if(!f||!p.cells)return;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,p.w,p.h);
-      // the pixels: chunky squares two letters wide, sampled at their centre, laid down first
-      var ps=cs*1.5,pc=PIX[p.art];for(var py=0;py<p.h;py+=ps)for(var px=0;px<p.w;px+=ps){
-        var rr=((px*7+py*13)%97)/97;if(rr>p.on*1.1)continue;var u2=local(p,px+ps/2,py+ps/2),z2=f(u2[0],u2[1],p.t);if(!z2)continue;
-        x.fillStyle=pc[z2-1]||pc[0];x.fillRect(px+.5,py+.5,ps-1,ps-1);}
-      for(var m=0;m<p.bits.length;m++){var b=p.bits[m];if(b.r>p.on)continue;x.fillStyle=pc[b.c%pc.length];
-        x.fillRect(Math.floor(b.x*p.w/ps)*ps+.5,Math.floor(b.y*p.h/ps)*ps+.5,ps-1,ps-1);}
-      x.textAlign='center';x.textBaseline='middle';x.font=FONT(cs*1.12);
-      var L=p.nm,push=p.s>.01,PR=cs*5,nl=0;
-      for(var i=0;i<p.cells.length;i++){var q=p.cells[i];if(q.r>p.on*1.15)continue;var uv=local(p,q.x,q.y),z=f(uv[0],uv[1],p.t);
-        if(!z)continue;var sw=p.art==='sword',ch=sw&&z===3?'#':sw&&z===4?':':(q.ch<.09?SYM[Math.floor(q.ch*55)%SYM.length]:L[(nl++)%L.length]);
-        var X=q.x+q.jx,Y=q.y+q.jy;
-        if(push){var dx=X-p.mx,dy=Y-p.my,d=Math.sqrt(dx*dx+dy*dy);if(d<PR){var k=(1-d/PR)*p.s*cs*1.6/(d||1);X+=dx*k;Y+=dy*k;}}
-        x.fillStyle=TXT[p.art][z-1]||INK;x.fillText(ch,X,Y);}
-      x.fillStyle=INK;
-      for(var n=0;n<p.loose.length;n++){var o=p.loose[n];if(o.r>p.on)continue;var lx=o.x*p.w,ly=o.y*p.h,uv2=local(p,lx,ly);
-        if(f(uv2[0],uv2[1],p.t))continue;x.font=FONT(cs*o.z);x.fillText(o.ch,lx,ly);}};
-    P.forEach(function(p){size(p);
-      if(FINE&&!REDUCE){p.c.addEventListener('pointermove',function(e){var r=p.c.getBoundingClientRect();p.mx=e.clientX-r.left;p.my=e.clientY-r.top;p.st=1;p.dirty=true;kickBeat();});
-        p.c.addEventListener('pointerleave',function(){p.st=0;kickBeat();});}});
-    var again=function(){P.forEach(size);kickBeat();};
+    // which tiles each part is made of, and its colour
+    var KIND={flame:[[1,2,3,4,6],[0,0,6,1],[0,0,0]],sword:[[0,1,2,6],[0,0,3],[0,6,2],[0]]};
+    var COL={flame:['#FF4F33','#FFB8B0','#F2FFA0'],sword:['#FF55BB','#F2FFA0','#FF55BB',INK]};
+    var G=$$('canvas.glyph').map(function(c){var a=Math.random()<.5?-1:1;
+      return {c:c,x:c.getContext('2d'),art:c.getAttribute('data-art'),ang:a*(10+Math.random()*16)*Math.PI/180,w:0,h:0,t:Math.random()*9,acc:0,seed:Math.random()*1e3|0,hot:0};});
+    var gsize=function(g){g.w=g.c.clientWidth;g.h=g.c.clientHeight;g.c.width=Math.round(g.w*DPR);g.c.height=Math.round(g.h*DPR);};
+    var gdraw=function(g){var x=g.x,f=SHAPE[g.art];if(!f||!g.w)return;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,g.w,g.h);
+      var n=18,s=g.w/n,rows=Math.ceil(g.h/s),co=Math.cos(-g.ang),si=Math.sin(-g.ang),L=g.h*.96,k=0,tick=Math.floor(g.t*(g.hot?9:2.2));
+      var at=function(i,j){var X=(i+.5)*s-g.w/2,Y=(j+.5)*s-g.h/2,lx=X*co-Y*si,ly=X*si+Y*co;return f(ly/L+.5,lx/L*1.25,g.t);};
+      for(var j=0;j<rows;j++)for(var i=0;i<n;i++,k++){var z=at(i,j),h=((i*73856093)^(j*19349663)^(g.seed*83492791)^tick*(k%5===0?1:0))>>>0;
+        if(z){var ks=KIND[g.art][z-1];tile(x,COL[g.art][z-1],i*s,j*s,s,ks[h%ks.length]);}
+        // a sparse fringe of outlines and corners round the shape, as in the reference
+        else if(h%3===0&&(at(i+1,j)||at(i-1,j)||at(i,j+1)||at(i,j-1)))tile(x,INK,i*s,j*s,s,h%2?4:5);}};
+    G.forEach(function(g){gsize(g);
+      if(FINE&&!REDUCE){g.c.addEventListener('pointerenter',function(){g.hot=1;kickBeat();});g.c.addEventListener('pointerleave',function(){g.hot=0;});}});
+
+    // 2 · the trail: wherever the pointer passes over the section, tiles pop up in Fungii colours, turn over and fade
+    var cv=document.createElement('canvas');cv.className='tiles';cv.setAttribute('aria-hidden','true');sec.insertBefore(cv,sec.firstChild);
+    var tx=cv.getContext('2d'),T={w:0,h:0,top:0},S=14,live={},nlive=0,last=null;
+    var PAL=['#0096E8','#0096E8','#0096E8','#FF55BB','#2BD1B0','#FF4F33','#6EE8FF','#F2FFA0'];
+    var tsize=function(){T.w=sec.clientWidth;T.h=sec.clientHeight;cv.width=Math.round(T.w*DPR);cv.height=Math.round(T.h*DPR);
+      T.top=sec.getBoundingClientRect().top+scrollY;live={};nlive=0;};
+    var put=function(i,j,c){var key=i+','+j;if(!live[key])nlive++;
+      live[key]={i:i,j:j,t:Math.floor(Math.random()*8),c:c,age:0,life:900+Math.random()*900,flip:250+Math.random()*400};};
+    var drop2=function(px,py){var i=Math.floor(px/S),j=Math.floor(py/S),c=PAL[Math.floor(Math.random()*PAL.length)];
+      put(i,j,c);for(var d=0;d<4;d++)if(Math.random()<.45)put(i+Math.round((Math.random()-.5)*4),j+Math.round((Math.random()-.5)*4),Math.random()<.6?c:PAL[0]);};
+    if(!REDUCE)sec.addEventListener('pointermove',function(e){var r=sec.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+      if(last){var dx=px-last[0],dy=py-last[1],d=Math.sqrt(dx*dx+dy*dy),st=Math.max(1,Math.floor(d/S));for(var q=1;q<=st;q++)drop2(last[0]+dx*q/st,last[1]+dy*q/st);}
+      else drop2(px,py);last=[px,py];kickBeat();});
+    sec.addEventListener('pointerleave',function(){last=null;});
+
+    var again=function(){G.forEach(gsize);tsize();G.forEach(gdraw);kickBeat();};
     addEventListener('resize',again);addEventListener('load',again);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
-    SUBS.push(function(y,dt){var vh=innerHeight,busy=false;
-      P.forEach(function(p){var top=p.top-y;if(top>vh+50||top+p.h<-50)return;
-        if(!REDUCE){var want=cl((vh-top)/(vh*.6),0,1);if(Math.abs(want-p.on)>.002){p.on+=(want-p.on)*.08;p.dirty=true;busy=true;}
-          var ds=p.st-p.s;if(Math.abs(ds)>.003){p.s+=ds*.15;p.dirty=true;busy=true;}
-          // the flame keeps flickering; a dozen times a second is enough
-          if(p.art==='flame'){busy=true;p.acc+=dt;if(p.acc>80){p.t+=p.acc/1000;p.acc=0;p.dirty=true;}}}
-        if(p.dirty){p.dirty=false;draw(p);}});
+    tsize();G.forEach(gdraw);
+    SUBS.push(function(y,dt){var vh=innerHeight,busy=false,top=T.top-y;if(top>vh||top+T.h<0)return false;
+      G.forEach(function(g){if(REDUCE)return;g.acc+=dt;if(g.acc>(g.hot?60:110)){g.t+=g.acc/1000;g.acc=0;gdraw(g);}});busy=!REDUCE;
+      if(nlive){tx.setTransform(DPR,0,0,DPR,0,0);tx.clearRect(0,0,T.w,T.h);
+        for(var key in live){var o=live[key];o.age+=dt;if(o.age>o.life){delete live[key];nlive--;continue;}
+          if(o.age>o.flip){o.flip+=250+Math.random()*350;o.t=(o.t+1+Math.floor(Math.random()*3))%8;}
+          var a=1-Math.max(0,(o.age-o.life*.6)/(o.life*.4));tx.globalAlpha=a;tile(tx,o.c,o.i*S,o.j*S,S,o.t);}
+        tx.globalAlpha=1;if(!nlive)tx.clearRect(0,0,T.w,T.h);busy=true;}
       return busy;});
     kickBeat();
   })();
