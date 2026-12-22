@@ -405,3 +405,5 @@ body.plon{overflow:hidden}
 .say,.feed,.playg,.studio,.brief{overflow-x:clip}
 .grid>li{will-change:transform}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.th img,.th video{scale:1}}
+/* on a phone the flame and the sword are left out, and the words go back to the left edge */
+@media (max-width:820px){.bio>.glyph{display:none}.bio{padding-left:0}}
