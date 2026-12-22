@@ -251,8 +251,8 @@ html:not(.js) .vgal{position:static;display:grid;grid-template-columns:repeat(4,
 /* the two of us, as drawings made of the letters of our names, over a pixel picture */
 /* the flame and the sword stand in a column of their own on the left; the name and everything under it line up after it */
 .bio{position:relative;padding-left:var(--gut)}.str{--gut:clamp(88px,9.5vw,150px);--gh:calc(clamp(36px,4vw,64px) + clamp(110px,10vw,170px))}
-/* the drawing's top lines up with the top of the name, and it keeps a gap before the words */
-.bio>.glyph{position:absolute;left:-10px;top:calc(var(--gh) * -.24);width:calc(var(--gut) - 6px);height:var(--gh)}
+/* the drawing sits at the middle of the name-and-words block, top to bottom, with a gap before the words */
+.bio>.glyph{position:absolute;left:-10px;top:calc(50% - var(--gh) * .6);width:calc(var(--gut) - 6px);height:var(--gh)}
 /* the tile trail sits behind the words of the section */
 .studio{position:relative}.studio>*{position:relative;z-index:1}.studio>.tiles{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
 

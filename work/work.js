@@ -362,31 +362,51 @@
         if(u>=.64&&u<.71)return a<.3?3:0;
         if(u>=.71&&u<.88)return a<.06?4:0;
         var du=u-.92;return du*du+v*v<.075*.075?3:0;},
-      flame:function(u,v,t){return drop(1-u,v,.3,t,0)||(drop(1-u+.08,v+.2,.13,t,1.7)||drop(1-u+.14,v-.19,.11,t,3.1)?1:0);}};
+      flame:function(u,v,t){return drop(1-u,v,.25,t,0)||(drop(1-u+.1,v+.17,.11,t,1.7)||drop(1-u+.16,v-.16,.1,t,3.1)?1:0);}};
     var drop=function(y,v,R,t,ph){if(y<0||y>1)return 0;var w,k=0;
       if(y<.3)w=R*Math.sqrt(Math.max(0,1-Math.pow((.3-y)/.3,2)));else{k=(y-.3)/.7;w=R*Math.pow(1-k,1.25);}
-      var sway=(.07*Math.sin(k*4.2-t*3.3+ph)+.02*Math.sin(k*11+t*6+ph))*k*(R/.25),a=Math.abs(v-sway);
+      var lean=.36*(1+.25*Math.sin(t*1.3+ph))*Math.pow(k,1.5),
+        sway=lean+(.05*Math.sin(k*4.2-t*3.3+ph)+.02*Math.sin(k*11+t*6+ph))*k*(R/.25),a=Math.abs(v-sway);
       w*=1+.1*Math.sin(y*19-t*8+ph);if(a>=w)return 0;return (a<w*.32&&y>.06&&y<.32)?3:(a<w*.6&&y>.04&&y<.6)?2:1;};
     // which tiles each part is made of, and its colour
     var KIND={flame:[[1,2,3,4,6],[0,0,6,1],[0,0,0]],sword:[[0,1,2,6],[0,0,3],[0,6,2],[0]]};
     var COL={flame:['#FF4F33','#FFB8B0','#F2FFA0'],sword:['#FF55BB','#F2FFA0','#FF55BB','#FF55BB']};
-    var G=$$('canvas.glyph').map(function(c){var a=Math.random()<.5?-1:1;
-      return {c:c,x:c.getContext('2d'),art:c.getAttribute('data-art'),ang:a*(10+Math.random()*16)*Math.PI/180,w:0,h:0,t:Math.random()*9,acc:0,seed:Math.random()*1e3|0,hot:0};});
+    var G=$$('canvas.glyph').map(function(c){
+      return {c:c,x:c.getContext('2d'),art:c.getAttribute('data-art'),w:0,h:0,t:Math.random()*9,acc:0,seed:Math.random()*1e3|0,hot:0,parts:[],pa:null,lt:null};});
     var gsize=function(g){g.w=g.c.clientWidth;g.h=g.c.clientHeight;g.c.width=Math.round(g.w*DPR);g.c.height=Math.round(g.h*DPR);};
+    var ease=function(q){return q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;};
+    // the sword's stroke: draw back slowly, hold, cut down toward the name, rest; angle in radians, + is the tip toward the name
+    var slash=function(t){var p=(t/2.8)%1,BACK=-.28,REST=.42;
+      if(p<.4)return REST+(BACK-REST)*ease(p/.4);
+      if(p<.52)return BACK+.015*Math.sin(t*40);
+      if(p<.62){var q=(p-.52)/.1;return BACK+(REST+.1-BACK)*(1-Math.pow(1-q,3));}
+      return REST+.1*Math.max(0,1-(p-.62)/.12);};
     var gdraw=function(g){var x=g.x,f=SHAPE[g.art];if(!f||!g.w)return;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,g.w,g.h);
-      // the canvas is wider than the drawing, so tiles have room to burst out round it
-      var s=TS,n=Math.ceil(g.w/s),rows=Math.ceil(g.h/s),co=Math.cos(-g.ang),si=Math.sin(-g.ang),L=Math.min(g.h*.66,g.w*1.15),k=0,tick=Math.floor(g.t*(g.hot?9:2.2)),
+      var sw=g.art==='sword',s=TS,n=Math.ceil(g.w/s),rows=Math.ceil(g.h/s),L=Math.min(g.h*.66,g.w*1.15),k=0,tick=Math.floor(g.t*(g.hot?9:2.2)),
         tk2=Math.floor(g.t*(g.hot?7:3)),pc=COL[g.art],grid=[];
-      var at=function(i,j){var X=(i+.5)*s-g.w/2,Y=(j+.5)*s-g.h*.6,lx=X*co-Y*si,ly=X*si+Y*co;return f(ly/L+.5,lx/L*1.25,g.t);};
+      // the flame stands upright; the sword turns on its grip
+      var ang=sw?slash(g.t):0,pu=sw?.8:.5,px=g.w*(sw?.42:.34),py=g.h*.6+(pu-.5)*L,co=Math.cos(-ang),si=Math.sin(-ang);
+      var at=function(i,j){var X=(i+.5)*s-px,Y=(j+.5)*s-py,lx=X*co-Y*si,ly=X*si+Y*co;return f(ly/L+pu,lx/L*1.25,g.t);};
       for(var j=0;j<rows;j++)for(var i=0;i<n;i++)grid.push(at(i,j));
       var inside=function(i,j){return i>=0&&j>=0&&i<n&&j<rows&&grid[j*n+i];};
+      var shift=Math.floor(g.t*6);
       for(j=0;j<rows;j++)for(i=0;i<n;i++,k++){var z=grid[k],h=((i*73856093)^(j*19349663)^(g.seed*83492791)^tick*(k%5===0?1:0))>>>0;
         if(z){var ks=KIND[g.art][z-1];tile(x,pc[z-1],i*s,j*s,s,ks[h%ks.length]);continue;}
-        // the burst: coloured tiles scattered round the shape, thinner the further out, re-dealt as it shimmers
-        // only out to the sides and upward, never down over the words under the name
-        var d=0;for(var r=1;r<=5&&!d;r++)if(inside(i+r,j)||inside(i-r,j)||inside(i,j+r)||inside(i+r,j+r)||inside(i-r,j+r))d=r;
-        if(!d)continue;var h2=((i*2654435761)^(j*40503)^(g.seed*97)^(tk2*668265263))>>>0;
-        if((h2%1000)/1000<.62/(d*d*.55+.45))tile(x,pc[h2%pc.length],i*s,j*s,s,[0,1,2,3,6,7][(h2>>>10)%6]);}};
+        if(sw)continue;
+        // the flame's sparks go one way only, blown toward the name: to the right and a little up, drifting as they go
+        var d=0;for(var r=1;r<=9&&!d;r++)if(inside(i-r,j)||inside(i-r,j+Math.ceil(r*.45))||(r<3&&inside(i,j+r)))d=r;
+        if(!d)continue;var h2=(((i-shift)*2654435761)^(j*40503)^(g.seed*97))>>>0;
+        if((h2%1000)/1000<.42*Math.exp(-(d-1)*.24))tile(x,pc[h2%pc.length],i*s,j*s,s,[0,1,2,3,6,7][(h2>>>10)%6]);}
+      if(!sw)return;
+      // the sword's sparks: thrown off the blade while it cuts, flying the way the cut goes
+      var dt=g.lt===null?0:Math.min(.1,g.t-g.lt),w=g.pa===null||!dt?0:(ang-g.pa)/dt;g.lt=g.t;g.pa=ang;
+      if(w>2.5&&!REDUCE)for(var m=0;m<7;m++){var uu=Math.random()*.6,lx0=(Math.random()-.5)*.1*L,ly0=(uu-pu)*L,
+          X0=px+lx0*co+ly0*si,Y0=py-lx0*si+ly0*co,sp=.55+Math.random()*.5;
+        g.parts.push({x:X0,y:Y0,vx:-(Y0-py)*w*sp+(Math.random()-.5)*30,vy:(X0-px)*w*sp+(Math.random()-.5)*30,age:0,life:.35+Math.random()*.35,
+          c:pc[Math.random()<.5?0:1],t:[0,1,2,3,6,7][Math.floor(Math.random()*6)]});}
+      g.parts=g.parts.filter(function(o){o.age+=dt;if(o.age>o.life)return false;o.x+=o.vx*dt;o.y+=o.vy*dt;o.vx*=1-2.5*dt;o.vy=o.vy*(1-2.5*dt)+60*dt;
+        x.globalAlpha=1-Math.max(0,(o.age-o.life*.5)/(o.life*.5));tile(x,o.c,Math.round(o.x/s)*s,Math.round(o.y/s)*s,s,o.t);return true;});
+      x.globalAlpha=1;};
     G.forEach(function(g){gsize(g);
       if(FINE&&!REDUCE){g.c.addEventListener('pointerenter',function(){g.hot=1;kickBeat();});g.c.addEventListener('pointerleave',function(){g.hot=0;});}});
 
@@ -411,7 +431,7 @@
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
     tsize();G.forEach(gdraw);
     SUBS.push(function(y,dt){var vh=innerHeight,busy=false,top=T.top-y;if(top>vh||top+T.h<0)return false;
-      G.forEach(function(g){if(REDUCE)return;g.acc+=dt;if(g.acc>(g.hot?60:110)){g.t+=g.acc/1000;g.acc=0;gdraw(g);}});busy=!REDUCE;
+      G.forEach(function(g){if(REDUCE)return;g.acc+=dt;if(g.acc>(g.art==='sword'?33:g.hot?60:90)){g.t+=g.acc/1000;g.acc=0;gdraw(g);}});busy=!REDUCE;
       if(nlive){tx.setTransform(DPR,0,0,DPR,0,0);tx.clearRect(0,0,T.w,T.h);
         for(var key in live){var o=live[key];o.age+=dt;if(o.age>o.life){delete live[key];nlive--;continue;}
           if(o.age>o.flip){o.flip+=140+Math.random()*200;o.t=(o.t+1+Math.floor(Math.random()*3))%8;}
