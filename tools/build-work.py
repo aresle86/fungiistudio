@@ -265,7 +265,7 @@ def index_page(D):
     does = (f'<section class="does" aria-label="What Fungii does"><p class="k">What we do</p>'
             f'<p class="sr">{E(", ".join(used))}</p>'
             + row(used[:half], -1) + row(used[half:], 1) + '</section>') if used else ''
-    bio = lambda b, who: (f'<article class="bio"><h3><canvas class="glyph" data-art="{who}" role="img" aria-label="A {who}, drawn in tiles"></canvas>{E(b["name"].title())}<span>{E(b["role"])}</span></h3><p class="q">{E(b["quote"])}</p>'
+    bio = lambda b, who: (f'<article class="bio"><canvas class="glyph" data-art="{who}" role="img" aria-label="A {who}, drawn in tiles"></canvas><h3>{E(b["name"].title())}<span>{E(b["role"])}</span></h3><p class="q">{E(b["quote"])}</p>'
                      f'<ul>{"".join("<li>%s</li>" % E(x) for x in b["points"])}</ul></article>')
     wa = re.sub(r'\D', '', c['whatsapp'])
     desc = 'Fungii is a two-person AI film studio in Saigon. Every film we have made, newest first: client work, originals and experiments.'

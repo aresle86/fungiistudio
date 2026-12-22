@@ -343,7 +343,7 @@
   // They draw Ares's flame and Nou's sword in front of the names, and trail after the pointer across the section.
   (function(){
     var sec=document.querySelector('.studio');if(!sec)return;
-    var DPR=Math.min(2,window.devicePixelRatio||1),INK='#0E0E0E';
+    var DPR=Math.min(2,window.devicePixelRatio||1),INK='#0E0E0E',TS=6;  // one tile size for the flame, the sword and the trail
     var tile=function(x,c,X,Y,s,t){var h=s/2,cx=X+h,cy=Y+h;c&&(x.fillStyle=c,x.strokeStyle=c);x.lineWidth=Math.max(1,s/8);
       switch(t){
         case 0:x.fillRect(X,Y,s,s);break;
@@ -375,9 +375,9 @@
     var gsize=function(g){g.w=g.c.clientWidth;g.h=g.c.clientHeight;g.c.width=Math.round(g.w*DPR);g.c.height=Math.round(g.h*DPR);};
     var gdraw=function(g){var x=g.x,f=SHAPE[g.art];if(!f||!g.w)return;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,g.w,g.h);
       // the canvas is wider than the drawing, so tiles have room to burst out round it
-      var n=30,s=g.w/n,rows=Math.ceil(g.h/s),co=Math.cos(-g.ang),si=Math.sin(-g.ang),L=g.h*.55,k=0,tick=Math.floor(g.t*(g.hot?9:2.2)),
+      var s=TS,n=Math.ceil(g.w/s),rows=Math.ceil(g.h/s),co=Math.cos(-g.ang),si=Math.sin(-g.ang),L=Math.min(g.h*.66,g.w*1.15),k=0,tick=Math.floor(g.t*(g.hot?9:2.2)),
         tk2=Math.floor(g.t*(g.hot?7:3)),pc=COL[g.art],grid=[];
-      var at=function(i,j){var X=(i+.5)*s-g.w/2,Y=(j+.5)*s-g.h/2,lx=X*co-Y*si,ly=X*si+Y*co;return f(ly/L+.5,lx/L*1.25,g.t);};
+      var at=function(i,j){var X=(i+.5)*s-g.w/2,Y=(j+.5)*s-g.h*.6,lx=X*co-Y*si,ly=X*si+Y*co;return f(ly/L+.5,lx/L*1.25,g.t);};
       for(var j=0;j<rows;j++)for(var i=0;i<n;i++)grid.push(at(i,j));
       var inside=function(i,j){return i>=0&&j>=0&&i<n&&j<rows&&grid[j*n+i];};
       for(j=0;j<rows;j++)for(i=0;i<n;i++,k++){var z=grid[k],h=((i*73856093)^(j*19349663)^(g.seed*83492791)^tick*(k%5===0?1:0))>>>0;
@@ -392,7 +392,7 @@
 
     // 2 · the trail: wherever the pointer passes over the section, tiles pop up in Fungii colours, turn over and fade
     var cv=document.createElement('canvas');cv.className='tiles';cv.setAttribute('aria-hidden','true');sec.insertBefore(cv,sec.firstChild);
-    var tx=cv.getContext('2d'),T={w:0,h:0,top:0},S=9,live={},nlive=0,last=null;
+    var tx=cv.getContext('2d'),T={w:0,h:0,top:0},S=TS,live={},nlive=0,last=null;
     // only the colours of the flame and the sword, so the trail stays in the same key
     var PAL=['#FF55BB','#FF55BB','#FF4F33','#FF4F33','#FFB8B0','#F2FFA0'];
     var tsize=function(){T.w=sec.clientWidth;T.h=sec.clientHeight;cv.width=Math.round(T.w*DPR);cv.height=Math.round(T.h*DPR);
