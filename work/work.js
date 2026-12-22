@@ -393,7 +393,8 @@
     // 2 · the trail: wherever the pointer passes over the section, tiles pop up in Fungii colours, turn over and fade
     var cv=document.createElement('canvas');cv.className='tiles';cv.setAttribute('aria-hidden','true');sec.insertBefore(cv,sec.firstChild);
     var tx=cv.getContext('2d'),T={w:0,h:0,top:0},S=9,live={},nlive=0,last=null;
-    var PAL=['#0096E8','#0096E8','#0096E8','#FF55BB','#2BD1B0','#FF4F33','#6EE8FF','#F2FFA0'];
+    // only the colours of the flame and the sword, so the trail stays in the same key
+    var PAL=['#FF55BB','#FF55BB','#FF4F33','#FF4F33','#FFB8B0','#F2FFA0'];
     var tsize=function(){T.w=sec.clientWidth;T.h=sec.clientHeight;cv.width=Math.round(T.w*DPR);cv.height=Math.round(T.h*DPR);
       T.top=sec.getBoundingClientRect().top+scrollY;live={};nlive=0;};
     var put=function(i,j,c){var key=i+','+j;if(!live[key])nlive++;
