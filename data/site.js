@@ -86,7 +86,7 @@ window.FUNGII = /*DATA*/{
    "year": "2026",
    "format": "AI short film · 16:9 · 1:24",
    "line": "Our journey through imagination is finally complete.",
-   "desc": "A test of how much control 3D blocking gives us over setting and shot timing. We picked the most complex, hardest-to-read sequences, the ones that needed razor-tight timing, and pushed them all the way: a burning cockpit, a folding city, a train that ends up in orbit.",
+   "desc": "A test of how much control 3D blocking gives us over setting and shot timing. We picked the most complex, hardest-to-read sequences, the ones that needed razor-tight timing, and pushed them all the way: a burning cockpit, a folding city, a ship flying through outer space, a train that ends up in orbit.",
    "tags": [
     "Idea",
     "Direction",
