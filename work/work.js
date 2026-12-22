@@ -383,7 +383,8 @@
       for(j=0;j<rows;j++)for(i=0;i<n;i++,k++){var z=grid[k],h=((i*73856093)^(j*19349663)^(g.seed*83492791)^tick*(k%5===0?1:0))>>>0;
         if(z){var ks=KIND[g.art][z-1];tile(x,pc[z-1],i*s,j*s,s,ks[h%ks.length]);continue;}
         // the burst: coloured tiles scattered round the shape, thinner the further out, re-dealt as it shimmers
-        var d=0;for(var r=1;r<=5&&!d;r++)if(inside(i+r,j)||inside(i-r,j)||inside(i,j+r)||inside(i,j-r)||inside(i+r,j+r)||inside(i-r,j-r)||inside(i+r,j-r)||inside(i-r,j+r))d=r;
+        // only out to the sides and upward, never down over the words under the name
+        var d=0;for(var r=1;r<=5&&!d;r++)if(inside(i+r,j)||inside(i-r,j)||inside(i,j+r)||inside(i+r,j+r)||inside(i-r,j+r))d=r;
         if(!d)continue;var h2=((i*2654435761)^(j*40503)^(g.seed*97)^(tk2*668265263))>>>0;
         if((h2%1000)/1000<.62/(d*d*.55+.45))tile(x,pc[h2%pc.length],i*s,j*s,s,[0,1,2,3,6,7][(h2>>>10)%6]);}};
     G.forEach(function(g){gsize(g);
