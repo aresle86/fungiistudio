@@ -132,7 +132,7 @@ def head(title, desc, url, image, extra='', cls=''):
 <meta name="description" content="{E(desc)}"><meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="{E(url)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{E(url)}"><meta property="og:image" content="{E(image)}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{E(url)}"><meta property="og:image" content="{E(image)}">{'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if '/media/share/' in image else ''}<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Fungii Studio · new work" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -269,7 +269,7 @@ def index_page(D):
                      f'<ul>{"".join("<li>%s</li>" % E(x) for x in b["points"])}</ul></article>')
     wa = re.sub(r'\D', '', c['whatsapp'])
     desc = 'Fungii is a two-person AI film studio in Saigon. Every film we have made, newest first: client work, originals and experiments.'
-    s = head('Fungii Studio · AI film, properly directed', desc, SITE + '/work/', SITE + '/og.jpg', cls='home')
+    s = head('Fungii Studio · AI film, properly directed', desc, SITE + '/work/', SITE + '/media/share/home.jpg', cls='home')
     s += topbar('', '')
     s += f"""<main id="main">
 <section class="roll" data-tone="dark" aria-label="Latest films">
@@ -317,11 +317,17 @@ def index_page(D):
     return s + foot(D)
 
 
+def share_image(it):
+    # the picture shown when the link is shared: a wide card (tools/share/make.py) if there is one, else the poster
+    card = 'media/share/' + it['id'] + '.jpg'
+    return card if os.path.exists(os.path.join(ROOT, card)) else it['poster']
+
+
 def job_page(D, it, prev, nxt):
     v = bool(it.get('vertical'))
     body, draft = story(it['id'])
     url = SITE + '/work/' + it['id'] + '.html'
-    s = head(f'{it["title"]} · Fungii Studio', it.get('line') or it.get('desc', ''), url, SITE + '/' + it['poster'], cls='film')
+    s = head(f'{it["title"]} · Fungii Studio', it.get('line') or it.get('desc', ''), url, SITE + '/' + share_image(it), cls='film')
     s += topbar('work')
     yid = yt_id(it.get('youtube'))
     dur = (it.get('format') or '').split('·')[-1].strip()

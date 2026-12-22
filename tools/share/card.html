@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8">
+<!-- The pictures shown when a link is shared (1200x630). Rendered by tools/share/make.py; not a page of the site.
+     One look for all: the film fills the frame, white logo, white title at the bottom left. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=Share+Tech+Mono&display=block">
+<style>
+*{box-sizing:border-box;margin:0}html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;font-family:Archivo,sans-serif;background:#000;color:#fff}
+.logo{position:absolute;left:56px;top:46px;width:128px;filter:brightness(0) invert(1)}
+h1{position:absolute;left:52px;bottom:48px;font-weight:900;font-stretch:112%;letter-spacing:-.045em;line-height:.9}
+.sh{position:absolute;inset:0}
+.home .bg{position:absolute;width:1200px;left:0;top:-22px}
+.home .sh{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.35) 40%,rgba(0,0,0,0) 62%)}
+.home h1{font-size:94px}.home h1>span{display:block;white-space:nowrap}
+.prop{display:flex!important;align-items:baseline;letter-spacing:-.02em;margin:-2px 0 8px}
+.si{font-family:"Instrument Serif";font-style:italic;font-weight:400}.px{font-family:Silkscreen;font-weight:400}.pxb{font-family:Silkscreen;font-weight:700}
+.gw{font-weight:900;font-stretch:125%}.gc{font-weight:200;font-stretch:62%}.mo{font-family:"Share Tech Mono";font-weight:400}
+/* a vertical film: its whole poster on the right, and its left edge carried on, soft and dark, across the rest */
+.film .bg{position:absolute;left:-40px;top:0;width:9600px;height:630px;filter:blur(26px)}
+.film .sh{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.6) 50%,rgba(0,0,0,.42) 68%,rgba(0,0,0,0) 84%)}
+.film .ph{position:absolute;right:0;top:0;height:630px;width:354px;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 90px)}
+.film h1{width:760px;bottom:92px;text-transform:uppercase;line-height:.92;text-wrap:balance}
+.film h1.vn{line-height:1.1}
+.film p{position:absolute;left:56px;bottom:48px;font-size:25px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+</style><body><script>
+var q=new URLSearchParams(location.search),B=document.body,esc=function(s){var d=document.createElement('i');d.textContent=s;return d.innerHTML;};
+var img='../../'+q.get('img'),logo='<img class="logo" src="../../work/logo.svg">';
+if(q.get('k')==='home'){B.className='home';
+  var P=['si','px','gw','si','mo','gc','pxb','si'],Z=[1.12,.8,1,1.1,.92,1.05,.8,1.12];
+  B.innerHTML='<img class="bg" src="'+img+'"><div class="sh"></div>'+logo+'<h1><span>AI film.</span><span class="prop">'+
+    'Properly'.split('').map(function(c,i){return '<b class="'+P[i]+'" style="font-size:'+Z[i]+'em">'+c+'</b>';}).join('')+'</span><span>directed.</span></h1>';
+}else{B.className='film';var t=q.get('t');
+  B.innerHTML='<img class="bg" src="'+img+'"><img class="ph" src="'+img+'"><div class="sh"></div>'+logo+'<h1>'+esc(t)+'</h1><p>'+esc(q.get('m'))+'</p>';
+  var h=B.querySelector('h1');if(/[À-ỹ]/.test(t.replace('’','')))h.classList.add('vn');
+  document.fonts.load('900 90px Archivo',t).then(function(){return document.fonts.ready;}).then(function(){var s=140;do{h.style.fontSize=s+'px';s-=2;}while(s>40&&(h.scrollWidth>760||h.offsetHeight>340));});
+}
+</script>
