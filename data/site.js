@@ -144,8 +144,8 @@ window.FUNGII = /*DATA*/{
    "id": "mientay",
    "date": "2026-10-02",
    "added": "2026-10-02",
-   "title": "Miền Tây Morning Run",
-   "short": "Miền Tây Morning Run",
+   "title": "Mekong Delta Morning Run",
+   "short": "Mekong Delta Morning Run",
    "client": "Fungii original",
    "year": "2026",
    "format": "AI short film · 16:9 · 1:06",
@@ -156,7 +156,7 @@ window.FUNGII = /*DATA*/{
     "Direction",
     "AI generation"
    ],
-   "youtube": "https://youtu.be/gCXsMaFxA1Q",
+   "youtube": "https://youtu.be/kcDxsCBXkqA",
    "loop": "media/mientay-loop.mp4",
    "poster": "media/mientay.jpg",
    "vertical": false
