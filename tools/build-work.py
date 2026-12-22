@@ -114,7 +114,7 @@ def story(id_):
 # ---------- page parts ----------
 # v2 (Dec 2026): the readable site is a full site of its own, set like an editorial studio site:
 # a scroll-through "film roll" with huge type, a work feed, what we do, playground, studio, contact, a black footer.
-FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=Share+Tech+Mono&family=Shrikhand&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=Tiny5&family=Share+Tech+Mono&family=Shrikhand&display=swap'
 # the same mix as the 3D studio: a wide black grotesk, an italic serif, a pixel face and a mono, one letter at a time in 'Properly'
 PROP = ['si', 'px', 'gw', 'si', 'mo', 'gc', 'pxb', 'si']
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
@@ -219,7 +219,47 @@ def index_page(D):
         return (f'<a class="pcard" href="../{E(p.get("site", ""))}"><span class="th{" logo" if logo else ""}"><img src="../{E(im)}" alt="" loading="lazy"></span>'
                 f'<h3>{E(p["name"].title() if p["name"].isupper() and len(p["name"]) > 6 else p["name"])}</h3><p>{E(p.get("about") or p.get("line", ""))}</p>'
                 f'<span class="tags">{"".join("<span>%s</span>" % E(t) for t in p.get("tags", []))}</span></a>')
-    play = ''.join(pcard(p) for p in D['play'])
+    # the playground: each thing we built gets a room of its own, shown the way it is used
+    # (a product concept as a wall of its pictures, a tool you can try right here, a game in its cartridge)
+    P = {p['id']: p for p in D['play']}
+    nP = len(D['play'])
+    rk = lambda k, p: f'<p class="rk"><b>{k:02d} / {nP:02d}</b>{" · ".join(E(t) for t in p.get("tags", []))}</p>'
+    rtx = lambda p: f'<p class="rln">{E(p.get("line", ""))}</p><p class="ra">{E(p.get("about", ""))}</p>'
+    def room_vivera(k, p):
+        cards = []
+        for n, f in enumerate(['front', 'bloom.mp4', 'viridian', 'him', 'macro.mp4', 'flower', 'frame-macro', 'face.mp4', 'muse', 'glow', 'lily', 'cd-fungi']):
+            if f.endswith('.mp4'):
+                b = f[:-4]
+                inner = f'<video src="../vivera/media/{b}.mp4" poster="../vivera/media/{b}.jpg" muted loop playsinline preload="none"></video>'
+            else:
+                inner = f'<img src="../media/play/vivera-{f}.jpg" alt="" loading="lazy">'
+            cards.append(f'<li class="vc{" v" if f.endswith(".mp4") else ""}"><span class="vci">{inner}</span><i>{n + 1:02d}</i></li>')
+        yt = p.get('youtube')
+        return (f'<article class="room rv" data-room="vivera">{rk(k, p)}<div class="rhd"><h3 class="rvn">{E(p["name"])}</h3>'
+                f'<div class="rtx">{rtx(p)}<div class="rbt"><a class="pill" href="../{E(p.get("site", ""))}">Visit the VIVERA site</a>'
+                + (f'<a class="pill pl2" href="{E(yt)}" target="_blank" rel="noopener">Watch the film</a>' if yt else '')
+                + f'</div><p class="rnote">{E(p.get("note", ""))}</p></div></div>'
+                f'<div class="vstrip"><ol class="vrail">{"".join(cards)}</ol></div></article>')
+    def room_shotlab(k, p):
+        sz = [('ws', 'Wide'), ('ms', 'Medium'), ('cu', 'Close-up'), ('ecu', 'Extreme close-up')]
+        mv = [('static', 'Static'), ('push', 'Push in'), ('pan', 'Pan'), ('tilt', 'Tilt up')]
+        btn = lambda g, xs, on: ''.join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if v == on else "false"}">{E(t)}</button>' for v, t in xs)
+        return (f'<article class="room rs" data-room="shotlab" data-tone="light">{rk(k, p)}<div class="rsg">'
+                f'<div class="rtx"><h3 class="rsn"><img src="../{E(p.get("backLogo", ""))}" alt="{E(p["name"])}" width="718" height="101"></h3>{rtx(p)}'
+                f'<div class="rbt"><a class="pill" href="../{E(p.get("site", ""))}">Open Shot Lab</a></div><p class="rnote">{E(p.get("note", ""))}</p></div>'
+                f'<div class="vf"><div class="vfw"><div class="vfi" data-size="ms"><img src="../media/mientay.jpg" alt="A still from Miền Tây Morning Run, framed by the controls below" loading="lazy" width="1920" height="1080"></div>'
+                f'<span class="vfg" aria-hidden="true"></span><span class="rec" aria-hidden="true">REC</span><span class="vfr" aria-live="polite">MS · 35mm</span></div>'
+                f'<div class="vfk"><p class="k">Shot size</p><div class="kb" data-g="size">{btn("size", sz, "ms")}</div>'
+                f'<p class="k">Camera move</p><div class="kb" data-g="move">{btn("move", mv, "static")}</div></div>'
+                f'<p class="vfo"><span class="k">Camera block</span><code>Medium shot, 35mm lens, locked-off camera.</code></p></div></div></article>')
+    def room_mietvuon(k, p):
+        return (f'<article class="room rm" data-room="mietvuon" data-tone="light">{rk(k, p)}<div class="rmg">'
+                f'<a class="cart" href="../{E(p.get("site", ""))}" aria-label="Play {E(p["name"])}"><span class="cscr"><img src="../{E(p.get("backdrop", ""))}" alt="" loading="lazy" width="880" height="1100">'
+                f'<span class="press">Press start</span></span><span class="pad" aria-hidden="true"><i></i><b></b><b></b></span></a>'
+                f'<div class="rtx"><h3 class="rmn">{E(p["name"])}</h3>{rtx(p)}'
+                f'<div class="rbt"><a class="pill" href="../{E(p.get("site", ""))}">Play now</a></div><p class="rnote">{E(p.get("note", ""))}</p></div></div></article>')
+    rooms = {'vivera': room_vivera, 'shotlab': room_shotlab, 'mietvuon': room_mietvuon}
+    play = ''.join((rooms.get(p['id']) or (lambda k, q: pcard(q)))(k + 1, p) for k, p in enumerate(D['play']))
     # what Fungii does: the services in data/site.js "services", as two lines of big type that slide past each other with the scroll
     used = D.get('services') or []
     half = (len(used) + 1) // 2
@@ -228,7 +268,7 @@ def index_page(D):
     does = (f'<section class="does" aria-label="What Fungii does"><p class="k">What we do</p>'
             f'<p class="sr">{E(", ".join(used))}</p>'
             + row(used[:half], -1) + row(used[half:], 1) + '</section>') if used else ''
-    bio = lambda b: (f'<article class="bio"><h3>{E(b["name"].title())}<span>{E(b["role"])}</span></h3><p class="q">{E(b["quote"])}</p>'
+    bio = lambda b, who: (f'<article class="bio"><canvas class="glyph" data-art="{who}" data-name="{E(b["name"])}" role="img" aria-label="{E(b["name"].title())}, drawn as a {who} made of the letters of the name"></canvas><p class="gcap" aria-hidden="true"></p><h3>{E(b["name"].title())}<span>{E(b["role"])}</span></h3><p class="q">{E(b["quote"])}</p>'
                      f'<ul>{"".join("<li>%s</li>" % E(x) for x in b["points"])}</ul></article>')
     wa = re.sub(r'\D', '', c['whatsapp'])
     desc = 'Fungii is a two-person AI film studio in Saigon. Every film we have made, newest first: client work, originals and experiments.'
@@ -247,7 +287,7 @@ def index_page(D):
 </section>
 <section class="say" aria-label="About Fungii">
  <h1 class="sayh" data-rv="lines"><span class="w1">AI film.</span><span class="w3 prop">{''.join('<span class="%s m%d">%s</span>' % (PROP[k % 8], k % 8, E(ch)) for k, ch in enumerate('Properly'))}</span><span class="w4">directed.</span></h1>
- <div class="sayp"><p>A two-person AI film studio in Saigon. Every film we have made, newest first.</p><a class="pill" href="#studio">Studio</a><p class="fresh" hidden></p></div>
+ <div class="sayp"><p>A two-person AI film studio in Saigon. Welcome to our imaginary world.</p><a class="pill" href="#studio">Get to know us</a><p class="fresh" hidden></p></div>
 </section>
 <section class="feed" id="work">
  <div class="fbar"><h2 data-rv>Work <span class="cnt">{len(W)} films</span></h2><div class="chips" role="group" aria-label="Show">
@@ -259,11 +299,11 @@ def index_page(D):
 {does}
 <section class="playg" data-tone="dark" id="playground">
  <h2 data-rv="lines"><span>Playground</span><span class="sub">Things we build for fun, free to use</span></h2>
- <div class="prow">{play}</div>
+ <div class="rooms">{play}</div>
 </section>
 <section class="studio" id="studio">
  <div class="stl"><h2 data-rv="lines"><span>Two heads.</span> <span>One studio.</span></h2><p>{E(st['title'])}</p></div>
- <div class="str">{bio(st['ares'])}{bio(st['nou'])}</div>
+ <div class="str">{bio(st['ares'], 'flame')}{bio(st['nou'], 'sword')}</div>
 </section>
 <section class="brief" id="contact">
  <h2 class="gab" data-rv><span>{E(c['title'][0])}</span> <span class="si">{E(c['title'][1])}</span> <span class="px2">{E(c['title'][2])}</span></h2>

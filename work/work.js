@@ -118,8 +118,9 @@
     var measure=function(){var W=list.clientWidth||innerWidth;items.forEach(function(li,k){var t=li.style.transform;li.style.transform='none';li.style.fontSize='';
         if(k===0){H=li.offsetHeight;B=parseFloat(getComputedStyle(li).fontSize)||0;}fitK[k]=Math.min(1,W/Math.max(1,li.scrollWidth));li.style.transform=t;
         if(B)li.style.fontSize=(B*fitK[k]).toFixed(2)+'px';});};
-    // every name stays full size; the one crossing the middle line is the film on screen
-    var size=function(){return 1;};
+    // names still to come stay full size; once a film has gone by, its name settles at a smaller size above
+    // (set as a real font size each frame, never scaled as a picture, so the type stays sharp)
+    var SMALL=.42,size=function(d){return d>=0?1:Math.max(SMALL,1+d*(1-SMALL));};
     var now=function(i){if(i===on)return;var was=on;on=i;
       slides.forEach(function(s,k){var v=s.querySelector('video');if(v&&k!==i&&k!==i+1)v.pause();});
       var v=vid(i);if(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
@@ -141,7 +142,7 @@
       var b=Math.floor(p),Y=[],S=[];for(var k=0;k<N;k++)S[k]=size(k-p);
       var F2=function(k){return S[k]*(fitK[k]||1)*H;};
       if(b<N){Y[b]=-(p-b)*F2(b);for(k=b+1;k<N;k++)Y[k]=Y[k-1]+F2(k-1);for(k=b-1;k>=0;k--)Y[k]=Y[k+1]-F2(k);}
-      items.forEach(function(li,k){li.style.transform='translate3d(0,'+Y[k].toFixed(1)+'px,0)';});
+      items.forEach(function(li,k){if(B)li.style.fontSize=(B*(fitK[k]||1)*S[k]).toFixed(2)+'px';li.style.transform='translate3d(0,'+Y[k].toFixed(1)+'px,0)';});
       if(bar)bar.style.width=(N>1?p/(N-1)*100:100).toFixed(2)+'%';
       now(clamp(Math.round(p),0,N-1));};
     // where the roll sits on the page is read once (and again on resize), never while scrolling
@@ -178,7 +179,7 @@
     var MO={last:null,v:0},drift=[],cells=[],ths=[],rows=[];
     var collect=function(){var y0=scrollY;drift=[];
       $$('[data-rv="lines"]').forEach(function(h){var k=0;$$(':scope > span',h).forEach(function(c){if(c.classList.contains('sub'))return;
-        if(getComputedStyle(c).display==='inline')c.style.display='block';drift.push({el:c,dir:k%2?1:-1,k:k++});});});
+        if(getComputedStyle(c).display==='inline')c.style.display='block';drift.push({el:c,dir:k%2?1:-1,k:k,say:!!c.closest('.sayh'),A:k===1?.08:.11});k++;});});
       $$('h2[data-rv]:not([data-rv="lines"])').forEach(function(h){drift.push({el:h,dir:-1,k:0});});
       // each line may only drift into the room it has, so nothing is ever cut at the edge of the page
       var cap=innerWidth*.06;drift.forEach(function(d){d.el.style.transform='';d.el.style.willChange='transform';});
@@ -196,6 +197,8 @@
     SUBS.push(function(y,dt){var vh=innerHeight,dv=MO.last===null?0:y-MO.last;MO.last=y;
       MO.v+=(cl(dv*16.7/dt,-80,80)-MO.v)*.18;if(Math.abs(MO.v)<.03)MO.v=0;var v=MO.v;
       drift.forEach(function(d){var top=d.top-y;if(top+d.h<-120||top>vh+120)return;var p=cl((top+d.h/2-vh/2)/vh,-1,1),q=d.dir*p,x=q>0?q*d.R:q*d.L;
+        // 'AI film. Properly directed.' slides further and both ways, lines against each other, even past the edge of the page
+        if(d.say)x=-q*d.A*innerWidth;
         d.el.style.transform='translate3d('+x.toFixed(1)+'px,'+cl(v*d.k*.7,-36,36).toFixed(1)+'px,0)';});
       cells.forEach(function(c){if(!c.k)return;var ty=Math.round(cl(v*c.k*.9,-60,60)*2)/2;if(ty===c.y)return;c.y=ty;
         c.el.style.transform=ty?'translate3d(0,'+ty+'px,0)':'';});
@@ -289,4 +292,117 @@
       var host=a.closest('[data-id]'),id=a.getAttribute('data-id')||(host&&host.getAttribute('data-id'));if(!id||!byId[id])return;
       e.preventDefault();e.stopPropagation();open(id);},true);
   }
+
+  // ---------- the playground rooms ----------
+  // VIVERA: the wall of pictures slides sideways with the page (on the shared beat), each card leans toward the pointer,
+  // and the loops only play while they are on screen
+  (function(){
+    var room=document.querySelector('.rv'),rail=room&&room.querySelector('.vrail');if(!rail)return;
+    var M={top:0,h:0,span:0,last:null};
+    var measure=function(){var r=room.getBoundingClientRect();M.top=r.top+scrollY;M.h=r.height;M.span=Math.max(0,rail.scrollWidth-innerWidth+40);M.last=null;};
+    measure();addEventListener('resize',function(){measure();kickBeat();});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();kickBeat();});
+    $$('img',rail).forEach(function(im){if(!im.complete)im.addEventListener('load',function(){measure();},{once:true});});
+    if(!REDUCE)SUBS.push(function(y){var vh=innerHeight,top=M.top-y;if(top>vh||top+M.h<0)return false;
+      var p=cl((vh-top)/(vh+M.h),0,1),x=-(p*M.span);if(M.last!==null&&Math.abs(M.last-x)<.2)return false;M.last=x;
+      rail.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';return false;});
+    if(FINE&&!REDUCE)$$('.vc',rail).forEach(function(c){
+      c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;
+        c.style.transform='rotateY('+(a*14).toFixed(2)+'deg) rotateX('+(-b*14).toFixed(2)+'deg) translateZ(30px)';});
+      c.addEventListener('pointerleave',function(){c.style.transform='';});});
+    var vids=$$('video',rail);
+    if('IntersectionObserver' in window&&vids.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+        if(e.isIntersecting&&!REDUCE){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{rootMargin:'0px 200px'});
+      vids.forEach(function(v){io.observe(v);});}
+  })();
+  // SHOT LAB: call the shot, the frame changes and the camera block under it is written out
+  (function(){
+    var room=document.querySelector('.rs'),vfi=room&&room.querySelector('.vfi');if(!vfi)return;
+    var SZ={ws:['Wide shot','WS','24mm'],ms:['Medium shot','MS','35mm'],cu:['Close-up','CU','85mm'],ecu:['Extreme close-up','ECU','100mm macro']};
+    var MV={static:'locked-off camera',push:'slow push in',pan:'slow pan, right to left',tilt:'slow tilt'};
+    var st={size:'ms',move:'static'},out=room.querySelector('.vfo code'),rd=room.querySelector('.vfr');
+    var show=function(){var z=SZ[st.size];vfi.setAttribute('data-size',st.size);vfi.setAttribute('data-move',REDUCE?'static':st.move);
+      if(rd)rd.textContent=z[1]+' · '+z[2];if(out)out.textContent=z[0]+', '+z[2]+' lens, '+MV[st.move]+'.';};
+    $$('.kb',room).forEach(function(g){var k=g.getAttribute('data-g');g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      st[k]=b.getAttribute('data-v');$$('button',g).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});show();});});
+    show();
+  })();
+  // the two of us, as algorithmic drawings made of the letters of our names: Ares a sword, Nou a flame.
+  // Each visit lays them at a new random tilt, with a few letters flung loose; letters scatter from the pointer,
+  // the flame flickers while it is on screen (all on the shared beat, never a loop of its own)
+  (function(){
+    var cvs=$$('canvas.glyph');if(!cvs.length)return;
+    var DPR=Math.min(2,window.devicePixelRatio||1),SYM='#?!:*';
+    var rnd=function(s){return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};};
+    // the shapes, in their own frame: u runs along the object (0 at the tip), v across it; both in units of the canvas width
+    var SHAPE={
+      sword:function(u,v){var a=Math.abs(v);
+        if(u>=0&&u<.64){var w=.085*Math.min(1,u/.12);if(a<w)return a<w*.22&&u>.1?2:1;return 0;}
+        if(u>=.64&&u<.7)return a<.24-.04*Math.abs(u-.67)/.03?3:0;
+        if(u>=.7&&u<.88)return a<.045?4:0;
+        var du=u-.92;return du*du+v*v<.065*.065?3:0;},
+      flame:function(u,v,t){var main=drop(1-u,v,.25,t,0);if(main)return main;
+        // two smaller tongues licking up beside the main flame
+        return drop(1-u+.06,v+.17,.11,t,1.7)||drop(1-u+.12,v-.16,.09,t,3.1)?1:0;}};
+    // a teardrop flame: round at the bottom, pulled to a swaying point at the top; y runs 0 (base) to 1 (tip)
+    var drop=function(y,v,R,t,ph){if(y<0||y>1)return 0;var w,k=0;
+      if(y<.3)w=R*Math.sqrt(Math.max(0,1-Math.pow((.3-y)/.3,2)));else{k=(y-.3)/.7;w=R*Math.pow(1-k,1.25);}
+      var sway=(.07*Math.sin(k*4.2-t*3.3+ph)+.02*Math.sin(k*11+t*6+ph))*k*(R/.25),a=Math.abs(v-sway);
+      w*=1+.1*Math.sin(y*19-t*8+ph);if(a>=w)return 0;return (a<w*.32&&y>.06&&y<.32)?3:(a<w*.6&&y>.04&&y<.6)?2:1;};
+    var P=cvs.map(function(c){var seed=(Math.random()*4294967296)>>>0,R=rnd(seed),art=c.getAttribute('data-art'),
+        nm=(c.getAttribute('data-name')||'FUNGII').toUpperCase();
+      return {c:c,x:c.getContext('2d'),art:art,nm:nm,seed:seed,
+        ang:(R()<.5?-1:1)*(10+R()*20)*Math.PI/180,cx:.5+(R()-.5)*.06,cy:.46+(R()-.5)*.04,len:1+R()*.06,
+        on:REDUCE?1:0,w:0,h:0,top:0,mx:-1e4,my:-1e4,st:0,s:0,t:R()*10,acc:0,dirty:true,cells:null,loose:null};});
+    var cap=function(p){var el=p.c.nextElementSibling;if(el&&el.classList.contains('gcap'))
+      el.textContent=p.nm.toLowerCase()+' = '+p.art+'(tilt '+Math.round(p.ang*180/Math.PI)+'°, seed 0x'+p.seed.toString(16)+')';};
+    var size=function(p){p.w=p.c.clientWidth;p.h=p.c.clientHeight;if(!p.w)return;p.c.width=Math.round(p.w*DPR);p.c.height=Math.round(p.h*DPR);
+      p.top=p.c.getBoundingClientRect().top+scrollY;
+      var cs=p.w/24,cols=Math.ceil(p.w/cs),rows=Math.ceil(p.h/cs),R=rnd(p.seed^0x9e37);p.cs=cs;p.cells=[];
+      for(var j=0;j<rows;j++)for(var i=0;i<cols;i++)p.cells.push({x:(i+.5)*cs,y:(j+.5)*cs,r:R(),ch:R(),jx:(R()-.5)*cs*.2,jy:(R()-.5)*cs*.2});
+      // letters flung loose from the shape, larger, like the ones round the mantis in the reference
+      p.bits=[];for(var m=0;m<7;m++)p.bits.push({x:.04+R()*.92,y:.04+R()*.92,c:Math.floor(R()*3),r:R()});
+      p.loose=[];for(var n=0;n<9;n++)p.loose.push({x:.06+R()*.88,y:.06+R()*.88,ch:p.nm[Math.floor(R()*p.nm.length)],z:1.3+R()*1.1,r:R()});
+      p.dirty=true;};
+    // a point on the canvas, in the shape's own frame
+    var local=function(p,x,y){var W=p.w,X=x/W-p.cx,Y=y/W-p.cy*p.h/W,c=Math.cos(-p.ang),s=Math.sin(-p.ang),
+      lx=X*c-Y*s,ly=X*s+Y*c;return [ly/p.len+.5,lx/p.len];};
+    var INK='#0E0E0E',
+      // the pixel picture under the letters (as the photo under the mantis in the reference), one colour per part
+      PIX={flame:['#FFB8B0','#FF4F33','#F2FFA0'],sword:['#6EE8FF','#0096E8','#FF55BB',INK]},
+      TXT={flame:[INK,INK,INK],sword:[INK,'#fff',INK,'#fff']};
+    var FONT=function(px){return '900 '+px.toFixed(1)+'px Archivo,"Helvetica Neue",Arial,sans-serif';};
+    var draw=function(p){var x=p.x,cs=p.cs,f=SHAPE[p.art];if(!f||!p.cells)return;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,p.w,p.h);
+      // the pixels: chunky squares two letters wide, sampled at their centre, laid down first
+      var ps=cs*1.5,pc=PIX[p.art];for(var py=0;py<p.h;py+=ps)for(var px=0;px<p.w;px+=ps){
+        var rr=((px*7+py*13)%97)/97;if(rr>p.on*1.1)continue;var u2=local(p,px+ps/2,py+ps/2),z2=f(u2[0],u2[1],p.t);if(!z2)continue;
+        x.fillStyle=pc[z2-1]||pc[0];x.fillRect(px+.5,py+.5,ps-1,ps-1);}
+      for(var m=0;m<p.bits.length;m++){var b=p.bits[m];if(b.r>p.on)continue;x.fillStyle=pc[b.c%pc.length];
+        x.fillRect(Math.floor(b.x*p.w/ps)*ps+.5,Math.floor(b.y*p.h/ps)*ps+.5,ps-1,ps-1);}
+      x.textAlign='center';x.textBaseline='middle';x.font=FONT(cs*1.12);
+      var L=p.nm,push=p.s>.01,PR=cs*5,nl=0;
+      for(var i=0;i<p.cells.length;i++){var q=p.cells[i];if(q.r>p.on*1.15)continue;var uv=local(p,q.x,q.y),z=f(uv[0],uv[1],p.t);
+        if(!z)continue;var sw=p.art==='sword',ch=sw&&z===3?'#':sw&&z===4?':':(q.ch<.09?SYM[Math.floor(q.ch*55)%SYM.length]:L[(nl++)%L.length]);
+        var X=q.x+q.jx,Y=q.y+q.jy;
+        if(push){var dx=X-p.mx,dy=Y-p.my,d=Math.sqrt(dx*dx+dy*dy);if(d<PR){var k=(1-d/PR)*p.s*cs*1.6/(d||1);X+=dx*k;Y+=dy*k;}}
+        x.fillStyle=TXT[p.art][z-1]||INK;x.fillText(ch,X,Y);}
+      x.fillStyle=INK;
+      for(var n=0;n<p.loose.length;n++){var o=p.loose[n];if(o.r>p.on)continue;var lx=o.x*p.w,ly=o.y*p.h,uv2=local(p,lx,ly);
+        if(f(uv2[0],uv2[1],p.t))continue;x.font=FONT(cs*o.z);x.fillText(o.ch,lx,ly);}};
+    P.forEach(function(p){size(p);cap(p);
+      if(FINE&&!REDUCE){p.c.addEventListener('pointermove',function(e){var r=p.c.getBoundingClientRect();p.mx=e.clientX-r.left;p.my=e.clientY-r.top;p.st=1;p.dirty=true;kickBeat();});
+        p.c.addEventListener('pointerleave',function(){p.st=0;kickBeat();});}});
+    var again=function(){P.forEach(size);kickBeat();};
+    addEventListener('resize',again);addEventListener('load',again);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
+    SUBS.push(function(y,dt){var vh=innerHeight,busy=false;
+      P.forEach(function(p){var top=p.top-y;if(top>vh+50||top+p.h<-50)return;
+        if(!REDUCE){var want=cl((vh-top)/(vh*.6),0,1);if(Math.abs(want-p.on)>.002){p.on+=(want-p.on)*.08;p.dirty=true;busy=true;}
+          var ds=p.st-p.s;if(Math.abs(ds)>.003){p.s+=ds*.15;p.dirty=true;busy=true;}
+          // the flame keeps flickering; a dozen times a second is enough
+          if(p.art==='flame'){busy=true;p.acc+=dt;if(p.acc>80){p.t+=p.acc/1000;p.acc=0;p.dirty=true;}}}
+        if(p.dirty){p.dirty=false;draw(p);}});
+      return busy;});
+    kickBeat();
+  })();
 })();
