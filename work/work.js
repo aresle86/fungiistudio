@@ -369,28 +369,34 @@
       w*=1+.1*Math.sin(y*19-t*8+ph);if(a>=w)return 0;return (a<w*.32&&y>.06&&y<.32)?3:(a<w*.6&&y>.04&&y<.6)?2:1;};
     // which tiles each part is made of, and its colour
     var KIND={flame:[[1,2,3,4,6],[0,0,6,1],[0,0,0]],sword:[[0,1,2,6],[0,0,3],[0,6,2],[0]]};
-    var COL={flame:['#FF4F33','#FFB8B0','#F2FFA0'],sword:['#FF55BB','#F2FFA0','#FF55BB',INK]};
+    var COL={flame:['#FF4F33','#FFB8B0','#F2FFA0'],sword:['#FF55BB','#F2FFA0','#FF55BB','#FF55BB']};
     var G=$$('canvas.glyph').map(function(c){var a=Math.random()<.5?-1:1;
       return {c:c,x:c.getContext('2d'),art:c.getAttribute('data-art'),ang:a*(10+Math.random()*16)*Math.PI/180,w:0,h:0,t:Math.random()*9,acc:0,seed:Math.random()*1e3|0,hot:0};});
     var gsize=function(g){g.w=g.c.clientWidth;g.h=g.c.clientHeight;g.c.width=Math.round(g.w*DPR);g.c.height=Math.round(g.h*DPR);};
     var gdraw=function(g){var x=g.x,f=SHAPE[g.art];if(!f||!g.w)return;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,g.w,g.h);
-      var n=18,s=g.w/n,rows=Math.ceil(g.h/s),co=Math.cos(-g.ang),si=Math.sin(-g.ang),L=g.h*.96,k=0,tick=Math.floor(g.t*(g.hot?9:2.2));
+      // the canvas is wider than the drawing, so tiles have room to burst out round it
+      var n=30,s=g.w/n,rows=Math.ceil(g.h/s),co=Math.cos(-g.ang),si=Math.sin(-g.ang),L=g.h*.55,k=0,tick=Math.floor(g.t*(g.hot?9:2.2)),
+        tk2=Math.floor(g.t*(g.hot?7:3)),pc=COL[g.art],grid=[];
       var at=function(i,j){var X=(i+.5)*s-g.w/2,Y=(j+.5)*s-g.h/2,lx=X*co-Y*si,ly=X*si+Y*co;return f(ly/L+.5,lx/L*1.25,g.t);};
-      for(var j=0;j<rows;j++)for(var i=0;i<n;i++,k++){var z=at(i,j),h=((i*73856093)^(j*19349663)^(g.seed*83492791)^tick*(k%5===0?1:0))>>>0;
-        if(z){var ks=KIND[g.art][z-1];tile(x,COL[g.art][z-1],i*s,j*s,s,ks[h%ks.length]);}
-        // a sparse fringe of outlines and corners round the shape, as in the reference
-        else if(h%3===0&&(at(i+1,j)||at(i-1,j)||at(i,j+1)||at(i,j-1)))tile(x,INK,i*s,j*s,s,h%2?4:5);}};
+      for(var j=0;j<rows;j++)for(var i=0;i<n;i++)grid.push(at(i,j));
+      var inside=function(i,j){return i>=0&&j>=0&&i<n&&j<rows&&grid[j*n+i];};
+      for(j=0;j<rows;j++)for(i=0;i<n;i++,k++){var z=grid[k],h=((i*73856093)^(j*19349663)^(g.seed*83492791)^tick*(k%5===0?1:0))>>>0;
+        if(z){var ks=KIND[g.art][z-1];tile(x,pc[z-1],i*s,j*s,s,ks[h%ks.length]);continue;}
+        // the burst: coloured tiles scattered round the shape, thinner the further out, re-dealt as it shimmers
+        var d=0;for(var r=1;r<=5&&!d;r++)if(inside(i+r,j)||inside(i-r,j)||inside(i,j+r)||inside(i,j-r)||inside(i+r,j+r)||inside(i-r,j-r)||inside(i+r,j-r)||inside(i-r,j+r))d=r;
+        if(!d)continue;var h2=((i*2654435761)^(j*40503)^(g.seed*97)^(tk2*668265263))>>>0;
+        if((h2%1000)/1000<.62/(d*d*.55+.45))tile(x,pc[h2%pc.length],i*s,j*s,s,[0,1,2,3,6,7][(h2>>>10)%6]);}};
     G.forEach(function(g){gsize(g);
       if(FINE&&!REDUCE){g.c.addEventListener('pointerenter',function(){g.hot=1;kickBeat();});g.c.addEventListener('pointerleave',function(){g.hot=0;});}});
 
     // 2 · the trail: wherever the pointer passes over the section, tiles pop up in Fungii colours, turn over and fade
     var cv=document.createElement('canvas');cv.className='tiles';cv.setAttribute('aria-hidden','true');sec.insertBefore(cv,sec.firstChild);
-    var tx=cv.getContext('2d'),T={w:0,h:0,top:0},S=14,live={},nlive=0,last=null;
+    var tx=cv.getContext('2d'),T={w:0,h:0,top:0},S=9,live={},nlive=0,last=null;
     var PAL=['#0096E8','#0096E8','#0096E8','#FF55BB','#2BD1B0','#FF4F33','#6EE8FF','#F2FFA0'];
     var tsize=function(){T.w=sec.clientWidth;T.h=sec.clientHeight;cv.width=Math.round(T.w*DPR);cv.height=Math.round(T.h*DPR);
       T.top=sec.getBoundingClientRect().top+scrollY;live={};nlive=0;};
     var put=function(i,j,c){var key=i+','+j;if(!live[key])nlive++;
-      live[key]={i:i,j:j,t:Math.floor(Math.random()*8),c:c,age:0,life:900+Math.random()*900,flip:250+Math.random()*400};};
+      live[key]={i:i,j:j,t:Math.floor(Math.random()*8),c:c,age:0,life:450+Math.random()*450,flip:140+Math.random()*200};};
     var drop2=function(px,py){var i=Math.floor(px/S),j=Math.floor(py/S),c=PAL[Math.floor(Math.random()*PAL.length)];
       put(i,j,c);for(var d=0;d<4;d++)if(Math.random()<.45)put(i+Math.round((Math.random()-.5)*4),j+Math.round((Math.random()-.5)*4),Math.random()<.6?c:PAL[0]);};
     if(!REDUCE)sec.addEventListener('pointermove',function(e){var r=sec.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
@@ -406,7 +412,7 @@
       G.forEach(function(g){if(REDUCE)return;g.acc+=dt;if(g.acc>(g.hot?60:110)){g.t+=g.acc/1000;g.acc=0;gdraw(g);}});busy=!REDUCE;
       if(nlive){tx.setTransform(DPR,0,0,DPR,0,0);tx.clearRect(0,0,T.w,T.h);
         for(var key in live){var o=live[key];o.age+=dt;if(o.age>o.life){delete live[key];nlive--;continue;}
-          if(o.age>o.flip){o.flip+=250+Math.random()*350;o.t=(o.t+1+Math.floor(Math.random()*3))%8;}
+          if(o.age>o.flip){o.flip+=140+Math.random()*200;o.t=(o.t+1+Math.floor(Math.random()*3))%8;}
           var a=1-Math.max(0,(o.age-o.life*.6)/(o.life*.4));tx.globalAlpha=a;tile(tx,o.c,o.i*S,o.j*S,S,o.t);}
         tx.globalAlpha=1;if(!nlive)tx.clearRect(0,0,T.w,T.h);busy=true;}
       return busy;});
