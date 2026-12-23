@@ -1,0 +1,5 @@
+# Fungii Studio — everything here is open to read.
+User-agent: *
+Allow: /
+
+Sitemap: https://fungiistudio.com/sitemap.xml

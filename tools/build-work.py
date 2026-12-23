@@ -122,6 +122,53 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.go
 ORDER = ['Idea', 'Script', 'Storyboard', 'Art direction', 'Product design', 'Direction', '3D blocking', 'Shoot', 'AI generation', 'Animation', 'VFX', 'Sound']
 
 
+# ---------- the label on the back of the page: what this page is, written for search engines ----------
+# It is a data block, not code, so the Content-Security-Policy above leaves it alone.
+def ld(*nodes):
+    g = {'@context': 'https://schema.org', '@graph': list(nodes)}
+    body = json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    return '\n<script type="application/ld+json">%s</script>' % body
+
+
+def iso_dur(fmt):
+    # "AI short film · 16:9 · 1:27" -> PT1M27S, the way a search engine writes a running time
+    m = re.search(r'(\d+):([0-5]\d)\s*$', str(fmt or ''))
+    return 'PT%dM%dS' % (int(m[1]), int(m[2])) if m else ''
+
+
+def org(D):
+    c = D['contact']
+    return {'@type': 'Organization', '@id': SITE + '/#studio', 'name': 'Fungii Studio', 'alternateName': 'Fungii',
+            'url': SITE + '/', 'logo': SITE + '/apple-touch-icon.png', 'image': SITE + '/media/share/home.jpg',
+            'email': c['email'], 'telephone': c['whatsapp'],
+            'description': 'A two-person AI film studio in Saigon, Vietnam. Commercials, brand films and original shorts, directed end to end.',
+            'address': {'@type': 'PostalAddress', 'addressLocality': 'Ho Chi Minh City', 'addressCountry': 'VN'},
+            'sameAs': ['https://instagram.com/' + c['instagram']]}
+
+
+def crumbs(*pairs):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': k + 1, 'name': n, 'item': u} for k, (n, u) in enumerate(pairs)]}
+
+
+def video_ld(it):
+    d = ymd(it.get('date') or it.get('added')) or datetime.date.today()
+    v = {'@type': 'VideoObject', 'name': it['title'],
+         'description': it.get('desc') or it.get('line', ''),
+         'thumbnailUrl': SITE + '/' + it['poster'],
+         'uploadDate': d.isoformat(),
+         'url': SITE + '/work/' + it['id'] + '.html',
+         'publisher': {'@id': SITE + '/#studio'}, 'creator': {'@id': SITE + '/#studio'},
+         'inLanguage': 'en', 'isFamilyFriendly': True}
+    dur = iso_dur(it.get('format'))
+    if dur:
+        v['duration'] = dur
+    yid = yt_id(it.get('youtube'))
+    if yid:
+        v['embedUrl'] = 'https://www.youtube-nocookie.com/embed/' + yid
+    return v
+
+
 def head(title, desc, url, image, extra='', cls=''):
     return f"""<!doctype html>
 <html lang="en">
@@ -269,7 +316,14 @@ def index_page(D):
                      f'<ul>{"".join("<li>%s</li>" % E(x) for x in b["points"])}</ul></article>')
     wa = re.sub(r'\D', '', c['whatsapp'])
     desc = 'Fungii is a two-person AI film studio in Saigon. Every film we have made, newest first: client work, originals and experiments.'
-    s = head('Fungii Studio · AI film, properly directed', desc, SITE + '/work/', SITE + '/media/share/home.jpg', cls='home')
+    films = {'@type': 'ItemList', 'name': 'Films by Fungii Studio', 'numberOfItems': len(W),
+             'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'url': SITE + '/work/' + it['id'] + '.html', 'name': it['title']}
+                                 for k, it in enumerate(W)]}
+    page = {'@type': 'CollectionPage', '@id': SITE + '/work/#page', 'url': SITE + '/work/',
+            'name': 'Work · Fungii Studio', 'description': desc, 'isPartOf': {'@id': SITE + '/#studio'},
+            'mainEntity': films}
+    s = head('Fungii Studio · AI film, properly directed', desc, SITE + '/work/', SITE + '/media/share/home.jpg',
+             extra=ld(org(D), page, crumbs(('Fungii Studio', SITE + '/'), ('Work', SITE + '/work/'))), cls='home')
     s += topbar('', '')
     s += f"""<main id="main">
 <section class="roll" data-tone="dark" aria-label="Latest films">
@@ -327,7 +381,10 @@ def job_page(D, it, prev, nxt):
     v = bool(it.get('vertical'))
     body, draft = story(it['id'])
     url = SITE + '/work/' + it['id'] + '.html'
-    s = head(f'{it["title"]} · Fungii Studio', it.get('line') or it.get('desc', ''), url, SITE + '/' + share_image(it), cls='film')
+    s = head(f'{it["title"]} · Fungii Studio', it.get('line') or it.get('desc', ''), url, SITE + '/' + share_image(it),
+             extra=ld(org(D), video_ld(it),
+                      crumbs(('Fungii Studio', SITE + '/'), ('Work', SITE + '/work/'), (it['title'], url))),
+             cls='film')
     s += topbar('work')
     yid = yt_id(it.get('youtube'))
     dur = (it.get('format') or '').split('·')[-1].strip()
@@ -382,8 +439,15 @@ def feed(D):
 
 
 def sitemap(D):
-    urls = [SITE + '/', SITE + '/work/'] + [SITE + '/work/' + it['id'] + '.html' for it in newest(D['work'])]
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n'
+    W = newest(D['work'])
+    dates = [d for d in (ymd(it.get('date') or it.get('added')) for it in W) if d]
+    last = max(dates) if dates else datetime.date.today()
+    # the bare address bounces on to /work/, so only the page that actually answers is listed
+    rows = [(SITE + '/work/', last)]
+    rows += [(SITE + '/work/' + it['id'] + '.html', ymd(it.get('date') or it.get('added')) or last) for it in W]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + ''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, d.isoformat()) for u, d in rows)
+            + '</urlset>\n')
 
 
 def main():
