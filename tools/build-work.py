@@ -156,7 +156,8 @@ def video_ld(it):
     v = {'@type': 'VideoObject', 'name': it['title'],
          'description': it.get('desc') or it.get('line', ''),
          'thumbnailUrl': SITE + '/' + it['poster'],
-         'uploadDate': d.isoformat(),
+         # a full moment with Saigon's offset: a bare date is read as invalid, the same 09:00 as the feed
+         'uploadDate': datetime.datetime(d.year, d.month, d.day, 9, 0).strftime('%Y-%m-%dT%H:%M:%S+07:00'),
          'url': SITE + '/work/' + it['id'] + '.html',
          'publisher': {'@id': SITE + '/#studio'}, 'creator': {'@id': SITE + '/#studio'},
          'inLanguage': 'en', 'isFamilyFriendly': True}
