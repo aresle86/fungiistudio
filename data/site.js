@@ -11,6 +11,28 @@
 window.FUNGII = /*DATA*/{
  "work": [
   {
+   "id": "thelitter",
+   "date": "2026-12-25",
+   "added": "2026-12-25",
+   "title": "May All Your Problems Disappear — Ep. 2: The Litter",
+   "short": "The Litter",
+   "client": "Fungii original",
+   "year": "2026",
+   "format": "AI comedy short · 16:9 · 0:53",
+   "line": "A quiet walk. A stray plastic cup. A button that makes it all go away. Almost.",
+   "desc": "Episode 2: The Litter. A story that sat on the shelf longer than it should have, because we couldn’t find an ending for it.",
+   "tags": [
+    "Idea",
+    "Script",
+    "Direction",
+    "AI generation"
+   ],
+   "youtube": "https://youtu.be/Xj9Kx2zAXwA",
+   "loop": "media/thelitter-loop.mp4",
+   "poster": "media/thelitter.jpg",
+   "vertical": false
+  },
+  {
    "id": "xmasgift",
    "date": "2026-12-21",
    "added": "2026-12-21",
@@ -316,6 +338,7 @@ window.FUNGII = /*DATA*/{
  "services": ["AI Production", "Advertising", "Treatment", "Concept", "Scriptwriting", "Storyboard", "Art Direction", "Key Visual", "Animation", "AI VFX"],
  "roll": [
   "saree",
+  "thelitter",
   "xmasgift",
   "extreme",
   "fashion",
