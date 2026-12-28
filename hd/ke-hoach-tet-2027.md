@@ -33,8 +33,8 @@ Lời tối đa từ dưa với cúc: khoảng 650 → 790 xu một ngày. Vư�
 
 1. **Nồi bánh tét (từ cấp 4):** từ 27 tháng Chạp, góp 6 bó củi, Ngoại lo nếp với chuối. Nồi đỏ lửa giữa sân qua đêm, sáng ra được 4 đòn. Ăn, tặng bạn, hoặc bán 60 xu một đòn. Mỗi mùa một nồi, trễ tới mùng 10 vẫn nấu được.
 2. **Pháo hoa giao thừa:** lần đầu mở vườn từ tối giao thừa tới hết mùng 3 là thấy, không cần canh đúng nửa đêm. Dùng lại pháo hoa lên cấp đang có.
-3. **Mâm ngũ quả nhà mình:** góp 5 trái, mâm bày trên hiên tới hết mùa, Ngoại chúc một câu. Không thưởng xu.
-4. **Bộ đồ Tết (chỗ tiêu xu, 1.500 xu trọn bộ):** hàng cúc trước sân 350, cặp dưa hấu dán giấy đỏ 250, dây đèn lồng ra bến 500, cây nêu 400. Mua một lần, Tết nào cũng tự bày ra.
+3. **Mâm ngũ quả nhà mình:** góp 5 trái, mâm bày trên bàn cạnh hiên tới hết mùa (trên hiên bị mái che), Ngoại chúc một câu. Không thưởng xu.
+4. **Bộ đồ Tết (chỗ tiêu xu, 1.500 xu trọn bộ):** hàng cúc trước sân 350, cặp dưa hấu dán liễn đỏ 250, dây đèn lồng ra bến 500, cặp chậu tắc 400. Mua một lần, Tết nào cũng tự bày ra.
 
 ## 5. Chưa làm năm nay
 
@@ -50,6 +50,8 @@ Lời tối đa từ dưa với cúc: khoảng 650 → 790 xu một ngày. Vư�
 
 ## 7. Cần anh xác nhận về phong tục
 
-- Cặp dưa hấu dán giấy đỏ trên bàn thờ và cây nêu ở miền Tây: em tra báo chưa thấy nguồn nói rõ.
+- Cặp dưa hấu dán liễn: anh Ares xác nhận có (28/12).
+- Cây nêu: anh Ares cũng không chắc; báo ghi miền Tây giờ hiếm thấy, chỉ còn ở đình, chùa và vài dòng họ ([PLO, Bến Tre](https://plo.vn/dong-ho-7-doi-giu-tuc-dung-neu-post775459.html)). Bỏ, thay bằng cặp chậu tắc.
+- Hình đợt 2 ở `hd/duyet-tet2/`, dựng bằng `hd/mau-tet2/mau.js` + `chup.js` (chỉ chạy trên trang test, chưa gắn vô game). Lúc gắn: thu chữ câu đối cột hiên, chữ KHANG và VƯỢNG đang bị cắt mép.
 
 Nguồn: [Mâm ngũ quả miền Nam](https://shopee.vn/blog/mam-ngu-qua-ngay-tet-mien-nam/), [Cúng ông Táo ba miền](https://baomoi.com/mam-cung-tet-ong-cong-ong-tao-3-mien-c44776846.epi), [Mâm cúng ông Táo miền Tây](https://daidoanket.vn/can-canh-mam-cung-ong-tao-phong-cach-mien-tay-10298776.html), [Trông mai ngóng tết](https://www.sggp.org.vn/trong-mai-ngong-tet-711737.html). Em đọc qua kết quả tìm kiếm, chưa mở từng bài.
