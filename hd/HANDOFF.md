@@ -558,6 +558,19 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
 
+## v194 (28/12/2026) — Tết đợt 2
+
+**CHƯA LÊN LIVE, chờ anh Ares gật.** Anh duyệt hình ("Okie làm xong phần này"). `live/v193.html` → `fix194.py` (đọc `tet194-hinh.js` = mô hình, `tet194-luat.js` = luật) → `live/v194.html`; `va194.sh` chạy cả vá, kiểm cú pháp, dựng trang test.
+
+- **Nồi bánh tét:** cấp 4, từ 27 tháng Chạp, 6 bó củi, 6 giờ sáng hôm sau vớt 4 đòn (`ST.noi = {y, t, xong, got}`). Hết mùa mà chưa vớt thì nồi vẫn đứng đó chờ. `banhtet` 60 xu, `giu: true` nên "Bán hết" không đụng, đơn hàng không đòi, tặng bạn được (`mv2_act` không lọc tên món).
+- **Mâm ngũ quả:** `mamChon()` lấy 5 trái, ưu tiên cầu sung vừa đủ xài, không lấy chuối, không lấy giống quý. `ST.mam = {y, ks}`.
+- **Đồ Tết** trong Tiệm Tết: `ST.tcuc` 350, `ST.tdua` 250, `ST.ttac` 400, `ST.tlong` 500; Tết nào cũng tự bày. Có mai chậu thì hàng cúc bên phải dịch ra trước.
+- **Pháo hoa:** `phaoCho()` tối giao thừa (từ 18 giờ) tới hết mùng 3, mỗi mùa một lần (`ST.phaoY`), có nút coi lại. Còn nợ pháo thì bao lì xì đợi. Ban ngày trời tự sẫm lại. Máy bật giảm chuyển động thì không bắn.
+- Mô hình chỉ dựng khi vô mùa hoặc còn nồi bánh. Không thêm đèn thật (đang có 8), dùng quầng sáng dưới đất. Trọn bộ 48 lưới, 33 nghìn tam giác.
+- Sửa chữ KHANG, VƯỢNG trên câu đối bị lẹm; ba dòng Tiệm Tết còn tiếng Việt ở bản tiếng Anh.
+- Kiểm: `t194.js` đạt hết trên Chromium và WebKit; t191, t192, t193, tCay176 đạt trên v194; uiluat 0; uicheck 3 cỡ 0 (thêm màn `tet-nha`, `tet-tiem`). Chưa thử iPhone thật.
+- Đề xuất chế biến "ba cửa": `ke-hoach-che-bien.md`, chờ duyệt, chưa đụng game.
+
 ## v193 (28/12/2026) — Tết đợt 1, hàng xóm mua dưa với cúc quanh năm
 
 **ĐÃ LÊN LIVE 28/12**, anh Ares nhắn "Okie" khi em hỏi đẩy v193. `main` = `mietvuon2-online` = `92b4af8`, nền `f600cc8`, dựng bằng plumbing, đủ 4 file nhạc. Trang thật 2.531.921 byte, giống từng byte bản dựng; mở bằng WebKit 393×660 không lỗi; trang chủ và Shot Lab vẫn 200. Artifact bản 169, changelog Doc đã thêm v193.
