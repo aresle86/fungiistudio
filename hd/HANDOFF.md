@@ -10,8 +10,8 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Thứ | Ở đâu / trạng thái |
 |---|---|
 | Bản live | **v190** (04/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v190, khớp live, giống v190.html từng byte). Bản mới nhất là **v191, đã dựng, CHƯA ĐẨY** (`live/v190.html` → `fix191.py` → `live/v191.html`). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Đẩy v191** khi anh Ares nhắn. Rồi **nhịp từ cấp 5: rau lá ngắn + ổ gà đầu** (chờ anh chọn, xem mục v191). Rồi **cuống trái dừa treo cây bẹo** (anh nói để sau) — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v190, khớp live, giống v190.html từng byte). **v191 và v192 đã dựng, CHƯA ĐẨY** (`live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **Đẩy v192** (gồm v191) khi anh Ares nhắn. Rồi **cuống trái dừa treo cây bẹo** (anh nói để sau) — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v190**, bản 167, version id `1796374997-7a0c`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -558,6 +558,16 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
 
+## v192 (28/12/2026) — rau lá ngắn từ cấp 5, ổ gà đầu nở 20 phút (CHƯA ĐẨY)
+
+Anh Ares duyệt: "Làm cả hai". Script `fix192.py`, bài kiểm `t192.js`. Lý do và số đo: mục v191.
+
+- **Rau:** cải 30 → 5 phút; rau muống 40 → 10 (mọc lại 30 → 8); hành 45 → 15 (mọc lại 30 → 10). Giá, sản lượng, cây khác giữ nguyên. Cấp 1–4 vẫn chín 2,5–3 phút. Vườn cũ đang trồng dở ba loại này thì chín sớm hơn, không mất cây.
+- **Ổ gà đầu:** `gaBr()` = 20 phút khi `ST.ga.hatched` chưa có, sau đó 10 tiếng như cũ. Tới cấp 5 và chuồng đã sửa thì ổ có đủ 2 trứng, một lần duy nhất (`ST.ga.qt`). Ai đang ấp ổ đầu quá 20 phút thì mở game là nở.
+- "Bán cả kho" chừa 2 trứng khi còn cần cho ổ đầu (`gaChua`). Bán lẻ hay nấu hết 2 trứng thì vẫn phải chờ gà đẻ.
+- Bảng chuồng gà ghi "nở sau 20 phút"; lời Ngoại lúc lên cấp 5 và lúc cho ấp có cả tiếng Anh.
+- Kiểm: `t192.js` 20/20 và `t191.js` 15/15 (WebKit), uiluat 0, uicheck 3 cỡ 0, tCay176 đạt. Bot: cấp 6 ở phút 29–30; không hái được gì 34–42 phút trên 113; chờ lâu nhất 3 phút; cấp 17 ngày 15,8–16,3. `gen_nhip.py` nhận bản từ v192, chạy kiểu `nay`.
+
 ## v191 (28/12/2026) — đợt sửa nhỏ sau lần rà cả game (CHƯA ĐẨY)
 
 Anh Ares: "Làm đợt nhỏ trước". Script `fix191.py`, bài kiểm `t191.js` (`node t191.js <trang> <thư mục hình> [chromium|webkit]`).
@@ -569,7 +579,7 @@ Anh Ares: "Làm đợt nhỏ trước". Script `fix191.py`, bài kiểm `t191.js
 - Câu chợ trống đã có tiếng Anh.
 - Kiểm: `t191.js` 15/15 trên Chromium và WebKit (v190 sai 11 mục), uiluat 0, uicheck 3 cỡ 0, tCay176 đạt. Bản cuối chạy từng nhóm 2–4 bài: chạy 7 bài cùng lúc thì máy nghẽn, uicheck báo giả 7,6 ở `bktabs` và trang tải quá giờ.
 
-**Nhịp từ cấp 5 — CHỈ LÀ ĐỀ XUẤT, chưa đụng số** (28/12, anh Ares: "học cách các game khác làm và suggest options tốt nhất"). Đo bằng `gen_nhip.py` + `tNhip.js` (bot, trên v191):
+**Nhịp từ cấp 5 — đề xuất, đã duyệt và làm ở v192** (28/12, anh Ares: "học cách các game khác làm và suggest options tốt nhất"). Đo bằng `gen_nhip.py` + `tNhip.js` (bot, trên v191):
 
 | Cách | 2 giờ đầu: phút không hái được gì, từ cấp 5 (trên 113) | Lâu nhất | Tới cấp 17, chơi 3 lần/ngày |
 |---|---|---|---|

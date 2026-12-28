@@ -6,10 +6,11 @@ def va(s, L):
     for a, b in L:
         assert s.count(a) == 1, (s.count(a), a[:70]); s = s.replace(a, b)
     return s
-s = va(open(src, encoding='utf-8').read(), [
+goc = open(src, encoding='utf-8').read(); moi = 'const gaBr = ' in goc   # từ v192 nhịp mới nằm sẵn trong game: chạy kiểu 'nay'
+s = va(goc, [
  ("/ (CROPS[p.crop].kind === 'patch' ? 150 : 180) : 1;", "/ (CROPS[p.crop].kind === 'patch' ? 150 : 180) : (p.nk || 1);"),
  ("dead: false, cut: 0, fast: 0, kho: 0, nw:", "dead: false, cut: 0, fast: 0, nk: window.__NK(k, ST.lv || 1), kho: 0, nw:"),
- ("b.t >= GA.brood", "b.t >= (window.__GA && !g.hatched ? 1200 : GA.brood)"),
+ *([] if moi else [("b.t >= GA.brood", "b.t >= (window.__GA && !g.hatched ? 1200 : GA.brood)")]),
  ("harvest(id, bonus = 1){", "harvest(id, bonus = 1){ window.__cnt = (window.__cnt || 0) + 1;")])
 b = va(open('botx.js', encoding='utf-8').read(), [
  ("t = Math.max(c.grow, gap)", "t = Math.max(c.grow / ((ST.lv || 1) <= 4 ? 12 : window.__NK(k, ST.lv || 1)), gap)"),
