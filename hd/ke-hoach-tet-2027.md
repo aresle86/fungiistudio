@@ -1,4 +1,4 @@
-# Kế hoạch mùa Tết 2027 — soạn 28/12/2026, CHỜ ANH ARES DUYỆT
+# Kế hoạch mùa Tết 2027 — soạn 28/12/2026. Đợt 1 đã duyệt và làm ở v193, đợt 2 chờ hình
 
 Mùa Tết trong game: 30/1 (23 tháng Chạp) tới hết 15/2 (mùng 10), 17 ngày. Mùng 1 là 6/2.
 
@@ -23,7 +23,7 @@ Mùa Tết trong game: 30/1 (23 tháng Chạp) tới hết 15/2 (mùng 10), 17 n
 
 1. **Tiệm Tết:** hạt dưa hấu 2 → 3 bao một ngày (12 trái, đủ cho ghe). Cúc giữ 2 bao (18 chậu). Giá hạt giữ nguyên.
 2. **Ghe hoa quả Tết:** giá và số lượng giữ nguyên.
-3. **Hàng xóm:** mỗi ngày một nhà đặt 1 cặp dưa hấu và 3 chậu cúc, trả **210 xu** (gấp 1,3 giá Chợ, bằng đơn thường). Cộng với ghe là vừa hết số trồng được.
+3. **Hàng xóm quanh năm** (anh Ares duyệt thêm 28/12): ngoài mùa Tết, kho có dưa hay cúc thì lâu lâu có nhà hỏi mua, gấp 1,3 giá Chợ. Trong mùa Tết: mỗi ngày một nhà đặt 1 cặp dưa hấu và 3 chậu cúc, trả **210 xu** (gấp 1,3 giá Chợ, bằng đơn thường). Cộng với ghe là vừa hết số trồng được.
 4. **Mâm ngũ quả đúng miền Nam:** mãng cầu, sung, dừa, đu đủ, xoài ("cầu sung vừa đủ xài"), mỗi thứ 2 trái, khoảng **380 xu**, bằng mức giữa hiện nay. Vườn chưa đủ năm loại thì ghe đặt mâm nhỏ bằng trái đang có, thêm được dưa hấu và khóm. Không có chuối vì đọc gần giống "chúi".
 5. **Lời Ngoại ngày 23:** đổi cá chép thành cò bay ngựa chạy và kẹo thèo lèo.
 
