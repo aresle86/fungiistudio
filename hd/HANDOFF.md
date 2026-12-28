@@ -11,7 +11,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 |---|---|
 | Bản live | **v190** (04/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
 | Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v190, khớp live, giống v190.html từng byte). Bản mới nhất là **v191, đã dựng, CHƯA ĐẨY** (`live/v190.html` → `fix191.py` → `live/v191.html`). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Đẩy v191** khi anh Ares nhắn. Rồi **nhịp rau cấp 5** (có hai bảng số chờ anh chọn, xem mục v191). Rồi **cuống trái dừa treo cây bẹo** (anh nói để sau) — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Việc kế tiếp | **Đẩy v191** khi anh Ares nhắn. Rồi **nhịp từ cấp 5: rau lá ngắn + ổ gà đầu** (chờ anh chọn, xem mục v191). Rồi **cuống trái dừa treo cây bẹo** (anh nói để sau) — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v190**, bản 167, version id `1796374997-7a0c`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -569,7 +569,19 @@ Anh Ares: "Làm đợt nhỏ trước". Script `fix191.py`, bài kiểm `t191.js
 - Câu chợ trống đã có tiếng Anh.
 - Kiểm: `t191.js` 15/15 trên Chromium và WebKit (v190 sai 11 mục), uiluat 0, uicheck 3 cỡ 0, tCay176 đạt. Bản cuối chạy từng nhóm 2–4 bài: chạy 7 bài cùng lúc thì máy nghẽn, uicheck báo giả 7,6 ở `bktabs` và trang tải quá giờ.
 
-**Nhịp rau từ cấp 5 — CHỈ LÀ ĐỀ XUẤT, chưa đụng số.** Giờ rau thường nhảy từ khoảng 2,5–3 phút (cấp 4) lên đủ giờ (cấp 5). Hệ số nhân vô `grow`/`re`: A = 0,35 / 0,6 / 0,8 / 1 cho cấp 5 / 6 / 7 / 8. B = 0,5 / 0,75 / 1 cho cấp 5 / 6 / 7. Chưa chạy bot coi xu và kinh nghiệm tăng bao nhiêu.
+**Nhịp từ cấp 5 — CHỈ LÀ ĐỀ XUẤT, chưa đụng số** (28/12, anh Ares: "học cách các game khác làm và suggest options tốt nhất"). Đo bằng `gen_nhip.py` + `tNhip.js` (bot, trên v191):
+
+| Cách | 2 giờ đầu: phút không hái được gì, từ cấp 5 (trên 113) | Lâu nhất | Tới cấp 17, chơi 3 lần/ngày |
+|---|---|---|---|
+| Đang có | 91–95 | 27 | ngày 16,8–17,3 |
+| A, giãn theo cấp 0,35/0,6/0,8/1 | 71–74 | 15 | ngày 17,3 |
+| B, giãn theo cấp 0,5/0,75/1 | 80–84 | 13 | ngày 16,8–17,3 |
+| E, rau lá ngắn 10/15/20 phút | 63–74 | 9 | ngày 16,3 |
+| **C, rau lá ngắn 5/10/15 phút (đề xuất)** | 37–38 | 6 | ngày 16,3 |
+
+- C = cải 5, rau muống 10, hành 15 phút (lứa mọc lại chia cùng tỉ lệ), giữ luôn từ cấp 5 trở đi; cây khác giữ nguyên giờ. Kiểu Hay Day, Township: mỗi loại cây một giờ cố định, cây ngắn cây dài sống chung.
+- **Bức tường lớn hơn rau:** việc lên cấp 6 là ấp nở gà. Bot chờ 5 giờ mới có 2 trứng, ấp thêm 10 giờ. Kinh nghiệm cấp 6 (310) đủ từ giờ đầu. Đề xuất: lên cấp 5 thì ổ có sẵn 2 trứng, ổ ĐẦU TIÊN nở 20 phút (kiểu `NONG.first`, `LO.first`), các ổ sau vẫn 10 giờ. Bot lên cấp 6 ở phút 29.
+- C + gà đầu: tới cấp 17 ngày 15,8; ngày 18 có thêm khoảng 10% kinh nghiệm, khoảng 25% xu. Cày liền 4 giờ ở cấp 12: +1.180 kinh nghiệm so với +830 (bot bị bó vì xu, người thật có thể hơn).
 
 ## v190 (04/12/2026) — cuống trái dừa dày lên
 

@@ -1,0 +1,17 @@
+// Đo nhịp rau. Dựng trang: python3 gen_nhip.py live/vNNN.html · rồi: node tNhip.js <nay|A|B|C|D|E, thêm g = gà đầu nở 20 phút> <phien|dai|cao|ngay> <số hạt>
+const {chromium}=require('playwright');const [V,M,SD]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch({args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:500,height:400}});const er=[];p.on('pageerror',e=>er.push(e.message.slice(0,120)));p.on('console',m=>{if(/BOT/.test(m.text()))er.push(m.text().slice(0,120))});
+await p.route(u=>!u.href.startsWith('http://127.0.0.1'),r=>r.abort());
+const T0=new Date('2026-11-04T07:30:00+07:00').getTime();
+await p.addInitScript(([t0,V,sd,M])=>{const RD=Date;let off=t0-RD.now();window.__off=v=>{off=v-RD.now()};class FD extends RD{constructor(...a){if(!a.length)super(RD.now()+off);else super(...a)}static now(){return RD.now()+off}}window.Date=FD;
+let q=sd*7919+1;Math.random=()=>{q=(q*1664525+1013904223)%4294967296;return q/4294967296};
+const A={5:.35,6:.6,7:.8},B={5:.5,6:.75},L={cai:6,raumuong:4,hanh:3};
+window.__GA=/g$/.test(V);V=V.replace(/g$/,'');window.__NK=(k,lv)=>{const a=A[lv]||1;return V==='A'?1/a:V==='B'?1/(B[lv]||1):V==='C'?(L[k]||1):V==='E'?({cai:3,raumuong:40/15,hanh:45/20}[k]||1):V==='D'?(L[k]||1/a):1};
+localStorage.clear();localStorage.setItem('mv3d-q','1');localStorage.setItem('mv2-lang','vi');localStorage.setItem('mv2-state',JSON.stringify({v:1,eco:2,split:1,qv2:1,seen:{hello:1,dress1:1},player:{av:1,name:'Bot',garden:'Bot'},steps:{intro_done:1},...(M==='cao'?{lv:12,xp:7500,xu:30000,exp:1,qd:Object.fromEntries([3,4,5,6,7,8,9,10,11,12].map(i=>[i,1]))}:{lv:1,xp:0,xu:150,exp:0}),inv:{rom:3},seeds:{cai:2,hanh:1},plots:{},realTime:true,spd:1,real:t0}))},[T0,V,+SD,M]);
+await p.goto('http://127.0.0.1:8777/mv2_nhip.html',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready&&window.__bot,null,{timeout:90000});
+const lvAt={},log=[];let last=T0;
+if(M!=='ngay'){const N=M==='dai'?480:M==='cao'?240:120;let im=0,cur=0,mx=0,h5=0,n5=0;for(let i=1;i<=N;i++){const t=T0+i*60e3;const r=await p.evaluate(([t,d])=>{window.__off(t);window.__stop=true;const B=window.__bot;B.setGap(60);const e=s=>window.__ev?window.__ev(s):null;const st0=B.stat();const c0=window.__cnt||0;B.step(60);B.visit(d);return {...B.stat(),c:window.__cnt-c0}},[t,i/1440]);await p.waitForTimeout(M==='dai'?8:25);if(!lvAt[r.lv])lvAt[r.lv]=i;if(r.lv>=5){n5++;h5+=r.c;if(!r.c){im++;cur++;mx=Math.max(mx,cur)}else cur=0}log.push([i,r.lv,r.xp,r.xu,r.c])}
+ const z=log[log.length-1];console.log(JSON.stringify({V,M,SD,lvAt,xp:z[2],xu:z[3],gio:[120,240,360,480].filter(q=>q<=N).map(q=>log[q-1].slice(1,4)),tuCap5:n5,phutDungKhong:im,dungLauNhat:mx,luotTay:h5,er:er.slice(0,3)}))}
+else{const VIS=[7.5,12.5,19.5];const x={};for(let d=0;d<18;d++)for(const v of VIS){const t=T0+d*864e5+(v-7.5)*36e5;const r=await p.evaluate(([t,dt,day])=>{window.__off(t);window.__stop=true;const B=window.__bot;B.setGap(5*3600);B.step(dt);B.visit(day);for(let k=0;k<3;k++){B.step(300);B.visit(day)}return B.stat()},[t,(t-last)/1000,d+v/24]);last=t;await p.waitForTimeout(250);if(!lvAt[r.lv])lvAt[r.lv]=+(d+v/24).toFixed(1);if(v===19.5&&[2,6,12,17].includes(d))x['n'+(d+1)]=[r.lv,r.xp,r.xu]}
+ console.log(JSON.stringify({V,M,SD,lvAt,x,er:er.slice(0,3)}))}
+await b.close()})().catch(e=>{console.log('LOI',V,M,e.message.slice(0,300));process.exit(1)});
