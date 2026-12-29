@@ -558,6 +558,10 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
 
+## Đợt B chế biến — hình bốn món, CHỜ ANH ARES DUYỆT (29/12/2026)
+
+Hình: `hinh196/dot-b.png`. Mô hình: `mon196-hinh.js` (chèn vô `IC119` ngay trước `return O;`): `mamca` (1A, hũ thủy tinh), `mamcaB` (1B, hũ sành; em nghiêng về bản này), `laumam`, `goixoai`, `gioqua`, và `gio` vẽ lại cho khớp giỏ quà. Trang thử: `python3 lab196.py` rồi `node lab196.js <thư mục>`. Chưa gắn gì vô game; cấp, giá, giờ nấu chưa chốt.
+
 ## v195 (29/12/2026) — chế biến "ba cửa", đợt A
 
 **ĐÃ LÊN LIVE 29/12**, anh Ares nhắn "Đẩy đi". `main` = `mietvuon2-online` = `07f9663`, nền `aae603b`, đủ 4 file nhạc. Trang thật 2.580.769 byte, giống từng byte bản dựng; mở bằng WebKit 393×660 không lỗi trang. Changelog: mục `ms2ybv8wmkh.111185`. `live/v194.html` → `fix195.py` (dùng `loai195-mon.js`, `loai195-luat.js`) → `live/v195.html`. Dựng: `bash va195.sh`.
