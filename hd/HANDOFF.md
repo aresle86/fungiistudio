@@ -11,7 +11,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 |---|---|
 | Bản live | **v196** (29/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
 | Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v196, khớp live, giống v196.html từng byte) (`live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **Anh Ares thử tiếng trên iPhone** (v191 sửa theo suy luận). Chế biến đợt B đã lên live (v196). **Đợt C** (`ke-hoach-che-bien.md`: lươn um, trê kho gừng, lăng nướng nghệ, khô cá dứa, bống tượng hấp; chờ anh gật, gửi hình trước), rồi chỗ tiêu xu và cấp 21–30. Rồi **cuống trái dừa treo cây bẹo** (anh nói để sau) — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
+| Việc kế tiếp | **Anh Ares thử tiếng trên iPhone** (v191 sửa theo suy luận). Chế biến đợt B đã lên live (v196). **Đợt C** (`ke-hoach-che-bien.md`: lươn um, trê kho gừng, lăng nướng nghệ, khô cá dứa, bống tượng hấp): hình đã duyệt, **bản thử v197 xong và kiểm đủ bộ, CHỜ ANH ARES GẬT SỐ rồi mới đẩy live**, rồi chỗ tiêu xu và cấp 21–30. Rồi **cuống trái dừa treo cây bẹo** (anh nói để sau) — mô hình `dua` trong bảng `ITEM` vẫn trơn không cuống, chưa hỏi anh (xem mục v190). Rồi **chốt hai điểm kinh tế** (món Tết không ai mua · thưởng mua chuộng ×2 · Bến bà con trả thấp hơn đơn NPC — xem mục dưới). Rồi **thêm cỡ màn ngắn vô bộ đo** — dọn 23 chỗ `sat` có sẵn ở 393×640 rồi thêm cỡ đó vô cổng bắt buộc, để máy đo thấy được màn điện thoại thiệt có thanh trình duyệt (xem mục v185). Rồi **chốt hướng cây cổ tích ở đình làng** — ý của người chơi, anh Ares thấy hay, em đã đề xuất ba hướng (xem mục dưới), chờ anh chọn. Rồi **chặng 3 của kho** (chưa bàn, chưa duyệt): hàng nút lọc (Tất cả · Rau · Trái · Cá · Khô · Món), có thể thêm ô tìm — anh Ares nói dùng thử v179 coi còn thấy thiếu không rồi tính. Rồi **cấp 21–30** theo `hd/ke-hoach-cap-21-30.md`, chặng A (Chợ huyện + tiệm may) trước |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v196**, bản 172, version id `1798528063-963a`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -558,7 +558,26 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
 
-## Đợt C chế biến — hình năm món cá quý, CHỜ ANH ARES DUYỆT (29/12/2026)
+## v197 · Đợt C chế biến — BẢN THỬ, CHƯA LÊN LIVE (29/12/2026)
+
+`live/v196.html` → `va197.sh` (`fix197.py`, `mon197-hinh.js`, `mon197-luat.js`) → `live/v197.html`. `live/vuon3d.html` vẫn là v196.
+
+| Món | Cấp | Nguyên liệu | Giờ | Giá | Khách quý trả |
+|---|---|---|---|---|---|
+| Cá trê kho gừng | 11 | 1 trê, 2 hành, 1 ớt, 1 đường, 1 củi | 40 phút | 155 | 235 |
+| Lươn um lá nhàu | 13 | 1 lươn, 1 dừa, 1 ớt, 1 củi | 45 phút | 190 | 285 |
+| Cá lăng nướng nghệ | 15 | 1 lăng, 2 khế, 1 ớt, 1 củi | 30 phút | 270 | 405 |
+| Bống tượng hấp xì dầu | 17 | 1 bống tượng, 3 hành, 1 ớt, 1 củi | 35 phút | 320 | 480 |
+| Khô cá dứa (nong) | 19 | 1 cá dứa, 1 muối | 10 giờ | 520 | 780 |
+
+- Gừng, nghệ, lá nhàu, xì dầu: Ngoại có sẵn, chỉ nằm trong tên và lời kể, không phải món đồ trong kho.
+- **Đơn khách quý** (`ordKhach`, cờ `o.kq`, bảng `KQM` món → cá): chỉ hỏi khi có con cá đó hoặc món đó trong kho và đã tới cấp; mỗi lúc một đơn, 1 món, trả ×1,5. Đơn thường, mâm cơm, ghe không đòi năm món này.
+- Khô cá dứa nằm trong nhóm đồ quý của gỏi xoài: tự tay chọn mới dùng.
+- Kiểm: `uiluat` 0; uicheck 360/390/1280 (có ba màn mới c-bep, c-nong, c-khach) sạch; `b-lau`, `b-lam` báo `sat` y hệt v196; `loai-cho`, `tang-qua-xin` chạy riêng thì sạch; t191–t197 chromium 0; t195–t197 webkit 0; tCay176 đạt hết.
+- `mophong197.js` (30 ngày; `MUA=nn|kho`, `BEP=1`): xu bán chợ từ −0,1% tới +0,8%. **Không tính tiền đơn khách quý.** Chưa thử trên iPhone thiệt.
+- Hình: `hinh197/trong-game.png`.
+
+### Hình năm món (anh Ares duyệt 29/12/2026: "Duyệt cả năm")
 
 Hình: `hinh197/dot-c.png`. Mô hình: `mon197-hinh.js` (`luonum`, `catrekho`, `langnuong`, `khocadua`, `bonghap`), CHƯA gắn vô game. Dựng trang thử: `python3 lab197.py`, chụp: `node lab197.js <thư mục>` (máy chủ `lp/` cổng 8777; chụp luôn năm góc).
 
