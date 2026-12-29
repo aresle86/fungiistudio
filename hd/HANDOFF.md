@@ -558,9 +558,23 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
 
-## Đợt B chế biến — hình bốn món, CHỜ ANH ARES DUYỆT (29/12/2026)
+## v196 (29/12/2026) — chế biến đợt B, bốn món vòng hai. CHƯA LÊN LIVE, chờ anh Ares coi số
 
-Hình: `hinh196/dot-b.png`. Mô hình: `mon196-hinh.js` (chèn vô `IC119` ngay trước `return O;`): `mamca` (1A, hũ thủy tinh), `mamcaB` (1B, hũ sành; em nghiêng về bản này), `laumam`, `goixoai`, `gioqua`, và `gio` vẽ lại cho khớp giỏ quà. Trang thử: `python3 lab196.py` rồi `node lab196.js <thư mục>`. Chưa gắn gì vô game; cấp, giá, giờ nấu chưa chốt.
+Anh duyệt hình: "Duyệt, lấy hũ sành" (`hinh196/dot-b.png`). Trong game: `hinh196/trong-game.png`. Dựng: `bash va196.sh` = `fix196.py` + `mon196-hinh.js` (mô hình; bản hũ thủy tinh bị cắt lúc vá) + `mon196-luat.js` (nhóm nguyên liệu, công thức).
+
+| Món | Cấp | Làm từ | Giờ | Giá gốc |
+|---|---|---|---|---|
+| Mắm cá đồng `mamca` (khạp) | 11 | 4 cá nhỏ, 2 muối | 20 giờ | 75 × 2 hũ |
+| Gỏi xoài khô cá `goixoai` (bếp, không tốn củi) | 12 | 1 khô cá, 1 xoài, 1 ớt | 12 phút | 185 |
+| Giỏ quà miệt vườn `gioqua` (hiên nhà, gói liền) | 16 | 1 giỏ, 3 món mứt sấy khác nhau | 0 | 360 |
+| Lẩu mắm `laumam` (bếp) | 18 | 1 hũ mắm, 1 cá thịt, 3 rau, 1 củi | 50 phút | 235 |
+
+- Nhóm mới trong `NHOM`: `hummam`, `khoca`, `mutsay` (`khac: 1` = mỗi loại một món, đếm theo loại). `SHEET.nl[m]` giờ là mảng, mỗi ô ghim một thứ, giỏ quà ghim ba (`nlChon`).
+- Khô, mắm làm bằng cá quý đem nấu tiếp thì tiền cộng thêm đi theo món mới (`dungNL`, `gbqLay`), bỏ hàng chờ thì trả lại (`qi[i].c`). Khạp cũng nhận đồ theo loại, tiền thêm nằm ở `jars[i].q`.
+- Đơn hàng tự đặt bốn món khi làm được. Máy chủ không có danh sách tên món nên không phải sửa Supabase.
+- Máy chơi thử 30 ngày (`mophong196.js`, không tính đơn hàng): cấp 11 +0,7%, 12 +0,4%, 14 +0,6%, 16 +2,3%, 18 +6,0%. Trong đó gỏi xoài chưa được nấu lần nào vì máy sấy hết xoài và phơi hết ớt trước.
+- Kiểm: `t196.js` (chromium, webkit), t191–t195, tCay176 đạt hết; uicheck 0. Bốn màn `b-khap, b-lau, b-gio, b-lam` nhét nhiều đồ vô kho, chạy chung thì `loai-cho`, `tang-qua-xin` báo `sat` giả (thẻ cuộn dưới thanh dính); chạy riêng là `{}`. `b-lau`, `b-lam` ở 390 cũng báo `sat` giả vì lý do đó.
+- `git fetch` ở máy này chỉ kéo nhánh dev: muốn coi live phải `git fetch origin +refs/heads/main:refs/remotes/origin/main` hay `git ls-remote`.
 
 ## v195 (29/12/2026) — chế biến "ba cửa", đợt A
 
