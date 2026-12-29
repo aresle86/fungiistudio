@@ -47,6 +47,8 @@ Năm luật đi kèm:
 
 ### Đợt A: mở rộng món đang có (không thêm món, không thêm mô hình)
 
+**Đã dựng ở v195 (29/12/2026).** Chỗ khác bản này: xem HANDOFF mục v195.
+
 | Món đang có | Bây giờ đòi | Đổi thành |
 |---|---|---|
 | Khô cá đồng | 6 loài cá nhỏ | 10 loài cá nhỏ |
