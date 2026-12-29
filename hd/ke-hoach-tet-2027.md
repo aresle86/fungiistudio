@@ -1,4 +1,4 @@
-# Kế hoạch mùa Tết 2027 — soạn 28/12/2026. Đợt 1 đã duyệt và làm ở v193, đợt 2 chờ hình
+# Kế hoạch mùa Tết 2027 — soạn 28/12/2026. Đợt 1 đã duyệt và làm ở v193, đợt 2 lên live ở v194 (29/12/2026)
 
 Mùa Tết trong game: 30/1 (23 tháng Chạp) tới hết 15/2 (mùng 10), 17 ngày. Mùng 1 là 6/2.
 
