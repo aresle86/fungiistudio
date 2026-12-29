@@ -1,4 +1,4 @@
-# Chỗ tiêu xu và cấp 21–30 (soạn 29/12/2026, anh Ares duyệt hướng 29/12; hình đợt 1 duyệt 29/12: "Duyệt hết"; bản thử v198 đã gắn, giá chờ anh chốt)
+# Chỗ tiêu xu và cấp 21–30 (soạn 29/12/2026, anh Ares duyệt hướng 29/12; hình đợt 1 duyệt 29/12: "Duyệt hết"; đợt 1 LIVE ở v198 29/12, giá đợt 1 đã chốt; giá đợt 2–4 chưa chốt)
 
 Thay cho phần thứ tự làm và bảng cấp trong `ke-hoach-cap-21-30.md` (21/11). Bốn nguyên tắc và mục "không nên làm" của bản đó vẫn giữ.
 

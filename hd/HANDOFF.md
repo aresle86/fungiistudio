@@ -9,10 +9,10 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 | Thứ | Ở đâu / trạng thái |
 |---|---|
-| Bản live | **v197** (29/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v197, khớp live, giống v197.html từng byte) (`live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **v198 đang là BẢN THỬ, chưa lên live** (áo dài, khăn đóng, mấn, tiệm chụp hình): chờ anh Ares chốt giá rồi cho đẩy. Ngoài ra: anh Ares thử tiếng trên iPhone (v191 sửa theo suy luận); sau v198 là đợt 2–4 trong **`ke-hoach-tieu-xu.md`** |
-| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v197**, bản 173, version id `1798536099-c8c5`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
+| Bản live | **v198** (29/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v198, khớp live, giống v198.html từng byte) (`live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | v198 (áo dài, tiệm chụp hình) đã live 29/12, giá anh Ares chốt. **Anh Ares thử trên iPhone thật** (tiếng: v191 sửa theo suy luận; tiệm chụp hình chưa thử máy thật). Tiếp theo: làm hình đợt 2 (cồn nổi, cấp 26) rồi đợt 3–4 trong **`ke-hoach-tieu-xu.md`** |
+| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v198**, bản 174, version id `1798559728-c049`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
 | Rà nhiệm vụ theo cấp v101: quyết định, kết quả bot (Claude Doc) | https://claude.ai/artifact/7dy5ceisV6jpudW7E4KFsm |
@@ -1346,11 +1346,12 @@ Không đụng tới xu, số cá, thời gian. **Chỉ là chữ trên bảng.*
 - Kiểm sau khi dọn: 0 đường theo dõi treo; chạy lại y phép lọc của `mv2_suggest` cho 5 người đang chơi → số dòng gợi ý = số người khác nhau; `group by follower, followee having count(*) > 1` → **rỗng**.
 - Muốn bỏ sao lưu khi đã yên tâm: `drop table mv2_farms_bak_21_11, mv2_follows_bak_21_11;` — **chỉ khi Ares cho phép**.
 
-## v198 (29/12/2026, BẢN THỬ, chưa live) — áo dài, khăn đóng, mấn, tiệm chụp hình
+## v198 (29/12/2026, LIVE) — áo dài, khăn đóng, mấn, tiệm chụp hình
 
-- Dựng: `bash va198.sh` = `fix198.py live/v197.html live/v198.html` (chèn `hinh198.py` + `mon198-hinh.js` là phần mô hình, `mon198-luat.js` là phần luật). Hình anh Ares duyệt 29/12: "Duyệt hết". **Giá chưa chốt:** áo dài 15.000 (14 tiếng, kèm quần trắng) · khăn đóng, mấn 3.000 · chụp 1.000 · khung gỗ 5.000 · khung cẩn xà cừ 20.000 · khung tre có sẵn. Đổi giá ở `ADV`, `TMN`, `TMNG` (trong `fix198.py`) và `HK` (trong `mon198-luat.js`).
+- Dựng: `bash va198.sh` = `fix198.py live/v197.html live/v198.html` (chèn `hinh198.py` + `mon198-hinh.js` là phần mô hình, `mon198-luat.js` là phần luật). Hình anh Ares duyệt 29/12: "Duyệt hết". **Giá anh Ares chốt 29/12 ("Lên"):** áo dài 15.000 (14 tiếng, kèm quần trắng) · khăn đóng, mấn 3.000 · chụp 1.000 · khung gỗ 5.000 · khung cẩn xà cừ 20.000 · khung tre có sẵn. Đổi giá ở `ADV`, `TMN`, `TMNG` (trong `fix198.py`) và `HK` (trong `mon198-luat.js`).
 - Tiệm may, cấp 23: `TMK`/`TMN` có thêm ô cuối là cấp mở, `tmDo()`/`tmNon()` lọc; chưa tới cấp thì không hiện, cả vải cũng vậy (bỏ dòng "cấp N"). Ngoại có thêm chỗ `ST.ng.w.non`: 'la', 'bui' hoặc 'non_khandong'; mặc áo dài mà chưa chọn thì búi tóc.
 - Tiệm chụp hình, cấp 25: `ST.hinh = { ds, treo, kh, own, n }`, mỗi tấm chỉ cất **đồ đang bận** (chừng 400 chữ), lúc coi mới vẽ lại (`hkURL`, nhớ 40 tấm). Tối đa 24 tấm, tấm cũ nhất không treo thì rút. Đổi mô hình nhân vật thì hình cũ cũng đổi theo.
 - Khung treo: `hkFrame()` ở vách hông, tấm kỷ niệm 30 bữa dời qua bên kia cửa sổ khi có hình treo. Bạn ghé vườn thấy hình, bấm vô không mở album.
 - Album vẽ mỗi nhịp một tấm (`hkVe`): 24 tấm trên máy chậm gấp 4 từ khựng 998 ms còn 38 ms.
 - Kiểm: `t198.js` (chromium, webkit), `t198k.js` (ghé vườn bạn), `t191`–`t197`, `tCay176`, `uiluat` 0, `uicheck` có 6 màn `a-*`. `t197.js` phần khách từng trượt hên xui vì quên dọn đơn thử, đã sửa trong bài kiểm tra; game không lỗi.
+- **Đẩy xong 29/12:** anh Ares nhắn "Lên". `main` = `mietvuon2-online` = `dfd36db`, chỉ đổi `mietvuon2/index.html`; trang thật khớp từng byte, WebKit mở không lỗi. Artifact game `1798559728-c049`, Doc changelog rev 196, mục v198 id `ms2ybv8wmkh.112701`.
