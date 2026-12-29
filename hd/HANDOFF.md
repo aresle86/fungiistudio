@@ -558,6 +558,15 @@ Creative director, chạy Fungii Studio (TP.HCM). Mạnh về concept, hình ả
 
 **Và đã kiểm thẳng cấu hình GitHub Pages** (`gh api repos/aresle86/fungiistudio/pages`): `source: {branch: main, path: /}`, `cname: fungiistudio.com`. Tức **chỉ `main` mới là nhánh phục vụ trang web**; `mietvuon2-online` không phải nhánh Pages, chỉ là ref thứ hai mà quy trình xưa giờ vẫn đẩy kèm cho bằng `main`. Lần này nó đang tụt lại ở `c08a86c` (vì phiên Shot Lab chỉ đẩy `main`), đẩy xong thì nó đi thẳng tới `e20d625`, mang theo luôn mấy commit Shot Lab — không sao, vì nó không phục vụ gì. Sau khi đẩy đã kiểm `https://fungiistudio.com/shotlab/` ra **HTTP 200, 204.980 byte đúng y trước khi đẩy** (lần đo đầu ra 503 là lúc GitHub đang dựng lại, đo lại năm lần đều 200), và `git ls-tree main -- shotlab/` còn đủ 7 file.
 
+## Đợt C chế biến — hình năm món cá quý, CHỜ ANH ARES DUYỆT (29/12/2026)
+
+Hình: `hinh197/dot-c.png`. Mô hình: `mon197-hinh.js` (`luonum`, `catrekho`, `langnuong`, `khocadua`, `bonghap`), CHƯA gắn vô game. Dựng trang thử: `python3 lab197.py`, chụp: `node lab197.js <thư mục>` (máy chủ `lp/` cổng 8777; chụp luôn năm góc).
+
+- Kế hoạch ghi "lươn um nước dừa" nhưng lời Ngoại trong game là "um lá nhàu", nên món là lươn um lá nhàu, nước cốt dừa.
+- `ca3(p, o)` dựng cá nguyên con hay khúc cắt (`u0`, `u1`), dùng lại được cho món cá khác.
+- Đã bỏ: lươn khoanh nguyên con có vằn (giống rắn), khô cá dứa bung cánh (giống lá), đuôi cá trê dựng trong ơ (giống cái vá).
+- Anh duyệt xong mới tính cấp, giá, giờ, nguyên liệu và gắn cho khách quý đặt.
+
 ## v196 (29/12/2026) — chế biến đợt B, bốn món vòng hai. ĐÃ LÊN LIVE (main 528e498), anh Ares coi số rồi nhắn "Đẩy đi"
 
 Anh duyệt hình: "Duyệt, lấy hũ sành" (`hinh196/dot-b.png`). Trong game: `hinh196/trong-game.png`. Dựng: `bash va196.sh` = `fix196.py` + `mon196-hinh.js` (mô hình; bản hũ thủy tinh bị cắt lúc vá) + `mon196-luat.js` (nhóm nguyên liệu, công thức).
