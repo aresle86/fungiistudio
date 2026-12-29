@@ -1,5 +1,7 @@
 # Kế hoạch phát triển tới cấp 30 (21/11/2026, chờ anh Ares chốt)
 
+> **29/12/2026:** bảng cấp và thứ tự làm đã có bản mới ở `ke-hoach-tieu-xu.md`. Câu "chưa ai chơi tới cấp 21" không còn đúng.
+
 Dựa trên: bản soi của chuyên gia dev game + chuyên gia tâm lý người chơi (21/11), cộng cách làm của mấy game cùng thể loại đang chạy. Anh Ares quyết giữ trần cấp 30.
 
 Mọi số trong hồ sơ này **chưa chốt**. Mục "Số cần anh chốt" ở cuối.
