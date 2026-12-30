@@ -40,6 +40,12 @@ Không món nào sinh lời. Góp từng phần được, góp bao nhiêu cũng 
 
 Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người chơi chăm) Ngoại kể một chuyện và cho một món nhỏ để bày. Không thêm cấp 31.
 
+### Đợt 2: hình cồn nổi (30/12/2026, CHỜ anh Ares duyệt)
+
+- Hình: `hinh199/1-con-noi.png`, `hinh199/2-chi-tiet.png`. Mô hình: `mon199-hinh.js`; chụp: `lab199.js` (trang thử `lp/mv2_lab199.html` = v198 + uihook, nới giới hạn kéo máy `Math.min(10, tg.z)` thành 26); ráp bảng: `bang199.js`.
+- Chỗ đặt: sông cái mở từ z = 14,1 (sau 12 ô bên kia rạch), dùng ô trống cuối của `HOLES`; tâm cồn (3,4 · 21,0); 6 khoảnh, mỗi khoảnh 2×2 ô.
+- Còn phải quyết khi gắn: sông cái hiện từ cấp nào, nút đi tới cồn, gom lưới và đo máy nóng trên điện thoại. Giá sáu khoảnh chưa chốt.
+
 ## 4. Cần anh chốt
 
 1. Hướng và thứ tự bốn đợt.
