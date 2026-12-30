@@ -1,4 +1,4 @@
-# Chỗ tiêu xu và cấp 21–30 (soạn 29/12/2026, anh Ares duyệt hướng 29/12; hình đợt 1 duyệt 29/12: "Duyệt hết"; đợt 1 LIVE ở v198 29/12, giá đợt 1 đã chốt; giá đợt 2–4 chưa chốt)
+# Chỗ tiêu xu và cấp 21–30 (soạn 29/12/2026, anh Ares duyệt hướng 29/12; hình đợt 1 duyệt 29/12: "Duyệt hết"; đợt 1 LIVE ở v198 29/12, giá đợt 1 đã chốt; đợt 2 LIVE ở v199 30/12, giá đợt 2 đã chốt; giá đợt 3–4 chưa chốt)
 
 Thay cho phần thứ tự làm và bảng cấp trong `ke-hoach-cap-21-30.md` (21/11). Bốn nguyên tắc và mục "không nên làm" của bản đó vẫn giữ.
 
@@ -44,7 +44,7 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 
 - Hình: `hinh199/1-con-noi.png`, `hinh199/2-chi-tiet.png`. Mô hình: `mon199-hinh.js`; chụp: `lab199.js` (trang thử `lp/mv2_lab199.html` = v198 + uihook, nới giới hạn kéo máy `Math.min(10, tg.z)` thành 26); ráp bảng: `bang199.js`.
 - Chỗ đặt: sông cái mở từ z = 14,1 (sau 12 ô bên kia rạch), dùng ô trống cuối của `HOLES`; tâm cồn (3,4 · 21,0); 6 khoảnh, mỗi khoảnh 2×2 ô.
-- Đã gắn vô bản thử v199 (xem HANDOFF): sông cái với cồn hiện từ cấp 26, nút Ra cồn dưới nút Sắp vườn. **Giá sáu khoảnh chưa chốt**, đang để đề xuất 30.000 · 40.000 · 55.000 · 70.000 · 90.000 · 115.000.
+- LIVE ở v199 ngày 30/12 (xem HANDOFF): sông cái với cồn hiện từ cấp 26, nút Ra cồn dưới nút Sắp vườn. **Giá sáu khoảnh anh Ares chốt 30/12:** 30.000 · 40.000 · 55.000 · 70.000 · 90.000 · 115.000.
 
 ## 4. Cần anh chốt
 

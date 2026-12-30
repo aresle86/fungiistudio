@@ -9,10 +9,10 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 | Thứ | Ở đâu / trạng thái |
 |---|---|
-| Bản live | **v198** (29/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v198, khớp live, giống v198.html từng byte) (`live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | v198 (áo dài, tiệm chụp hình) đã live 29/12, giá anh Ares chốt. **Anh Ares thử trên iPhone thật** (tiếng: v191 sửa theo suy luận; tiệm chụp hình chưa thử máy thật). Tiếp theo: làm hình đợt 2 (cồn nổi, cấp 26) rồi đợt 3–4 trong **`ke-hoach-tieu-xu.md`** |
-| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v198**, bản 174, version id `1798559728-c049`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
+| Bản live | **v199** (30/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v199, khớp live, giống v199.html từng byte) (`live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | v199 (cồn nổi) đã live 30/12, giá anh Ares chốt. **Anh Ares thử trên iPhone thật** (tiếng: v191 sửa theo suy luận; tiệm chụp hình và cồn nổi chưa thử máy thật). Tiếp theo: làm hình đợt 3 (nhà ba gian, cấp 27) rồi đợt 4 trong **`ke-hoach-tieu-xu.md`** |
+| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v199**, bản 175, version id `1798644597-6b25`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
 | Rà nhiệm vụ theo cấp v101: quyết định, kết quả bot (Claude Doc) | https://claude.ai/artifact/7dy5ceisV6jpudW7E4KFsm |
@@ -1356,10 +1356,11 @@ Không đụng tới xu, số cá, thời gian. **Chỉ là chữ trên bảng.*
 - Kiểm: `t198.js` (chromium, webkit), `t198k.js` (ghé vườn bạn), `t191`–`t197`, `tCay176`, `uiluat` 0, `uicheck` có 6 màn `a-*`. `t197.js` phần khách từng trượt hên xui vì quên dọn đơn thử, đã sửa trong bài kiểm tra; game không lỗi.
 - **Đẩy xong 29/12:** anh Ares nhắn "Lên". `main` = `mietvuon2-online` = `dfd36db`, chỉ đổi `mietvuon2/index.html`; trang thật khớp từng byte, WebKit mở không lỗi. Artifact game `1798559728-c049`, Doc changelog rev 196, mục v198 id `ms2ybv8wmkh.112701`.
 
-## v199 (30/12/2026, BẢN THỬ, CHƯA LIVE) — cồn nổi (tiêu xu đợt 2)
+## v199 (30/12/2026, LIVE) — cồn nổi (tiêu xu đợt 2)
 
-- Dựng: `bash va199.sh` = `fix199.py live/v198.html live/v199.html`; chèn `mon199-dat.js` (ô đất, giá), `mon199-hinh.js` (mô hình), `mon199-luat.js` (mua, bảng, nút, máy quay). Anh Ares duyệt hình 30/12. **Giá chờ anh chốt** (mảng `CON.gia`).
+- Dựng: `bash va199.sh` = `fix199.py live/v198.html live/v199.html`; chèn `mon199-dat.js` (ô đất, giá), `mon199-hinh.js` (mô hình), `mon199-luat.js` (mua, bảng, nút, máy quay). Anh Ares duyệt hình 30/12. **Giá anh Ares chốt 30/12 ("Lên"):** 30.000 · 40.000 · 55.000 · 70.000 · 90.000 · 115.000 (mảng `CON.gia`).
 - 24 ô `E1`–`E24` nằm trong `CONP`, KHÔNG nằm trong `PLOTS`: vườn chưa có cồn không tốn gì, sổ lưu không phình. Khoảnh đã mua ghi ở `ST.con` (danh sách 0–5), không tính vô `coOwn` nên giá sân cỏ không đổi. `blockN` chặn món lớn nằm vắt hai khoảnh. Hàm nào của Sắp vườn cần thấy cồn thì dùng `conPL()` thay `PLOTS`.
 - Từ cấp 26: sông cái, cồn, nút Ra cồn, máy kéo ra tới z = 26, bóng nắng đi theo (`conBong`). Khách ghé vườn thấy cồn, không thấy biển giá, không mua được. Sắp vườn ngoài cồn: túi chỉ hiện đồ kiểng, có nút Về vườn / Ra cồn trên thanh.
 - Đo (điện thoại giả lập, CPU chậm 4 lần, `do199.js`): ở nhà 277 lệnh vẽ (v198: 270), ngoài cồn đủ đồ 161; khung giữa ~16,5 ms cả hai bản. Chưa đo trên iPhone thật.
 - Kiểm: `t199.js` 33 mục × Chromium, WebKit đạt; t191–t198, t198k, tCay176 đạt; `uicheck` 390 còn 3 `sat` cũ (b-lau, b-lam), màn cồn 0 lỗi ở 390, 820, 1280.
+- **Đẩy xong 30/12:** anh Ares nhắn "Lên". `main` = `mietvuon2-online` = `3bd17de`, chỉ đổi `mietvuon2/index.html`; trang thật khớp từng byte, WebKit mở không lỗi. Artifact game `1798644597-6b25`, Doc changelog rev 197, mục v199 id `ms2ybv8wmkh.113233`.
