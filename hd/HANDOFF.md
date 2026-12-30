@@ -1355,3 +1355,11 @@ Không đụng tới xu, số cá, thời gian. **Chỉ là chữ trên bảng.*
 - Album vẽ mỗi nhịp một tấm (`hkVe`): 24 tấm trên máy chậm gấp 4 từ khựng 998 ms còn 38 ms.
 - Kiểm: `t198.js` (chromium, webkit), `t198k.js` (ghé vườn bạn), `t191`–`t197`, `tCay176`, `uiluat` 0, `uicheck` có 6 màn `a-*`. `t197.js` phần khách từng trượt hên xui vì quên dọn đơn thử, đã sửa trong bài kiểm tra; game không lỗi.
 - **Đẩy xong 29/12:** anh Ares nhắn "Lên". `main` = `mietvuon2-online` = `dfd36db`, chỉ đổi `mietvuon2/index.html`; trang thật khớp từng byte, WebKit mở không lỗi. Artifact game `1798559728-c049`, Doc changelog rev 196, mục v198 id `ms2ybv8wmkh.112701`.
+
+## v199 (30/12/2026, BẢN THỬ, CHƯA LIVE) — cồn nổi (tiêu xu đợt 2)
+
+- Dựng: `bash va199.sh` = `fix199.py live/v198.html live/v199.html`; chèn `mon199-dat.js` (ô đất, giá), `mon199-hinh.js` (mô hình), `mon199-luat.js` (mua, bảng, nút, máy quay). Anh Ares duyệt hình 30/12. **Giá chờ anh chốt** (mảng `CON.gia`).
+- 24 ô `E1`–`E24` nằm trong `CONP`, KHÔNG nằm trong `PLOTS`: vườn chưa có cồn không tốn gì, sổ lưu không phình. Khoảnh đã mua ghi ở `ST.con` (danh sách 0–5), không tính vô `coOwn` nên giá sân cỏ không đổi. `blockN` chặn món lớn nằm vắt hai khoảnh. Hàm nào của Sắp vườn cần thấy cồn thì dùng `conPL()` thay `PLOTS`.
+- Từ cấp 26: sông cái, cồn, nút Ra cồn, máy kéo ra tới z = 26, bóng nắng đi theo (`conBong`). Khách ghé vườn thấy cồn, không thấy biển giá, không mua được. Sắp vườn ngoài cồn: túi chỉ hiện đồ kiểng, có nút Về vườn / Ra cồn trên thanh.
+- Đo (điện thoại giả lập, CPU chậm 4 lần, `do199.js`): ở nhà 277 lệnh vẽ (v198: 270), ngoài cồn đủ đồ 161; khung giữa ~16,5 ms cả hai bản. Chưa đo trên iPhone thật.
+- Kiểm: `t199.js` 33 mục × Chromium, WebKit đạt; t191–t198, t198k, tCay176 đạt; `uicheck` 390 còn 3 `sat` cũ (b-lau, b-lam), màn cồn 0 lỗi ở 390, 820, 1280.
