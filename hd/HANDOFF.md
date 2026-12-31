@@ -11,7 +11,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 |---|---|
 | Bản live | **v203** (31/12/2026, gồm cả v202), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
 | Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v203, khớp live, giống v203.html từng byte) (`live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`; `live/v200.html` → `va201.sh` → `live/v201.html`; `live/v199.html` → `va200.sh` → `live/v200.html`; `live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **v202 + v203 đã LIVE 31/12** ("Đẩy đi"; xem mục 1.1). Tiếp theo: **đình làng, bản thử v204 xong 31/12** (mục 1.0), máy chủ đã tạo và thử xong, chờ anh Ares nói "Đẩy đi". Kế đó: **cách bán ở chợ** (anh Ares chê 31/12: muốn dừng ở 10 để khỏi hạ giá mà phải bấm từng cái), hình đề xuất `hinh205/1-cach-ban.png` (`lab205.js`), chờ anh chọn A hay B. Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
+| Việc kế tiếp | **v202 + v203 đã LIVE 31/12** ("Đẩy đi"; xem mục 1.1). Tiếp theo: **đình làng, bản thử v204 xong 31/12** (mục 1.0), máy chủ đã tạo và thử xong, chờ anh Ares nói "Đẩy đi". **Cách bán ở chợ: bản thử v205 xong 31/12** (mục 1.00, nằm trên v204 nên lên live là lên cả hai). Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v203**, bản 178, version id `1798703792-1cb4`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -20,6 +20,16 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Lời Ngoại | Project: `claude/mietvuon/loi-thoai-ngoai.md` |
 
 **Luôn bắt đầu bằng:** `git fetch`, so `hd/live/vuon3d.html` với live (`mietvuon2/index.html` trên `main`). Nếu live đi trước thì lấy nguồn từ live (cách cắt ở mục 3.4) rồi mới vá.
+
+### 1.00 v205, bấm là bán (BẢN THỬ, chưa live, 31/12/2026)
+
+`live/v204.html` → `va205.sh` (`fix205.py`) → `live/v205.html`. Kiểm: `t205.js <trang> <thư mục hình> [chromium|webkit] [a|b]`.
+
+- Anh Ares không lấy thanh kéo (cách A) lẫn cách B: "cảm giác bấm bán như cũ sướng hơn", chỉ cần số lượng hợp lý 1 · 5 · 10.
+- Thanh bán ở Chợ: Bán 1, Bán 5, Bán 10, Hết. Bấm là bán liền, thanh nằm yên để bấm tiếp, hết hàng mới đóng. Bỏ nút Nửa, Đồ dư và nút Bán lớn. Bán phần dư nhiều món thì vẫn ở Dọn kho (giữ nguyên, chưa đổi theo mức giữ giá).
+- Số ô chốt lúc mở món (`SHEET.ban.o`), bán vơi thì ô mờ chứ không dời: bấm liên tay không trúng nhầm Hết. Vừa bán hết thì `K2NGU` chặn cú bấm dư, khỏi mở và bán nhầm món nằm dưới.
+- Món quý không có nút Hết. Nút nào vượt mức giữ giá thì số tiền đổi màu.
+- Luật giá không đổi.
 
 ### 1.0 v204, đình làng (BẢN THỬ, chưa live, 31/12/2026)
 
