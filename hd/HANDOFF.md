@@ -11,7 +11,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 |---|---|
 | Bản live | **v199** (30/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
 | Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v199, khớp live, giống v199.html từng byte) (`live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | v199 (cồn nổi) đã live 30/12, giá anh Ares chốt. **Anh Ares thử trên iPhone thật** (tiếng: v191 sửa theo suy luận; tiệm chụp hình và cồn nổi chưa thử máy thật). Hình đợt 3 (nhà ba gian, cấp 27) đã làm xong 30/12, CHỜ anh duyệt rồi mới gắn; sau đó đợt 4, trong **`ke-hoach-tieu-xu.md`** |
+| Việc kế tiếp | v199 (cồn nổi) đã live 30/12, giá anh Ares chốt. **Anh Ares thử trên iPhone thật** (tiếng: v191 sửa theo suy luận; tiệm chụp hình và cồn nổi chưa thử máy thật). Đợt 3 (nhà ba gian, cấp 27): anh duyệt hình 31/12, bản thử **v200** xong, CHỜ anh chốt giá, giờ thợ làm rồi mới đẩy live; sau đó đợt 4, trong **`ke-hoach-tieu-xu.md`** |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v199**, bản 175, version id `1798644597-6b25`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -1364,3 +1364,10 @@ Không đụng tới xu, số cá, thời gian. **Chỉ là chữ trên bảng.*
 - Đo (điện thoại giả lập, CPU chậm 4 lần, `do199.js`): ở nhà 277 lệnh vẽ (v198: 270), ngoài cồn đủ đồ 161; khung giữa ~16,5 ms cả hai bản. Chưa đo trên iPhone thật.
 - Kiểm: `t199.js` 33 mục × Chromium, WebKit đạt; t191–t198, t198k, tCay176 đạt; `uicheck` 390 còn 3 `sat` cũ (b-lau, b-lam), màn cồn 0 lỗi ở 390, 820, 1280.
 - **Đẩy xong 30/12:** anh Ares nhắn "Lên". `main` = `mietvuon2-online` = `3bd17de`, chỉ đổi `mietvuon2/index.html`; trang thật khớp từng byte, WebKit mở không lỗi. Artifact game `1798644597-6b25`, Doc changelog rev 197, mục v199 id `ms2ybv8wmkh.113233`.
+
+## v200 (31/12/2026, BẢN THỬ, CHƯA lên live) — nhà ba gian (tiêu xu đợt 3)
+
+- Dựng: `bash va200.sh` = `fix200.py live/v199.html live/v200.html`; chèn `mon200-hinh.js` (mô hình `nha3(1|2|3)`), `anh200.json` (hình trong bảng, chụp bằng `anh200.js` từ chính mô hình; đổi mô hình thì chạy lại `anh200.js` rồi `va200.sh`), `mon200-luat.js` (mua, chờ thợ, bảng, chạm nhà).
+- Luật: cấp 27, sổ `ST.nbg = { n: 0..3, b: { t, help } | null, mo }`. Giá `NBG.gia`, giờ `NBG.h`, bạn ghé phụ bớt tối đa `NBG.help` tiếng. **Giá 60.000 · 120.000 · 180.000 và giờ 6 · 10 · 8 còn chờ anh Ares chốt.** Chạm vô nhà mở bảng "Nhà mình"; bong bóng trên mái chỉ hiện khi đủ xu và chưa mở bảng ở chặng đó. Không có món nào sinh lời.
+- Nhà cũ (`NHA0`, gồm cả đống củi) và bếp cũ (`BEPW.g`) tách khỏi phần gộp cố định, gộp riêng để giấu được. Hai ngọn đèn hiên để ngoài, đổi nhà chỉ dời chỗ (thêm bớt đèn là máy phải dựng lại hết màu). Không gọi `lamp()` thêm khi game đang chạy.
+- Theo nhà mới còn có: khung hình vách hông (`YR.at`, `HKA`), câu đối và đèn lồng Tết (`nbgTreo`), khói mái (`SMK0`), khói và vùng chạm bếp.
