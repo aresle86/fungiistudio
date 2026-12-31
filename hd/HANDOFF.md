@@ -25,11 +25,11 @@ Nhật ký từng bản từ v106 tới v205, cách dựng và lý do: `HANDOFF-
 ## 2. Việc còn mở
 
 **Chờ anh Ares**
+- **v206 bản thử (31/12, chưa live)**: anh chê Dọn kho bắt bán hết, không phân biệt gác bếp với kho lu, gác bếp quá chật. `fix206.py`, `va206.sh`, `t206.js`, hình `hinh206/1-don-kho-moi.png`. Tờ Dọn kho có hai thẻ Kho lu / Gác bếp, mở đúng chỗ đang chật (`K2S`, `SHEET.s`), chạm món rồi bán 1 · 5 · 10 · Hết như chợ; "Nhờ Ngoại" (`k2Nhanh`) bán phần dư, mỗi món tối đa 10 để giá không hạ. Chợ và Sổ kho chia hai khúc (`k2Chia`). **Số chờ anh chốt:** mỗi kệ gác bếp +20 (cũ 10 rồi 15), mua thêm hoài như lu (cũ dừng ở 10 kệ, 145 chỗ), giá kệ giữ cách tính 150 + 100 mỗi kệ. Lý do: bốn vườn cấp 22 trở lên đều đã mua đủ 10 kệ, gác dùng 118 tới 144 trên 145, từng có 57 tới 63 loại đồ trên gác.
 - Thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ (bấm là bán), đi thăm, đình làng.
-- Dọn kho chỉ bán tới mức còn giữ giá: đề xuất 31/12, anh chưa trả lời.
 - Hai chỗ giá (nêu 2/12): thưởng "Chợ cần hôm nay" ×2 đang cao hơn mọi đường bán khác; Bến bà con (×1,05 tới ×1,25) thấp hơn đơn hàng xóm (×1,3).
 - Vườn thử cũ trên máy chủ: coi 31/12 còn 50 vườn, bản cất ngày 21/11 (`mv2_farms_bak_21_11`) có 161, vậy là đã dọn rồi. Còn ba vườn TEST của đình làng.
-- Tép bạc dồn nhiều: từ v195 mỗi bụi lục bình vớt lên kèm 1 tép (`tepDinh`), tối đa 4 bụi mỗi lần quay lại, không có trần. Có người chơi tới 77 con (31/12), không phải lỗi dữ liệu. Đề xuất: kho đã có 20 tép thì lục bình thôi kèm tép, chờ anh chốt.
+- Tép bạc dồn nhiều: từ v195 mỗi bụi lục bình vớt lên kèm 1 tép (`tepDinh`), tối đa 4 bụi mỗi lần quay lại, không có trần. Có người chơi tới 77 con (31/12), không phải lỗi dữ liệu. Anh chốt 31/12: để vậy, không đặt trần.
 - Gói Supabase đang Free, anh quyết trước khi quảng bá rộng.
 
 **Để làm sau**
