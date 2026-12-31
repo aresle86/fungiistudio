@@ -1,5 +1,5 @@
--- v204: đình làng, cả xóm góp chung. BẢN NHÁP, CHƯA CHẠY TRÊN MÁY CHỦ (chờ anh Ares cho phép).
--- Thêm bốn bảng mới và hai hàm mới. Không sửa bảng cũ, không đụng vườn của ai.
+-- v204: đình làng, cả xóm góp chung. Anh Ares cho tạo 31/12/2026 ("Tạo đi").
+-- Thêm bốn bảng mới và sáu hàm mới (game chỉ gọi được hai). Không sửa bảng cũ, không đụng vườn của ai.
 -- Vườn TEST (mv2_is_test) nằm ở xóm 0, vườn thật ở xóm 1.
 
 create table if not exists public.mv2_dinh (
@@ -116,7 +116,7 @@ begin
   d := mv2_dinh_toi(xm);                                     -- khoá dòng của xóm: hai nhà góp cùng lúc thì xếp hàng
   if p_kind in ('cay', 'ca') then
     if d.st < 2 then raise exception 'dinh: chua mo'; end if;
-    if not (case p_kind when 'cay' then p_k = any (array['vusua', 'khevang', 'duahau', 'tretramdot', 'traucau', 'sodua']) else p_k = any (array['cadua', 'hu', 'rodauvang', 'locbong', 'caho']) end) then raise exception 'dinh: la'; end if;
+    if p_k is null or not (case p_kind when 'cay' then p_k = any (array['vusua', 'khevang', 'duahau', 'tretramdot', 'traucau', 'sodua']) else p_k = any (array['cadua', 'hu', 'rodauvang', 'locbong', 'caho']) end) then raise exception 'dinh: la'; end if;
     insert into mv2_dinh_ten (xom, farm, kind, k) values (xm, v, p_kind, p_k) on conflict do nothing;
     return json_build_object('n', 0, 'xem', mv2_dinh_ve(xm, v));
   end if;

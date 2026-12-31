@@ -72,7 +72,7 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 
 **Máy chủ:** thêm bảng mới và hai hàm mới (coi đình, góp), không sửa bảng cũ, không đổi cách lưu vườn. Mỗi lần góp có số riêng: rớt mạng giữa chừng rồi gửi lại thì không mất xu, không tính hai lần. Vườn `TEST` dùng đình riêng. Không có mạng thì coi được hình đình lần cuối, chưa góp được. Xu nằm trong máy người chơi nên máy chủ không kiểm được túi tiền; mức 40% cũng chặn luôn chuyện góp bậy số lớn. **Chỉ tạo bảng thật sau khi anh Ares cho phép riêng.**
 
-**31/12: bản thử v204 với máy chủ giả đã xong** (`mon204-canh.js`, `mon204-goc.js`, `t204.js`), phần máy chủ soạn ở `sql/mv2_dinh.sql`, chưa chạy.
+**31/12: bản thử v204 với máy chủ giả đã xong** (`mon204-canh.js`, `mon204-goc.js`, `t204.js`), phần máy chủ `sql/mv2_dinh.sql` đã tạo và thử bằng vườn TEST cùng ngày.
 
 **Thứ tự:** hình năm chặng → anh duyệt → bản thử với máy chủ giả → anh cho tạo bảng → thử bằng vườn TEST → chốt giá → live.
 
