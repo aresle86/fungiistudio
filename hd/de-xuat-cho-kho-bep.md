@@ -1,4 +1,4 @@
-# Món thiếu nguyên liệu, chợ và kho rối (31/12/2026, CHỜ anh Ares duyệt)
+# Món thiếu nguyên liệu, chợ và kho rối (31/12/2026, anh Ares duyệt: "Duyệt hết")
 
 Anh Ares: "một số không có nguyên liệu chính mà vẫn làm được, cá kho gừng ko có gừng, khô cá dứa ko có cá dứa... chợ rối quá, list dài, khi cần clear bớt kho không biết phải clear từ đâu".
 
@@ -36,3 +36,16 @@ Nguồn: **luống gia vị sau hè** (gừng, nghệ, lá nhàu), tự mọc, h
 5. Bếp, nong, khạp, lò sấy: hình nguyên liệu lớn hơn, có tên; tách "Đủ đồ" và "Thiếu đồ".
 
 Không đổi giá, không đổi sức chứa.
+
+
+## Đã làm tới đâu (31/12/2026)
+
+**Chợ, kho, bếp: gắn xong ở bản thử v201** (`mon201-kho.js`, `mon201-kho.css`, `fix201.py`; hình thật `hinh201/4-ban-thu.png`; bài kiểm `t201.js`). Giá và sức chứa giữ nguyên.
+- Đính chính: hình "Kho bây giờ" trong bảng `3-cho-kho-bep.png` chụp một tờ kho cũ không còn đường nào mở. Kho người chơi thấy là trang Kho trong Sổ (`pgKho`), nên bản mới gắn vào đó. Tờ cũ giờ thành tờ Dọn kho.
+- Đồ dư (`k2Du`) = số đang có, trừ phần đơn hàng, ghe, đơn lớn của xóm còn chờ, trừ đủ nấu hai mẻ của món tốn nhất. Không gợi ý: giống quý, cá quý, đồ cúng, dưa và cúc Tết, đồ không chiếm chỗ.
+- Bỏ nút "Bán cả kho" (nó bán luôn đồ đơn đang cần). Cấp 1, 2 giữ danh sách bán cũ.
+- Câu báo kho đầy, gác đầy có nút "Dọn kho" (`k2Bao`, nhận theo chữ đầu câu trong `K2DAY`: đổi câu báo thì sửa luôn chỗ đó).
+- Món chỉ còn cá quý tự chọn được vẫn nằm ở "Đủ đồ".
+- Gỏi bưởi tôm đổi tên thành Gỏi bưởi tép.
+
+**Gia vị (v202): mới có hình, chờ duyệt.** Đề xuất số: luống hiện từ cấp 11 (cấp mở Cá trê kho gừng), mỗi ngày hái 2 gừng, 2 nghệ, 2 lá nhàu; tỏi 5 xu, xì dầu 10 xu; Đậu rồng xào tỏi 110 → 115, Bống tượng hấp xì dầu 320 → 330; ba món kia giữ giá. Chỗ đặt: x 7,95, z -0,65 (cạnh chái bếp, trước gốc xoài). Khi gắn phải gộp hình cho nhẹ (343 mảnh, 5.086 tam giác) và thử với cây cổ tích, đồ kiểng đặt gần đó.

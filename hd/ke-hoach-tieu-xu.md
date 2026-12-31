@@ -53,7 +53,7 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 - Khi gắn phải làm: tách nhà cũ, bếp cũ, đống củi khỏi phần gộp cố định; dời khung hình treo vách hông (`HKA`, `YR.at`) theo vách mới x = 4,35; gộp lưới; đo máy (chặng 3 chừng 31.000 tam giác, chưa trừ phần nhà cũ); vườn chưa cất nhà thì không dựng gì thêm; cảnh đang xây dùng lại `scaffold`.
 - LIVE ở v200 ngày 31/12 (xem HANDOFF). **Anh Ares chốt 31/12:** giá ba chặng 60.000 · 120.000 · 180.000, giờ thợ làm 6 · 10 · 8 tiếng.
 
-### Đợt 4: đình làng, cả xóm góp chung (cách chơi anh Ares duyệt 31/12/2026; hình năm chặng ở `hinh201/`, CHỜ anh duyệt)
+### Đợt 4: đình làng, cả xóm góp chung (cách chơi anh Ares duyệt 31/12/2026; hình năm chặng ở `hinh201/` anh duyệt 31/12: "Duyệt hết"; làm sau v201 và gia vị)
 
 **Số trên máy chủ 31/12 (chỉ đọc, không tên, không mã vườn).** 10 vườn có chơi trong 28 ngày, 4 vườn trong 7 ngày. 21 vườn nối bạn bè thành đúng một nhóm, gồm 9 trong 10 vườn còn chơi. Từ cấp 28 còn chơi: 3 vườn, giữ chừng 1.245.000 xu. Một ngày sau v199, một vườn cấp 30 đã bồi đủ sáu khoảnh cồn (400.000 xu), một vườn khác bồi một khoảnh.
 
@@ -77,7 +77,7 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 ## 4. Cần anh chốt
 
 1. Hướng và thứ tự bốn đợt.
-2. Đình làng: **anh Ares chốt 31/12: cả xóm góp chung một cái.** Cách chơi đã duyệt 31/12, hình chờ duyệt.
+2. Đình làng: **anh Ares chốt 31/12: cả xóm góp chung một cái.** Cách chơi và hình đều đã duyệt 31/12.
 3. Giá: chốt theo từng đợt, sau khi đo lại nguồn xu.
 
 ## 5. Rủi ro

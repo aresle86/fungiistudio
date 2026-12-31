@@ -17,7 +17,7 @@ const PAGE = process.argv[2] || 'mv2_t176.html';
     localStorage.clear(); localStorage.setItem('mv3d-q', '1'); localStorage.setItem('mv2-lang', 'vi');
     localStorage.setItem('mv2-state', JSON.stringify({ v: 1, eco: 2, split: 1, qv2: 1, seen: { hello: 1, sold: 1 }, player: { av: 1, name: 'Bot', garden: 'Bot' }, lv: 20, xp: 40000, xu: 90000, exp: 1, qd: {}, inv: {}, seeds: {}, plots: {}, realTime: true, spd: 1, real: Date.now() }));
   } catch (e) {} });
-  await p.goto('http://127.0.0.1:8777/' + PAGE);
+  await p.goto('http://127.0.0.1:8777/' + PAGE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => window.__ready, null, { timeout: 170000 });
   await p.waitForTimeout(3000);
   const ev = s => p.evaluate(s => window.__ev(s), s);
