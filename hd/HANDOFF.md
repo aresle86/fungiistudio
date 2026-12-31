@@ -1372,4 +1372,4 @@ Không đụng tới xu, số cá, thời gian. **Chỉ là chữ trên bảng.*
 - Nhà cũ (`NHA0`, gồm cả đống củi) và bếp cũ (`BEPW.g`) tách khỏi phần gộp cố định, gộp riêng để giấu được. Hai ngọn đèn hiên để ngoài, đổi nhà chỉ dời chỗ (thêm bớt đèn là máy phải dựng lại hết màu). Không gọi `lamp()` thêm khi game đang chạy.
 - Theo nhà mới còn có: khung hình vách hông (`YR.at`, `HKA`), câu đối và đèn lồng Tết (`nbgTreo`), khói mái (`SMK0`), khói và vùng chạm bếp.
 - Thử: `t200.js` (39 mục, Chromium và WebKit), đo máy và chụp hình `do200.js`, ráp bảng `bang200b.js`. Máy đang bận việc nặng thì `tCay176.js`, `t194.js`, `t196.js` dễ trượt vì chờ quá giờ: chạy lại riêng từng bài lúc máy rảnh rồi mới kết luận.
-- **Đẩy xong 31/12:** `main` = `mietvuon2-online` = `9ebdc8c`, chỉ đổi `mietvuon2/index.html`; trang thật khớp từng byte, WebKit mở không lỗi. Artifact game `1798690667-be0d`; Doc changelog đã thêm mục v200.
+- **Đẩy xong 31/12:** `main` = `mietvuon2-online` = `9ebdc8c`, chỉ đổi `mietvuon2/index.html`; trang thật khớp từng byte, WebKit mở không lỗi. Artifact game `1798690667-be0d`; Doc changelog rev 198, mục v200 id `ms2ybv8wmkh.113669`.
