@@ -53,7 +53,7 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 - Khi gắn phải làm: tách nhà cũ, bếp cũ, đống củi khỏi phần gộp cố định; dời khung hình treo vách hông (`HKA`, `YR.at`) theo vách mới x = 4,35; gộp lưới; đo máy (chặng 3 chừng 31.000 tam giác, chưa trừ phần nhà cũ); vườn chưa cất nhà thì không dựng gì thêm; cảnh đang xây dùng lại `scaffold`.
 - LIVE ở v200 ngày 31/12 (xem HANDOFF). **Anh Ares chốt 31/12:** giá ba chặng 60.000 · 120.000 · 180.000, giờ thợ làm 6 · 10 · 8 tiếng.
 
-### Đợt 4: đình làng, cả xóm góp chung (soạn 31/12/2026, CHỜ anh Ares duyệt cách chơi)
+### Đợt 4: đình làng, cả xóm góp chung (cách chơi anh Ares duyệt 31/12/2026; hình năm chặng ở `hinh201/`, CHỜ anh duyệt)
 
 **Số trên máy chủ 31/12 (chỉ đọc, không tên, không mã vườn).** 10 vườn có chơi trong 28 ngày, 4 vườn trong 7 ngày. 21 vườn nối bạn bè thành đúng một nhóm, gồm 9 trong 10 vườn còn chơi. Từ cấp 28 còn chơi: 3 vườn, giữ chừng 1.245.000 xu. Một ngày sau v199, một vườn cấp 30 đã bồi đủ sáu khoảnh cồn (400.000 xu), một vườn khác bồi một khoảnh.
 
@@ -67,6 +67,7 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 6. **Ghi công:** bảng gỗ trước đình ghi tên các vườn đã góp ở từng chặng, xếp theo ngày góp, không ghi số xu, không xếp hạng. Không hạn chót, không ai bị trừ gì.
 7. **Cấp 28** góp xu. **Cấp 29** chiết nhánh cây cổ tích (cây đã lớn hẳn) ra sân đình, sáu chỗ, có bảng ghi vườn nào trồng (hướng 1 trong HANDOFF 24/11); cây ở vườn mình vẫn còn nguyên. **Cấp 30** bảng tên vườn, hình cả vườn.
 8. **Đình xong thì có Lễ Kỳ Yên:** treo đèn, hát bội, góp mâm. Sân càng nhiều cây hội càng lớn. Không phát xu. Luật chi tiết soạn sau khi có hình.
+   **Anh Ares thêm 31/12:** cây cổ tích ra sân đình LUÔN, không chờ cấp 29 hay chặng 5. Nhà nào đồng ý góp cây gì thì bảng "Góp cây cho đình" ghi công tên vườn và cây; nhà nào câu được cá quý (cá dứa, cá hu, rô đầu vàng, lóc bông khổng lồ, cá hô) thì bảng "Tay câu cá quý" đề tên. Phải hỏi và người chơi bấm đồng ý mới ghi. Em đề xuất: mở từ lúc xong chặng 1, góp bằng nhánh chiết nên cây ở vườn còn nguyên. CHỜ anh chốt.
 9. Đình là **cảnh riêng** như chợ huyện, không thêm gì vô vườn nên vườn không nặng hơn.
 
 **Máy chủ:** thêm bảng mới và hai hàm mới (coi đình, góp), không sửa bảng cũ, không đổi cách lưu vườn. Mỗi lần góp có số riêng: rớt mạng giữa chừng rồi gửi lại thì không mất xu, không tính hai lần. Vườn `TEST` dùng đình riêng. Không có mạng thì coi được hình đình lần cuối, chưa góp được. Xu nằm trong máy người chơi nên máy chủ không kiểm được túi tiền; mức 40% cũng chặn luôn chuyện góp bậy số lớn. **Chỉ tạo bảng thật sau khi anh Ares cho phép riêng.**
@@ -76,7 +77,7 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 ## 4. Cần anh chốt
 
 1. Hướng và thứ tự bốn đợt.
-2. Đình làng: **anh Ares chốt 31/12: cả xóm góp chung một cái.** Cách chơi ở mục "Đợt 4" bên trên, CHỜ anh duyệt.
+2. Đình làng: **anh Ares chốt 31/12: cả xóm góp chung một cái.** Cách chơi đã duyệt 31/12, hình chờ duyệt.
 3. Giá: chốt theo từng đợt, sau khi đo lại nguồn xu.
 
 ## 5. Rủi ro
