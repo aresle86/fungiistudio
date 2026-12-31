@@ -11,7 +11,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 |---|---|
 | Bản live | **v201** (31/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
 | Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v201, khớp live, giống v201.html từng byte) (`live/v200.html` → `va201.sh` → `live/v201.html`; `live/v199.html` → `va200.sh` → `live/v200.html`; `live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | v200 (nhà ba gian) đã live 31/12, giá và giờ thợ anh Ares chốt. **Anh Ares thử trên iPhone thật** (tiếng: v191 sửa theo suy luận; tiệm chụp hình, cồn nổi và nhà ba gian chưa thử máy thật). **31/12 anh Ares duyệt hết** ba việc (hình đình làng, năm món thêm nguyên liệu, giao diện chợ kho bếp). Đang ở đâu: (1) **chợ, kho, bếp mới = v201, đã LIVE 31/12**; (2) **gia vị (v202): hình `hinh202/1-gia-vi.png`, `2-luong-sau-he.png` CHỜ anh duyệt**, mô hình `mon202-hinh.js`, chụp bằng `lab202.js`, ráp bằng `bang202.js`; chưa gắn; (3) **đình làng** hình đã duyệt (`mon201-hinh.js`, 274 nghìn tam giác, phải giảm trước khi gắn), làm sau gia vị, hỏi riêng trước khi tạo bảng trên máy chủ, cách chơi trong **`ke-hoach-tieu-xu.md`**. Chi tiết việc 1 và 2 trong **`de-xuat-cho-kho-bep.md`** |
+| Việc kế tiếp | **v202 + v203 đã dựng, CHƯA lên live, chờ anh Ares xem hình đi thăm và vườn Ngoại rồi cho đẩy** (31/12; xem mục 1.1). Sau đó: **đình làng** (hình `hinh201` và cách chơi đã duyệt, luật và số trong `ke-hoach-tieu-xu.md`; mô hình `mon201-hinh.js` 274 nghìn tam giác, phải giảm trước khi gắn; bảng trên máy chủ phải xin phép riêng, thử bằng vườn TEST). Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v201**, bản 177, version id `1798699924-b272`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -20,6 +20,21 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Lời Ngoại | Project: `claude/mietvuon/loi-thoai-ngoai.md` |
 
 **Luôn bắt đầu bằng:** `git fetch`, so `hd/live/vuon3d.html` với live (`mietvuon2/index.html` trên `main`). Nếu live đi trước thì lấy nguồn từ live (cách cắt ở mục 3.4) rồi mới vá.
+
+### 1.1 v202 và v203 (31/12/2026, bản thử, chưa live)
+
+`live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`. Đẩy thì đẩy v203 (gồm cả v202).
+
+**v202, năm gia vị:** xem cuối `de-xuat-cho-kho-bep.md`. Luống sau hè ở x 7,95 z -0,65 nằm trong vùng chạm rộng của gốc ổi T2 nên `plotHit` nhường cho `gvHit`.
+
+**v203, đi thăm vườn** (`mon203-tham.js`, `fix203.py`, `t203.js`):
+- Đang thăm thì không vẽ củi, lục bình, sâu, mũi tên (`oddTick`), và ẩn mọi bóng chỉ không thuộc liếp (`vBubClean`: trứng, khạp, hố ủ, bến…), vì lúc thăm chỉ chạm được liếp.
+- Ghim chỉ hiện ở liếp còn làm được (`vWant`, `vHaiOk`, `visWaterIds`). Hết lượt thì ghim biến mất, nút Tưới cất đi. Trước đây nút Tưới ở vườn Ngoại ghi 14 mà chỉ tưới được 3.
+- Thẻ trên đầu `#vBar`: mặt chủ vườn, việc nên làm kế, rổ và thùng tưới thay cho số. Nút Tặng quà, Vườn khác, Về nhà xuống cột nút bên phải (`#vDock`).
+- Luật đổi công, số lượt mỗi ngày, lời gọi máy chủ: giữ nguyên.
+- Vườn mẫu của Ngoại (`mauVuon`): cấp 17 thay vì 12, có ao nhỏ, thùng ong, giàn bầu và mướp, đu đủ, mãng cầu, khóm, mía, chuồng gà mái ngói, chòi vịt lá, rào bông bụp, bốn món kiểng. Không cồn, không nhà ba gian. Món quý nhất hái được vẫn 140 xu như trước.
+- Ô để đồ, ao, cây đôi: phải là `m.land[id] = {st:'own'}` và không nằm trong `m.open`, không thì nền liếp đè lên ao.
+- Bài kiểm đi thăm cần máy chủ giả: trang thử đổi địa chỉ máy chủ thành 127.0.0.1:9, WebKit cấm cổng đó nên `t203.js` thay cổng.
 
 ---
 
