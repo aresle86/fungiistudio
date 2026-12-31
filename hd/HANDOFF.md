@@ -9,10 +9,10 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 | Thứ | Ở đâu / trạng thái |
 |---|---|
-| Bản live | **v201** (31/12/2026), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v201, khớp live, giống v201.html từng byte) (`live/v200.html` → `va201.sh` → `live/v201.html`; `live/v199.html` → `va200.sh` → `live/v200.html`; `live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **v202 + v203 đã dựng, CHƯA lên live, chờ anh Ares xem hình đi thăm và vườn Ngoại rồi cho đẩy** (31/12; xem mục 1.1). Sau đó: **đình làng** (hình `hinh201` và cách chơi đã duyệt, luật và số trong `ke-hoach-tieu-xu.md`; mô hình `mon201-hinh.js` 274 nghìn tam giác, phải giảm trước khi gắn; bảng trên máy chủ phải xin phép riêng, thử bằng vườn TEST). Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
-| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v201**, bản 177, version id `1798699924-b272`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
+| Bản live | **v203** (31/12/2026, gồm cả v202), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v203, khớp live, giống v203.html từng byte) (`live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`; `live/v200.html` → `va201.sh` → `live/v201.html`; `live/v199.html` → `va200.sh` → `live/v200.html`; `live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **v202 + v203 đã LIVE 31/12** ("Đẩy đi"; xem mục 1.1). Tiếp theo: **đình làng** (hình `hinh201` và cách chơi đã duyệt, luật và số trong `ke-hoach-tieu-xu.md`; mô hình `mon201-hinh.js` 274 nghìn tam giác, phải giảm trước khi gắn; bảng trên máy chủ phải xin phép riêng, thử bằng vườn TEST). Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
+| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v203**, bản 178, version id `1798703792-1cb4`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
 | Rà nhiệm vụ theo cấp v101: quyết định, kết quả bot (Claude Doc) | https://claude.ai/artifact/7dy5ceisV6jpudW7E4KFsm |
@@ -21,9 +21,9 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 **Luôn bắt đầu bằng:** `git fetch`, so `hd/live/vuon3d.html` với live (`mietvuon2/index.html` trên `main`). Nếu live đi trước thì lấy nguồn từ live (cách cắt ở mục 3.4) rồi mới vá.
 
-### 1.1 v202 và v203 (31/12/2026, bản thử, chưa live)
+### 1.1 v202 và v203 (LIVE 31/12/2026)
 
-`live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`. Đẩy thì đẩy v203 (gồm cả v202).
+`live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`.
 
 **v202, năm gia vị:** xem cuối `de-xuat-cho-kho-bep.md`. Luống sau hè ở x 7,95 z -0,65 nằm trong vùng chạm rộng của gốc ổi T2 nên `plotHit` nhường cho `gvHit`.
 
