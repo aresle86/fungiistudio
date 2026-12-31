@@ -9,10 +9,10 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 | Thứ | Ở đâu / trạng thái |
 |---|---|
-| Bản live | **v203** (31/12/2026, gồm cả v202), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v203, khớp live, giống v203.html từng byte) (`live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`; `live/v200.html` → `va201.sh` → `live/v201.html`; `live/v199.html` → `va200.sh` → `live/v200.html`; `live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **v202 + v203 đã LIVE 31/12** ("Đẩy đi"; xem mục 1.1). Tiếp theo: **đình làng, bản thử v204 xong 31/12** (mục 1.0), máy chủ đã tạo và thử xong, chờ anh Ares nói "Đẩy đi". **Cách bán ở chợ: bản thử v205 xong 31/12** (mục 1.00, nằm trên v204 nên lên live là lên cả hai). Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
-| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v203**, bản 178, version id `1798703792-1cb4`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
+| Bản live | **v205** (31/12/2026, gồm cả v204 đình làng), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v205, khớp live, giống v205.html từng byte) (`live/v203.html` → `va204.sh` → `live/v204.html` → `va205.sh` → `live/v205.html`; `live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`; `live/v200.html` → `va201.sh` → `live/v201.html`; `live/v199.html` → `va200.sh` → `live/v200.html`; `live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
+| Việc kế tiếp | **v204 + v205 đã LIVE 31/12** ("Đẩy đi"; mục 1.00 và 1.0). Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ (bấm là bán), đi thăm, đình làng. Để sau: luật Lễ Kỳ Yên; Dọn kho bán theo mức giữ giá (đã đề xuất, anh chưa trả lời); cuống dừa cây bẹo. |
+| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v205**, bản 179, version id `1798720819-3e77`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
 | Rà nhiệm vụ theo cấp v101: quyết định, kết quả bot (Claude Doc) | https://claude.ai/artifact/7dy5ceisV6jpudW7E4KFsm |
@@ -21,7 +21,9 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 
 **Luôn bắt đầu bằng:** `git fetch`, so `hd/live/vuon3d.html` với live (`mietvuon2/index.html` trên `main`). Nếu live đi trước thì lấy nguồn từ live (cách cắt ở mục 3.4) rồi mới vá.
 
-### 1.00 v205, bấm là bán (BẢN THỬ, chưa live, 31/12/2026)
+### 1.00 v205, bấm là bán (LIVE 31/12/2026)
+
+**ĐÃ LÊN LIVE 31/12** cùng v204, anh Ares nhắn "Đẩy đi". `main` = `mietvuon2-online` = `c172182`, nền `5f5e4fa`, dựng bằng plumbing, đủ 4 file nhạc. Trang thật 2.981.921 byte, giống từng byte bản dựng; mở bằng WebKit 393×660 không lỗi; trang chủ, /work/, Shot Lab vẫn 200. **Lưu ý:** `git fetch` ở máy này chỉ lấy nhánh dev, `origin/main` trong máy là dấu CŨ; muốn biết live thì `git ls-remote origin refs/heads/main` hoặc `git fetch origin main` rồi coi `FETCH_HEAD`.
 
 `live/v204.html` → `va205.sh` (`fix205.py`) → `live/v205.html`. Kiểm: `t205.js <trang> <thư mục hình> [chromium|webkit] [a|b]`.
 
@@ -31,7 +33,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 - Món quý không có nút Hết. Nút nào vượt mức giữ giá thì số tiền đổi màu.
 - Luật giá không đổi.
 
-### 1.0 v204, đình làng (BẢN THỬ, chưa live, 31/12/2026)
+### 1.0 v204, đình làng (LIVE 31/12/2026, lên cùng v205)
 
 `live/v203.html` → `va204.sh` (`fix204.py`) → `live/v204.html`. Kiểm: `t204.js <trang> <thư mục hình> [chromium|webkit] [a|b]` (a, b là hai nửa chạy song song), có máy chủ giả bên trong.
 
@@ -41,7 +43,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 - Hình đình lần cuối cất ở `localStorage` `mv2-dinh`, chỉ để coi lúc mất mạng.
 - Nhiều vườn góp cùng một cây: cây trồng một lần, bảng đề hết tên (em tự chọn, cần nói với anh Ares).
 - Bản đồ có thêm hàng đình trên cùng, chỉ từ cấp 10.
-- **Máy chủ:** anh Ares cho tạo 31/12 ("Tạo đi"), `sql/mv2_dinh.sql` ĐÃ CHẠY (migration `mv2_dinh`): 4 bảng, 6 hàm, game chỉ gọi được `mv2_dinh_xem` và `mv2_dinh_gop`. Đã thử bằng 3 vườn TEST ở xóm 0: gửi lại không tính hai lần, trần 40%, tám lần góp cùng lúc, qua chặng, tới đình xong, bản v204 nối máy chủ thật trên Chromium và WebKit đều đạt. Đình xóm 1 (vườn thật) còn trống, chặng 1; phần bà con trong truyện góp 2% mỗi ngày đã bắt đầu tính từ 31/12, muốn tính từ ngày lên live thì đặt lại `st_tu` xóm 1. Ba vườn TEST còn nằm trên máy chủ. **v204 chờ anh Ares nói "Đẩy đi" mới lên live.**
+- **Máy chủ:** anh Ares cho tạo 31/12 ("Tạo đi"), `sql/mv2_dinh.sql` ĐÃ CHẠY (migration `mv2_dinh`): 4 bảng, 6 hàm, game chỉ gọi được `mv2_dinh_xem` và `mv2_dinh_gop`. Đã thử bằng 3 vườn TEST ở xóm 0: gửi lại không tính hai lần, trần 40%, tám lần góp cùng lúc, qua chặng, tới đình xong, bản v204 nối máy chủ thật trên Chromium và WebKit đều đạt. Đình xóm 1 (vườn thật) còn trống, chặng 1; phần bà con trong truyện góp 2% mỗi ngày đã bắt đầu tính từ 31/12, đúng ngày lên live nên để nguyên. Ba vườn TEST còn nằm trên máy chủ.
 
 ### 1.1 v202 và v203 (LIVE 31/12/2026)
 
