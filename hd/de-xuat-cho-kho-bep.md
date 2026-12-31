@@ -40,7 +40,7 @@ Không đổi giá, không đổi sức chứa.
 
 ## Đã làm tới đâu (31/12/2026)
 
-**Chợ, kho, bếp: gắn xong ở bản thử v201** (`mon201-kho.js`, `mon201-kho.css`, `fix201.py`; hình thật `hinh201/4-ban-thu.png`; bài kiểm `t201.js`). Giá và sức chứa giữ nguyên.
+**Chợ, kho, bếp: LIVE ở v201 ngày 31/12** (`mon201-kho.js`, `mon201-kho.css`, `fix201.py`; hình thật `hinh201/4-ban-thu.png`; bài kiểm `t201.js`). Giá và sức chứa giữ nguyên.
 - Đính chính: hình "Kho bây giờ" trong bảng `3-cho-kho-bep.png` chụp một tờ kho cũ không còn đường nào mở. Kho người chơi thấy là trang Kho trong Sổ (`pgKho`), nên bản mới gắn vào đó. Tờ cũ giờ thành tờ Dọn kho.
 - Đồ dư (`k2Du`) = số đang có, trừ phần đơn hàng, ghe, đơn lớn của xóm còn chờ, trừ đủ nấu hai mẻ của món tốn nhất. Không gợi ý: giống quý, cá quý, đồ cúng, dưa và cúc Tết, đồ không chiếm chỗ.
 - Bỏ nút "Bán cả kho" (nó bán luôn đồ đơn đang cần). Cấp 1, 2 giữ danh sách bán cũ.
