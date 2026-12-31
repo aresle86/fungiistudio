@@ -46,12 +46,12 @@ Sau cấp 30: cứ 10.000 điểm kinh nghiệm (chừng 3 ngày với người 
 - Chỗ đặt: sông cái mở từ z = 14,1 (sau 12 ô bên kia rạch), dùng ô trống cuối của `HOLES`; tâm cồn (3,4 · 21,0); 6 khoảnh, mỗi khoảnh 2×2 ô.
 - LIVE ở v199 ngày 30/12 (xem HANDOFF): sông cái với cồn hiện từ cấp 26, nút Ra cồn dưới nút Sắp vườn. **Giá sáu khoảnh anh Ares chốt 30/12:** 30.000 · 40.000 · 55.000 · 70.000 · 90.000 · 115.000.
 
-### Đợt 3: nhà ba gian (hình anh Ares duyệt 31/12/2026; bản thử v200, CHƯA lên live)
+### Đợt 3: nhà ba gian (hình anh Ares duyệt 31/12/2026; LIVE ở v200 ngày 31/12)
 
 - Hình: `hinh200/1-ba-chang.png`, `hinh200/2-chi-tiet.png`. Mô hình: `mon200-hinh.js` (`nha3(1|2|3)`, gốc toạ độ = gốc nhà cũ); trang thử: `lab200.py`; chụp: `lab200.js`; ráp bảng: `bang200.js`.
 - Thân nhà rộng 3,9 (nhà cũ 2,8), tâm giữ x = 2,4; bậc thềm và mép hiên giữ đúng chỗ cũ (avatar ngồi, Ngoại đan giỏ); bếp lửa giữ đúng 5,15 · 0,05 (khói, bong bóng nồi, vùng chạm). Không lấn ô Q1 bên trái, hàng liếp A phía trước.
 - Khi gắn phải làm: tách nhà cũ, bếp cũ, đống củi khỏi phần gộp cố định; dời khung hình treo vách hông (`HKA`, `YR.at`) theo vách mới x = 4,35; gộp lưới; đo máy (chặng 3 chừng 31.000 tam giác, chưa trừ phần nhà cũ); vườn chưa cất nhà thì không dựng gì thêm; cảnh đang xây dùng lại `scaffold`.
-- Đã gắn vô bản thử v200 (xem HANDOFF). Giá ba chặng (60.000 · 120.000 · 180.000) và giờ thợ làm (6 · 10 · 8 tiếng) còn là đề xuất, chờ anh Ares chốt.
+- LIVE ở v200 ngày 31/12 (xem HANDOFF). **Anh Ares chốt 31/12:** giá ba chặng 60.000 · 120.000 · 180.000, giờ thợ làm 6 · 10 · 8 tiếng.
 
 ## 4. Cần anh chốt
 
