@@ -11,7 +11,7 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 |---|---|
 | Bản live | **v203** (31/12/2026, gồm cả v202), https://fungiistudio.com/mietvuon2. Commit trên `main` và `mietvuon2-online` (repo `aresle86/fungiistudio`), xem `git log main -1` |
 | Nguồn game | `hd/live/vuon3d.html` trên nhánh **`mietvuon2-dev`** (= v203, khớp live, giống v203.html từng byte) (`live/v201.html` → `va202.sh` → `live/v202.html` → `va203.sh` → `live/v203.html`; `live/v200.html` → `va201.sh` → `live/v201.html`; `live/v199.html` → `va200.sh` → `live/v200.html`; `live/v198.html` → `va199.sh` → `live/v199.html`; `live/v197.html` → `va198.sh` → `live/v198.html`; `live/v196.html` → `va197.sh` → `live/v197.html`; `live/v195.html` → `va196.sh` → `live/v196.html`; `live/v194.html` → `fix195.py` → `live/v195.html`; `live/v193.html` → `fix194.py` → `live/v194.html`; `live/v192.html` → `fix193.py` → `live/v193.html`; `live/v190.html` → `fix191.py` → `live/v191.html` → `fix192.py` → `live/v192.html`; v192 gồm luôn v191). Mỗi bản = một script vá: `live/v182.html` → `fix183.py` → `live/v183.html` → `fix184.py` → `live/v184.html` → `fix185.py` → `live/v185.html` |
-| Việc kế tiếp | **v202 + v203 đã LIVE 31/12** ("Đẩy đi"; xem mục 1.1). Tiếp theo: **đình làng** (hình `hinh201` và cách chơi đã duyệt, luật và số trong `ke-hoach-tieu-xu.md`; mô hình `mon201-hinh.js` 274 nghìn tam giác, phải giảm trước khi gắn; bảng trên máy chủ phải xin phép riêng, thử bằng vườn TEST). Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
+| Việc kế tiếp | **v202 + v203 đã LIVE 31/12** ("Đẩy đi"; xem mục 1.1). Tiếp theo: **đình làng, bản thử v204 xong 31/12** (mục 1.0), chờ anh Ares coi và cho phép tạo bảng trên máy chủ. Để sau: cuống dừa cây bẹo. Anh Ares cần thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ kho mới, đi thăm. |
 | Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (**v203**, bản 178, version id `1798703792-1cb4`). Đẩy `hd/live/vuon3d.html` (nguồn thuần, không phải `mietvuon2/index.html`) |
 | File trong Project "Farming game" | `claude/mietvuon/miet-vuon-2.0.html` (**v105 — kẹt từ lâu**, phiên làm việc trong Claude Code không với tới file Project; ai mở Project thì cập nhật tay) |
 | Kịch bản toàn cảnh + changelog từng bản (Claude Doc) | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU |
@@ -20,6 +20,18 @@ Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là t
 | Lời Ngoại | Project: `claude/mietvuon/loi-thoai-ngoai.md` |
 
 **Luôn bắt đầu bằng:** `git fetch`, so `hd/live/vuon3d.html` với live (`mietvuon2/index.html` trên `main`). Nếu live đi trước thì lấy nguồn từ live (cách cắt ở mục 3.4) rồi mới vá.
+
+### 1.0 v204, đình làng (BẢN THỬ, chưa live, 31/12/2026)
+
+`live/v203.html` → `va204.sh` (`fix204.py`) → `live/v204.html`. Kiểm: `t204.js <trang> <thư mục hình> [chromium|webkit] [a|b]` (a, b là hai nửa chạy song song), có máy chủ giả bên trong.
+
+- `mon201-hinh.js`: khối đình đã duyệt hình. `mon204-canh.js`: ráp cảnh, `d4Gop` gộp cả sân còn chừng 70 mảnh (từ hơn 430 lần vẽ còn khoảng 66 ở máy tính, 42 ở điện thoại), bỏ mặt khuất cả máy quay lẫn mặt trời. **Góc máy và hướng nắng của cảnh đình phải giữ nguyên** (`D4NHIN`, `D4NANG`), đổi là lòi chỗ trống.
+- `mon204-goc.js`: luật góp, bảng, thẻ, bản đồ. `CHM.kind = 'dinh'` dùng chung khung với chợ huyện, chợ nổi.
+- Đồ góp trừ ngay, nằm trong `ST.dinh.cho` kèm số riêng tới khi máy chủ nhận. Rớt mạng thì `dnTick` gửi lại đúng số đó. Máy chủ nhận bớt thì phần dư về kho.
+- Hình đình lần cuối cất ở `localStorage` `mv2-dinh`, chỉ để coi lúc mất mạng.
+- Nhiều vườn góp cùng một cây: cây trồng một lần, bảng đề hết tên (em tự chọn, cần nói với anh Ares).
+- Bản đồ có thêm hàng đình trên cùng, chỉ từ cấp 10.
+- **Máy chủ:** `sql/mv2_dinh.sql` mới là bản nháp, CHƯA chạy lần nào (máy này không có Postgres để thử). Phải được anh Ares cho phép riêng rồi mới tạo, thử bằng vườn TEST (xóm 0) trước. **Không đưa v204 lên live khi chưa có bảng.**
 
 ### 1.1 v202 và v203 (LIVE 31/12/2026)
 
