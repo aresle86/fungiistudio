@@ -1,8 +1,8 @@
-# Miệt Vườn 2.0 · Hồ sơ bàn giao (viết gọn lại 31/12/2026, live v205)
+# Miệt Vườn 2.0 · Hồ sơ bàn giao (viết gọn lại 31/12/2026, live v206)
 
 Đọc hết file này trước khi sửa gì. Nói chuyện với anh Ares bằng tiếng Việt. Mọi chữ trong game là tiếng Việt, giọng miền Tây.
 
-Nhật ký từng bản từ v106 tới v205, cách dựng và lý do: `HANDOFF-lich-su.md` (tra theo số bản, đừng đọc hết). Trong đó chỗ nào ghi "đang làm", "chờ duyệt" là trạng thái lúc viết, việc còn mở thật thì coi mục 2.
+Nhật ký từng bản từ v106 tới v205 (v206 ở mục 3.0), cách dựng và lý do: `HANDOFF-lich-su.md` (tra theo số bản, đừng đọc hết). Trong đó chỗ nào ghi "đang làm", "chờ duyệt" là trạng thái lúc viết, việc còn mở thật thì coi mục 2.
 
 ---
 
@@ -10,11 +10,11 @@ Nhật ký từng bản từ v106 tới v205, cách dựng và lý do: `HANDOFF-
 
 | Thứ | Ở đâu |
 |---|---|
-| Bản live | **v205** (31/12/2026), https://fungiistudio.com/mietvuon2. `main` = `mietvuon2-online` = `c172182` (repo `aresle86/fungiistudio`) |
-| Nguồn game | `hd/live/vuon3d.html` trên nhánh `mietvuon2-dev` (giống `live/v205.html` từng byte) |
-| Cách dựng | Mỗi bản một script: `live/v204.html` → `va205.sh` (`fix205.py`) → `live/v205.html`. Bản mới làm y vậy từ v205 |
-| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (v205, version `1798720819-3e77`) |
-| Kịch bản toàn cảnh, changelog từng bản | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU (mục v205 id `ms2ybv8wmkh.115132`) |
+| Bản live | **v206** (1/1/2027), https://fungiistudio.com/mietvuon2. `main` = `mietvuon2-online` = `94d1d4b` (repo `aresle86/fungiistudio`) |
+| Nguồn game | `hd/live/vuon3d.html` trên nhánh `mietvuon2-dev` (giống `live/v206.html` từng byte) |
+| Cách dựng | Mỗi bản một script: `live/v205.html` → `va206.sh` (`fix206.py`) → `live/v206.html`. Bản mới làm y vậy từ v206 |
+| Artifact game | https://claude.ai/artifact/DkesRLV6eCUtN56HxQnwiT (v206, version `1798757346-d5c2`) |
+| Kịch bản toàn cảnh, changelog từng bản | https://claude.ai/artifact/5zrepCFVxTCYk3zmhfgAuU (mục v206 id `ms2ybv8wmkh.115655`) |
 | Máy chủ | Supabase `zgfanxtjdvioxpgpbcke`. SQL trong `hd/sql/`. Sao lưu, chìa khoá, khi có chuyện: `khoiphuc.md` |
 | File trong Project "Farming game" | `miet-vuon-2.0.html` còn kẹt ở v105, chỉ anh Ares cập nhật tay được |
 
@@ -25,8 +25,7 @@ Nhật ký từng bản từ v106 tới v205, cách dựng và lý do: `HANDOFF-
 ## 2. Việc còn mở
 
 **Chờ anh Ares**
-- **v206 bản thử (31/12, chưa live)**: anh chê Dọn kho bắt bán hết, không phân biệt gác bếp với kho lu, gác bếp quá chật. `fix206.py`, `va206.sh`, `t206.js`, hình `hinh206/1-don-kho-moi.png`. Tờ Dọn kho có hai thẻ Kho lu / Gác bếp, mở đúng chỗ đang chật (`K2S`, `SHEET.s`), chạm món rồi bán 1 · 5 · 10 · Hết như chợ; "Nhờ Ngoại" (`k2Nhanh`) bán phần dư, mỗi món tối đa 10 để giá không hạ. Chợ và Sổ kho chia hai khúc (`k2Chia`). **Số chờ anh chốt:** mỗi kệ gác bếp +20 (cũ 10 rồi 15), mua thêm hoài như lu (cũ dừng ở 10 kệ, 145 chỗ), giá kệ giữ cách tính 150 + 100 mỗi kệ. Lý do: bốn vườn cấp 22 trở lên đều đã mua đủ 10 kệ, gác dùng 118 tới 144 trên 145, từng có 57 tới 63 loại đồ trên gác.
-- Thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ (bấm là bán), đi thăm, đình làng.
+- Thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ (bấm là bán), Dọn kho, đi thăm, đình làng.
 - Hai chỗ giá (nêu 2/12): thưởng "Chợ cần hôm nay" ×2 đang cao hơn mọi đường bán khác; Bến bà con (×1,05 tới ×1,25) thấp hơn đơn hàng xóm (×1,3).
 - Vườn thử cũ trên máy chủ: coi 31/12 còn 50 vườn, bản cất ngày 21/11 (`mv2_farms_bak_21_11`) có 161, vậy là đã dọn rồi. Còn ba vườn TEST của đình làng.
 - Tép bạc dồn nhiều: từ v195 mỗi bụi lục bình vớt lên kèm 1 tép (`tepDinh`), tối đa 4 bụi mỗi lần quay lại, không có trần. Có người chơi tới 77 con (31/12), không phải lỗi dữ liệu. Anh chốt 31/12: để vậy, không đặt trần.
@@ -44,6 +43,17 @@ Nhật ký từng bản từ v106 tới v205, cách dựng và lý do: `HANDOFF-
 ---
 
 ## 3. Bản gần nhất, những điều phải nhớ
+
+### 3.0 v206, Dọn kho và gác bếp (LIVE 1/1/2027)
+
+**ĐÃ LÊN LIVE 1/1/2027**, anh Ares nhắn "Duyệt". `main` = `mietvuon2-online` = `94d1d4b`, nền `c172182`, chỉ đổi `mietvuon2/index.html`, đủ 4 file nhạc. Trang thật 2.986.085 byte, giống từng byte bản dựng; mở bằng WebKit không lỗi; các trang khác vẫn 200. Chưa thử iPhone thật.
+
+`live/v205.html` → `va206.sh` (`fix206.py`) → `live/v206.html`. Kiểm: `t206.js <trang> <thư mục hình> [chromium|webkit]`. Hình `hinh206/1-don-kho-moi.png`.
+
+- Lý do: anh chê Dọn kho bắt bán hết, không phân biệt gác bếp với kho lu, gác bếp quá chật mà lại gợi ý bán rau.
+- Tờ Dọn kho có hai thẻ Kho lu / Gác bếp, mở đúng chỗ đang chật (`K2S`, `SHEET.s`). Chạm món rồi bán 1 · 5 · 10 · Hết như chợ, tờ nằm yên.
+- "Nhờ Ngoại" (`k2Nhanh`) chỉ bán phần dư, mỗi món tối đa 10 để giá không hạ. Chợ và Sổ kho chia hai khúc (`k2Chia`).
+- **Số anh đã duyệt:** `gbCapN = n => 20 + 20 * n`, `GBX_MAX = 999` (cũ +10 rồi +15, dừng ở 10 kệ, 145 chỗ). Giá kệ giữ 150 + 100 mỗi kệ đã có. Kệ đã mua tự rộng ra.
 
 ### 3.1 v205, bấm là bán (LIVE 31/12/2026)
 
