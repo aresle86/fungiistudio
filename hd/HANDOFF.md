@@ -28,7 +28,8 @@ Nhật ký từng bản từ v106 tới v205, cách dựng và lý do: `HANDOFF-
 - Thử trên iPhone thật: tiếng, tiệm chụp hình, cồn nổi, nhà ba gian, chợ (bấm là bán), đi thăm, đình làng.
 - Dọn kho chỉ bán tới mức còn giữ giá: đề xuất 31/12, anh chưa trả lời.
 - Hai chỗ giá (nêu 2/12): thưởng "Chợ cần hôm nay" ×2 đang cao hơn mọi đường bán khác; Bến bà con (×1,05 tới ×1,25) thấp hơn đơn hàng xóm (×1,3).
-- Vườn thử trên máy chủ: anh dặn 8/11 là giữ 30 ngày, vườn nào không quay lại thì xoá (khoảng 5/12). Sổ không ghi là đã xoá, cần coi lại trên máy chủ. Còn thêm ba vườn TEST của đình làng.
+- Vườn thử cũ trên máy chủ: coi 31/12 còn 50 vườn, bản cất ngày 21/11 (`mv2_farms_bak_21_11`) có 161, vậy là đã dọn rồi. Còn ba vườn TEST của đình làng.
+- Tép bạc dồn nhiều: từ v195 mỗi bụi lục bình vớt lên kèm 1 tép (`tepDinh`), tối đa 4 bụi mỗi lần quay lại, không có trần. Có người chơi tới 77 con (31/12), không phải lỗi dữ liệu. Đề xuất: kho đã có 20 tép thì lục bình thôi kèm tép, chờ anh chốt.
 - Gói Supabase đang Free, anh quyết trước khi quảng bá rộng.
 
 **Để làm sau**
